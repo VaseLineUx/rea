@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "startYear": 1350,
+  "startMonth": 2,
+  "startDay": 2,
+  "startMoney": {
+    "pelerin": 400,
+    "marchand": 250,
+    "hanseatique": 175,
+    "usurier": 100
+  },
+  "economy": {
+    "elasticity": 0.9,
+    "priceFloor": 0.35,
+    "priceCeiling": 3.0,
+    "idealDays": 30,
+    "spread": 0.08,
+    "supplyShockDecay": 0.97,
+    "supplyShockStep": 0.05,
+    "supplyShockMax": 0.5,
+    "dailyNoise": 0.04,
+    "lentHerringDemand": 2.2,
+    "historyDays": 180,
+    "backgroundTrade": {
+      "rate": 0.15,
+      "bandBase": 0.85,
+      "bandPerKm": 0.0015
+    }
+  },
+  "travel": {
+    "dayMsAt1x": 1500,
+    "eventChanceBase": 0.03,
+    "eventChancePerDanger": 0.03,
+    "maxEventsPerTrip": 2,
+    "winterSpeedFactor": 0.8,
+    "winterMonths": [
+      12,
+      1,
+      2
+    ]
+  },
+  "knowledge": {
+    "initialAgeMin": 8,
+    "initialAgeMax": 30
+  },
+  "vehicleResale": 0.5,
+  "advisorCount": 3
+}

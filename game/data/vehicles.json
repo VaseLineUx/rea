@@ -1,0 +1,7 @@
+{
+  "vehicles": [
+    { "id": "charrette_bras",   "type": "land", "capacity": 24,  "speedKmDay": 24, "upkeepPerDay": 1, "price": 0 },
+    { "id": "charrette_cheval", "type": "land", "capacity": 60,  "speedKmDay": 32, "upkeepPerDay": 3, "price": 300 },
+    { "id": "chariot",          "type": "land", "capacity": 150, "speedKmDay": 27, "upkeepPerDay": 7, "price": 1000 }
+  ]
+}

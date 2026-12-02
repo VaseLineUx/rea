@@ -1,0 +1,475 @@
+key,fr
+title.name,Le Marchand
+title.tagline,"1350. Une charrette, 250 écus, et toute l’Europe à conquérir."
+title.continue,Continuer
+title.new,Nouvelle partie
+title.load,Charger
+title.settings,Réglages
+title.credits,Crédits
+title.foot,"Vertical Slice 0 · Flandres, Normandie et Île-de-France"
+ui.close,Fermer
+ui.cancel,Annuler
+ui.ok,Bien
+unit.ecus,{n} écus
+unit.ecus_short,écus
+panel.aria,Panneau de la ville
+map.aria,Carte du monde
+lang.fr,Français
+date.full,{day} {month} {year}
+date.first,1er
+age.today,aujourd’hui
+age.yesterday,hier
+age.days,il y a {n} j
+qty.singular,{n} {unit} {de}{good}
+qty.plural,{n} {unit} {de}{good}
+key.space,Espace
+month.1,janvier
+month.2,février
+month.3,mars
+month.4,avril
+month.5,mai
+month.6,juin
+month.7,juillet
+month.8,août
+month.9,septembre
+month.10,octobre
+month.11,novembre
+month.12,décembre
+season.hiver,Hiver
+season.printemps,Printemps
+season.ete,Été
+season.automne,Automne
+city.paris,Paris
+city.rouen,Rouen
+city.bruges,Bruges
+city.gand,Gand
+city.anvers,Anvers
+region.france,Royaume de France
+region.flandres,Comté de Flandre et Brabant
+city.sub,{pop} âmes · taxe {tax} %
+origin.paris,La plus grande ville d’Occident. Tu pars avec 3 tonneaux de vin d’Île-de-France.
+origin.rouen,Le port de la Seine. Tu pars avec 6 sacs de sel de la baie.
+origin.bruges,Le carrefour du Nord : épices et laine. Tu pars avec 6 caques de hareng.
+origin.gand,La ville des tisserands. Tu pars avec 1 pièce de drap.
+origin.anvers,"Petite ville, grandes foires. Tu pars avec 6 tonnelets de bière."
+map.mare_germanicum,MARE GERMANICUM
+map.oceanus_britannicus,OCEANUS BRITANNICUS
+map.anglia,Anglia
+map.francia,Francia
+map.normandia,Normandia
+map.flandria,Flandria
+map.brabantia,Brabantia
+map.hollandia,Hollandia
+map.picardia,Picardia
+fair.lendit,foire du Lendit
+fair.saint_romain,foire Saint-Romain
+fair.bruges_mai,foire de mai
+fair.saint_bavon,foire de la Saint-Bavon
+recipe.tissage,tisserands
+recipe.brasserie,brasseurs
+good.ble,Blé
+good.ble.unit,setier
+good.ble.units,setiers
+good.ble.desc,Le pain de tous. Se garde mal sur la route. Moins cher après la moisson.
+good.sel,Sel
+good.sel.unit,sac
+good.sel.units,sacs
+good.sel.desc,Il conserve tout et ne se gâte jamais. Les salines de Zélande en regorgent.
+good.hareng,Hareng
+good.hareng.unit,caque
+good.hareng.units,caques
+good.hareng.desc,"Le poisson du carême. Pendant les 40 jours, tout le monde en veut. Il se gâte vite."
+good.laine,Laine brute
+good.laine.unit,balle
+good.laine.units,balles
+good.laine.desc,La laine anglaise fait tourner les métiers de Flandre.
+good.biere,Bière
+good.biere.unit,tonnelet
+good.biere.units,tonnelets
+good.biere.desc,Brassée avec du blé. Les brasseurs d’Anvers en font plus qu’ils n’en boivent.
+good.drap,Drap
+good.drap.unit,pièce
+good.drap.units,pièces
+good.drap.desc,Le fameux drap flamand. Gand le tisse à partir de la laine.
+good.vin,Vin
+good.vin.unit,tonneau
+good.vin.units,tonneaux
+good.vin.desc,Le vin d’Île-de-France descend la Seine. Les Flamands l’adorent.
+good.epices,Épices
+good.epices.unit,sac
+good.epices.units,sacs
+good.epices.desc,"Poivre et cannelle arrivés de Venise par les galées. Léger, cher, jamais gâté."
+vehicle.charrette_bras,Charrette à bras
+vehicle.charrette_bras.desc,"Tes bras, deux roues et beaucoup de courage."
+vehicle.charrette_cheval,Charrette à cheval
+vehicle.charrette_cheval.desc,"Un cheval de trait : plus de place, plus de vitesse, plus d’avoine."
+vehicle.chariot,Chariot
+vehicle.chariot.desc,"Quatre roues, deux chevaux et un charretier. Lent mais vaste."
+milestone.first_profit,Première bonne affaire
+milestone.big_sale,Cent écus d’un coup
+milestone.worth_500,Cinq cents écus
+milestone.horse,Un cheval à soi
+milestone.worth_1000,Mille écus
+milestone.all_cities,Tour des cinq villes
+milestone.chariot,Maître charretier
+milestone.worth_2500,Deux mille cinq cents écus
+milestone.worth_5000,Cinq mille écus
+milestone.kicker,Jalon atteint
+danger.0,sûre
+danger.0.desc,"Une route fréquentée et surveillée. Rien à craindre, ou presque."
+danger.1,calme
+danger.1.desc,"Quelques péages zélés, rarement pire."
+danger.2,incertaine
+danger.2.desc,Des bois et des marais : on y croise parfois des gens peu recommandables.
+danger.3,dangereuse
+danger.3.desc,Pays de guerre et de routiers. Prévois de quoi payer ou fuir.
+danger.4,très dangereuse
+danger.4.desc,Les brigands y font la loi.
+danger.5,mortelle
+danger.5.desc,N’y va pas sans escorte.
+route.type.land,route de terre
+route.type.river,fleuve
+route.type.sea,mer
+terrain.plaine,plaine
+terrain.cote,côte
+terrain.marais,marais
+difficulty.pelerin,Pèlerin
+difficulty.pelerin.desc,Facile. {n} écus au départ.
+difficulty.marchand,Marchand
+difficulty.marchand.desc,Normal. {n} écus au départ.
+difficulty.hanseatique,Hanséatique
+difficulty.hanseatique.desc,Difficile. {n} écus au départ.
+difficulty.usurier,Usurier
+difficulty.usurier.desc,"Extrême. {n} écus, pas de conseiller."
+hud.money,Ta bourse
+hud.networth,Fortune totale
+hud.networth_help,Argent + cargaison au prix d’ici + revente de la charrette.
+hud.lent,Carême
+hud.date_help,Calendrier julien. Le carême et les foires changent les prix : regarde les Nouvelles.
+cargo.avgcost,coût moyen {n}
+cargo.empty,La charrette est vide.
+cargo.capacity_help,Charge : {w} sur {cap}. Les épices pèsent moitié moins.
+tab.market,Marché
+tab.travel,Voyager
+tab.news,Nouvelles
+tab.stable,Écurie
+tab.journal,Journal
+city.wait,Attendre un jour
+city.wait_help,"Les prix bougent chaque jour. En ville, l’attente ne coûte rien."
+city.work,Travailler
+city.work_help,Une journée de portefaix sur les quais : +4 écus. Pour ne jamais rester bloqué.
+advisor.title,Le conseiller : bonnes affaires connues
+advisor.none,"Rien de rentable selon tes informations. Va voir ailleurs, ou attends quelques jours."
+advisor.line,{qty} ici → {to} ({days} j)
+advisor.age,infos : {age}
+advisor.tip_title,{good} vers {to}
+advisor.tip_buy,Achat de {qty} ici
+advisor.tip_costs,Route ({days} j) : nourriture et péages
+advisor.tip_sell,Vente estimée là-bas
+advisor.tip_warn,Estimation avec des prix relevés {age}. Les marchés ont pu changer.
+market.col.good,Marchandise
+market.col.buy,Achat
+market.col.sell,Vente
+market.col.trend,7 jours
+market.col.stock,Stock
+market.col.best,Ailleurs
+market.col.cargo,À bord
+market.help.good,Clique pour trier. Clique sur une ligne pour acheter ou vendre.
+market.help.buy,Prix de la première unité si tu achètes. Chaque unité achetée fait monter le prix.
+market.help.sell,"Prix de la première unité si tu vends, taxe déduite. Chaque unité vendue fait baisser le prix."
+market.help.trend,Variation du prix sur les 7 derniers jours. Survole pour voir l’historique.
+market.help.stock,Stock de la ville comparé à son stock habituel (le trait du milieu).
+market.help.best,"Gain par unité si tu revends au meilleur prix connu ailleurs, avant frais de route."
+market.help.cargo,Ce que tu transportes.
+market.buy_tip_title,Acheter : {good}
+market.sell_tip_title,Vendre : {good}
+market.ref_price,Prix du marché
+market.buy_tip_spread,Tu paies 4 % au-dessus du prix du marché (la marge des marchands).
+market.sell_tip_spread,"Tu reçois 4 % sous le prix du marché, moins la taxe de la ville."
+market.history,Prix ici : {good} (60 derniers jours)
+market.history_aria,Historique des prix
+market.history_min,plus bas {n}
+market.history_max,plus haut {n}
+market.stock_tip,"Stock : {stock} (habituel : {ideal}), soit {pct} %. Moins il y en a, plus c’est cher."
+market.best_tip_title,Meilleure vente connue : {city}
+market.best_tip_sell,Prix de vente là-bas
+market.best_tip_buy,Prix d’achat ici
+market.best_tip_age,Relevé {age}. Les prix ont pu changer depuis.
+market.cargo_tip,Coût moyen payé : {n} par unité.
+market.select_hint,Clique sur une marchandise pour l’acheter ou la vendre. Flèches ↑ ↓ pour naviguer.
+market.mode_buy,Acheter
+market.mode_sell,Vendre
+market.max,Max
+market.qty,Quantité
+market.step_help,Maj + clic : par 10.
+market.preview_buy,"Si tu achètes <b>{what}</b>, le prix passera de <b>{from}</b> à <b>{to}</b>."
+market.preview_sell,"Si tu vends <b>{what}</b>, le prix passera de <b>{from}</b> à <b>{to}</b>."
+market.preview_avg,Prix moyen payé : {n} par unité
+market.preview_profit,bénéfice {n} écus
+market.do_buy,Acheter · {total} écus
+market.do_sell,Vendre · {total} écus
+market.confirm_help,Entrée pour valider. Maj + clic : tout acheter ou tout vendre.
+market.choose_qty,Choisis une quantité.
+market.nothing_to_sell,Tu n’en as pas à bord.
+market.no_space,Ta charrette est pleine.
+market.no_stock,Le marché n’en a plus.
+market.no_money,Ta bourse est trop légère.
+market.space_left,Place libre : {n} · bourse : {money} écus
+market.in_cargo,À bord : {n}
+market.why_title,Pourquoi ce prix ?
+stock.very_low,pénurie
+stock.low,rare
+stock.normal,normal
+stock.high,abondant
+stock.very_high,surplus
+why.stock_very_low,Pénurie : le stock est à {pct} % de la normale.
+why.stock_low,Stock bas : {pct} % de la normale.
+why.stock_normal,Stock habituel ({pct} %).
+why.stock_high,Stock abondant : {pct} % de la normale.
+why.stock_very_high,"Surplus : {pct} % de la normale, il faut écouler."
+why.lent,Carême : la demande de hareng est multipliée par {x}.
+why.fair,{fair} : demande {x}.
+why.season_high,"Pleine saison : production {x}, le prix va baisser."
+why.season_low,"Hors saison : production {x}, le prix va monter."
+why.shock_up,Bonne production en ce moment dans la région.
+why.shock_down,Production en difficulté dans la région.
+why.input_short,Les {recipe} manquent de {input} : la production ralentit.
+why.tax,Taxe de la ville sur les ventes : {pct} %.
+travel.distance,Distance
+travel.days,Jours
+travel.cost,Frais
+travel.days_help,{km} km à {speed} km par jour (moins vite en hiver).
+travel.cost_upkeep,Nourriture : {days} j × {n} écus
+travel.cost_toll,Péages (payés au départ)
+travel.danger_title,Danger de la route
+travel.danger_help,"Risque d’incident : {p} par jour, soit {total} sur tout le trajet. Chaque incident te laissera choisir."
+travel.danger_aria,Danger {n} sur 5
+travel.info_age,Prix connus :
+travel.unknown,inconnus
+travel.cargo_value,Ta cargaison y vaudrait ≈
+travel.spoil,Se gâtera en route : {list}.
+travel.go,Partir
+travel.cant_afford,Il te faut {n} écus pour la nourriture et les péages.
+travel.map_hint,Astuce : clique sur une ville de la carte pour la choisir.
+travel.no_direct,Pas de route directe vers {city}. Passe par {via}.
+travel.heading_to,En route vers
+travel.enroute,De {from} à {to}
+travel.day_of,Jour {n} sur {total}
+travel.speed,Vitesse
+travel.pause,Pause
+travel.resume,Reprendre
+travel.upkeep_day,Nourriture par jour
+travel.events_so_far,Incidents
+travel.cargo,Cargaison
+travel.perishable,périssable
+travel.enroute_hint,Bourse : {n} écus. Les incidents te demanderont de choisir ; le temps s’arrête alors.
+news.title,Ce qu’on raconte au marché
+news.none,Rien de neuf. Profite du calme.
+news.lent_now,"C’est le carême : quarante jours sans viande, le hareng vaut de l’or."
+news.lent_soon,Le carême commence dans {n} jours : le hareng va grimper.
+news.fair_now,La {fair} bat son plein à {city}.
+news.fair_soon,La {fair} de {city} ouvre dans {n} jours.
+news.shortage,"Ici, on manque de {good}."
+news.glut,"Ici, le {good} ne trouve plus preneur."
+news.winter_roads,L’hiver ralentit les routes (−20 % de vitesse).
+news.knowledge,Tes informations
+news.knowledge_help,Tu ne connais les prix d’une ville que par ta dernière visite ou des nouvelles fraîches.
+news.here,tu y es
+news.known,prix relevés {age}
+stable.help,L’ancien véhicule est revendu à la moitié de son prix.
+stable.owned,Le tien
+stable.buy,Acheter · {n} écus
+stable.swap,Échanger · +{n} écus
+stable.capacity,Charge
+stable.speed,Vitesse
+stable.upkeep,Entretien/jour
+stable.price,Prix
+stable.resale,Revente : {pct} % du prix d’achat.
+stable.lock.travel,Impossible en voyage.
+stable.lock.owned,Tu l’as déjà.
+stable.lock.capacity,Ta cargaison ne tiendrait pas dedans.
+stable.lock.money,Pas assez d’écus.
+journal.networth,Fortune
+journal.profit,Bénéfices
+journal.best,Meilleure vente
+journal.trips,Voyages
+journal.milestones,Jalons
+journal.empty,Rien d’écrit pour l’instant.
+journal.filter.all,Tout
+journal.filter.commerce,Commerce
+journal.filter.voyage,Voyages
+journal.filter.evenement,Événements
+journal.filter.jalon,Jalons
+journal.start,{name} ouvre son registre à {city}. Que Dieu garde la bourse.
+journal.buy,Acheté {qty} × {good} à {city} pour {total} écus.
+journal.sell,Vendu {qty} × {good} à {city} pour {total} écus (bénéfice {profit}).
+journal.depart,Départ de {from} pour {to} ({days} j).
+journal.arrive,Arrivée à {city}.
+journal.vehicle,Nouveau véhicule : {vehicle} ({n} écus).
+journal.work,Une journée sur les quais : +{n} écus.
+journal.milestone,Jalon : {m}.
+event.kicker,Jour {day} · sur la route de {to}
+event.certain,Certain :
+event.continue,Reprendre la route
+event.no_effect,Plus de peur que de mal.
+event.pause_note,Le temps est arrêté. Touches 1 à 4 pour choisir.
+event.revealed,Prix connus : {city}
+event.lock.money,Il faut {n} écus.
+event.lock.cargo,Il faut une cargaison.
+event.lock.space,Il faut {n} place(s) libre(s).
+fx.gain,+{n} écus
+fx.pay,payer {n} écus
+fx.money_pct,perdre {pct} de ta bourse (≈ {n} écus)
+fx.gain_range,+{a} à {b} écus
+fx.cargo_loss,perdre {pct} de la cargaison
+fx.cargo_value,payer {pct} de la valeur de la cargaison (≈ {n} écus)
+fx.buy_good,acheter {what} pour {n} écus
+fx.buy_fake,payer {n} écus pour du sable
+fx.day,+{n} jour de route
+fx.days,+{n} jours de route
+fx.reveal_dest,connaître les prix actuels de {city}
+fx.reveal_random,apprendre les prix d’une autre ville
+fx.nothing,rien de fâcheux
+event.brigands.title,Brigands !
+event.brigands.text,"Trois gaillards sortent du fossé, gourdin à la main. Le plus grand sourit : il lui manque des dents, pas l’assurance."
+event.brigands.payer,Payer le « droit de passage »
+event.brigands.fuir,Fouetter le cheval et fuir
+event.brigands.combattre,Se défendre au bâton
+event.brigands.out.paye,"Ils comptent les pièces, te saluent bien bas et disparaissent."
+event.brigands.out.echappe,Ils s’essoufflent avant toi. Bon débarras.
+event.brigands.out.rattrape,Ils te rattrapent et se servent dans la charrette.
+event.brigands.out.victoire,"Ils détalent. Dans la boue, une bourse oubliée."
+event.brigands.out.defaite,Tu te réveilles avec une bosse et une charrette allégée.
+event.peage_imprevu.title,Un péage tout neuf
+event.peage_imprevu.text,Une chaîne barre la route. Un sergent du seigneur local annonce un péage « depuis mardi ».
+event.peage_imprevu.payer,Payer 8 écus
+event.peage_imprevu.refuser,Contester ce péage
+event.peage_imprevu.out.paye,La chaîne tombe. Le seigneur aura son vin ce soir.
+event.peage_imprevu.out.passe,Le sergent hausse les épaules : il n’a pas envie de se battre.
+event.peage_imprevu.out.amende,Le sergent appelle ses hommes. Tu passes la nuit au poste et paies l’amende.
+event.roue_cassee.title,Une roue cède
+event.roue_cassee.text,Un craquement sinistre. Un rayon de la roue a cédé dans une ornière.
+event.roue_cassee.charron,Payer un charron du village
+event.roue_cassee.soi_meme,Réparer soi-même
+event.roue_cassee.out.repare,"Le charron fait du bon travail, et le sait."
+event.roue_cassee.out.bricole,"Deux jours de jurons, mais la roue tient."
+event.roue_cassee.out.renverse,La roue lâche de nouveau. Une partie du chargement finit dans le fossé.
+event.moine_malade.title,Un moine fiévreux
+event.moine_malade.text,Un frère mendiant grelotte au bord du chemin. Il vient de loin et parle de bien des marchés.
+event.moine_malade.aider,Le soigner un jour
+event.moine_malade.passer,Passer son chemin
+event.moine_malade.out.benit,"Guéri, il te bénit et te raconte les prix qu’il a vus en route."
+event.moine_malade.out.rien,Tu détournes les yeux. La route est longue.
+event.colporteur.title,Un colporteur bavard
+event.colporteur.text,"Un colporteur te propose les dernières nouvelles de ta destination. « Toutes fraîches, messire ! »"
+event.colporteur.acheter_nouvelles,Payer 5 écus pour les nouvelles
+event.colporteur.decliner,Décliner poliment
+event.colporteur.out.nouvelles,"Il connaît tous les prix du marché. Il ne ment pas, pour une fois."
+event.colporteur.out.rien,Il haussera les prix pour le suivant.
+event.boue.title,Chemin de boue
+event.boue.text,La pluie a changé la route en fondrière. Les roues s’enfoncent jusqu’au moyeu.
+event.boue.attendre,Attendre que ça sèche
+event.boue.forcer,Forcer le passage
+event.boue.out.attend,"Une journée perdue, mais rien de cassé."
+event.boue.out.passe,"À force de pousser, tu passes. Crotté mais fier."
+event.boue.out.embourbe,"Embourbé. Il faut décharger, et quelques marchandises restent dans la boue."
+event.contrebandier.title,Un homme encapuchonné
+event.contrebandier.text,"À l’auberge, un inconnu te montre deux sacs de poivre. « 72 écus le sac. Ne demande pas d’où il vient. »"
+event.contrebandier.acheter,Acheter les deux sacs (144 écus)
+event.contrebandier.decliner,Refuser
+event.contrebandier.out.bonne_affaire,"Du vrai poivre, et à prix d’ami."
+event.contrebandier.out.sable,Tu ouvres les sacs le lendemain : du sable poivré. L’homme est loin.
+event.contrebandier.out.rien,Il disparaît dans la nuit.
+event.pelerins.title,Des pèlerins
+event.pelerins.text,"Une troupe de pèlerins demande à marcher avec toi. Ils sont lents, mais ils paient."
+event.pelerins.escorter,Les accompagner
+event.pelerins.decliner,Garder ton allure
+event.pelerins.out.merci,Ils te paient 12 écus et prient pour tes affaires.
+event.pelerins.out.rien,Ils te souhaitent bon vent.
+event.pont_effondre.title,Le pont s’est effondré
+event.pont_effondre.text,Il ne reste du pont que deux piles et un panneau : « Réparation à la Saint-Jean ».
+event.pont_effondre.attendre,Attendre le passeur
+event.pont_effondre.gue,Tenter le gué
+event.pont_effondre.detour,Faire le détour
+event.pont_effondre.out.attend,Le passeur arrive enfin. Deux jours de perdus.
+event.pont_effondre.out.traverse,"L’eau monte jusqu’aux essieux, mais tu passes."
+event.pont_effondre.out.emporte,Le courant emporte une partie du chargement.
+event.pont_effondre.out.detour,"Une journée de plus, mais au sec."
+event.douanier.title,Un douanier zélé
+event.douanier.text,Un douanier veut « inspecter » ta cargaison. Il lorgne surtout ta bourse.
+event.douanier.payer,Payer la taxe (5 %)
+event.douanier.discuter,Discuter le tarif
+event.douanier.out.paye,Il tamponne un parchemin que personne ne lira.
+event.douanier.out.convaincu,Ton éloquence l’endort. Il te laisse passer.
+event.douanier.out.furieux,Il double la taxe « pour outrage ».
+menu.title,Menu
+menu.resume,Reprendre
+menu.save,Sauvegarder
+menu.load,Charger
+menu.settings,Réglages
+menu.keys,Raccourcis clavier
+menu.quit,Retour à l’écran titre
+menu.seed,Graine du monde : {seed} · {diff}
+keys.note,La manette et la configuration des touches arriveront à l’étape 8.
+newgame.title,Nouvelle partie
+newgame.intro,"Le 2 février 1350, jour de la Chandeleur. La peste s’éloigne, les affaires reprennent."
+newgame.name,Ton nom
+newgame.origin,Ta ville d’origine
+newgame.difficulty,Difficulté
+newgame.seed,Graine du monde
+newgame.reroll,Tirer
+newgame.seed_help,Même graine = même monde et mêmes événements. Partage-la !
+newgame.start,Prendre la route
+save.title_save,Sauvegarder
+save.title_load,Charger une partie
+save.auto,Sauvegarde automatique
+save.slot,Emplacement {n}
+save.save,Sauvegarder
+save.overwrite,Écraser
+save.load,Charger
+save.delete,Supprimer
+save.empty,Vide
+save.on_road,sur la route
+save.auto_label,Arrivée à {city}
+save.manual_label,Emplacement {n}
+save.error.corrupt,Sauvegarde illisible.
+save.error.newer,Sauvegarde faite avec une version plus récente du jeu.
+save.error.no_migration,Sauvegarde trop ancienne pour être convertie.
+settings.title,Réglages
+settings.textScale,Taille du texte
+settings.musicVolume,Musique
+settings.sfxVolume,Effets sonores
+settings.reduceMotion,Réduire les animations
+settings.dangerLayer,Afficher la couche « dangers » sur la carte
+settings.subtitles,Sous-titres des voix
+settings.advisor,Conseiller (bonnes affaires connues)
+settings.language,Langue
+settings.note,Les réglages sont gardés sur cet appareil.
+toast.welcome.title,"Bienvenue, {name}"
+toast.welcome.body,"Achète bas, transporte, revends haut. Le conseiller te montre où commencer."
+toast.loaded,Partie chargée
+toast.load_error,Chargement impossible
+toast.arrived,Arrivée à {city}
+toast.autosaved,Partie sauvegardée automatiquement.
+toast.sold_profit,Bonne affaire !
+toast.sold_loss,Vente à perte
+toast.sold_body,{what} pour {total} écus · bénéfice {profit}
+hint.market,"<b>Ton premier marché.</b> Le <b>conseiller</b> te montre les affaires connues. Clique sur une marchandise, choisis une quantité : l’aperçu te dit comment le prix va bouger. Survole un prix pour savoir <i>pourquoi</i> il est haut ou bas."
+hint.travel,"<b>Prendre la route.</b> Compare les jours, les frais et le <b>danger</b>. Les prix d’une ville lointaine datent de ta dernière visite : leur âge est indiqué."
+credits.title,Crédits
+credits.body,"<p><b>Le Marchand</b> — conception, code, sons et musique générés pour le projet.</p><p>Polices : <i>Pirata One</i> (Rodrigo Fuenzalida, SIL OFL 1.1) et <i>EB Garamond</i> (Georg Duffner, Octavio Pardo, SIL OFL 1.1).</p><p>Moteur : PixiJS (MIT). Détails dans docs/credits.md.</p>"
+keys.0,Marché
+keys.1,Voyager
+keys.2,Nouvelles
+keys.3,Écurie
+keys.4,Journal
+keys.5,Choisir une marchandise
+keys.6,Quantité −1 / +1
+keys.7,Quantité −10 / +10
+keys.8,Valider l’achat ou la vente
+keys.9,Mode achat / vente
+keys.10,Pause du voyage
+keys.11,"Vitesse ×1, ×2, ×4, ×8"
+keys.12,Menu
+keys.13,Outils de debug
+market.keep_travel_money,"Attention : il ne te restera que {left} écus, et le voyage le moins cher en coûte {n}."

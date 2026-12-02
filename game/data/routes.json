@@ -1,0 +1,16 @@
+{
+  "routes": [
+    { "id": "paris-rouen",   "a": "paris",  "b": "rouen",  "type": "land", "km": 135, "toll": 3, "danger": 1, "terrain": "plaine",
+      "path": [[1.75, 49.18]] },
+    { "id": "paris-gand",    "a": "paris",  "b": "gand",   "type": "land", "km": 285, "toll": 6, "danger": 3, "terrain": "plaine",
+      "path": [[2.6, 49.4], [2.95, 50.3], [3.25, 50.75]] },
+    { "id": "rouen-bruges",  "a": "rouen",  "b": "bruges", "type": "land", "km": 290, "toll": 5, "danger": 3, "terrain": "cote",
+      "path": [[1.85, 50.1], [2.25, 50.7], [2.8, 51.0]] },
+    { "id": "bruges-gand",   "a": "bruges", "b": "gand",   "type": "land", "km": 50,  "toll": 1, "danger": 0, "terrain": "plaine",
+      "path": [] },
+    { "id": "gand-anvers",   "a": "gand",   "b": "anvers", "type": "land", "km": 60,  "toll": 2, "danger": 1, "terrain": "plaine",
+      "path": [[4.05, 51.12]] },
+    { "id": "bruges-anvers", "a": "bruges", "b": "anvers", "type": "land", "km": 90,  "toll": 2, "danger": 2, "terrain": "marais",
+      "path": [[3.8, 51.3]] }
+  ]
+}

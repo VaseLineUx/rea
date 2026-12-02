@@ -1,0 +1,89 @@
+{
+  "cities": [
+    {
+      "id": "paris", "lon": 2.35, "lat": 48.86, "population": 200000, "region": "france", "faction": "france",
+      "tax": 0.05, "landmark": "cathedral_twin",
+      "fairs": [ { "id": "lendit", "month": 6, "day": 11, "length": 14, "demand": { "drap": 1.6, "epices": 1.8, "laine": 1.3 } } ],
+      "market": {
+        "ble":    { "prod": 30,  "cons": 24 },
+        "sel":    { "prod": 5,   "cons": 7 },
+        "hareng": { "prod": 6,   "cons": 9 },
+        "laine":  { "prod": 4,   "cons": 5 },
+        "biere":  { "prod": 8,   "cons": 9 },
+        "drap":   { "prod": 4,   "cons": 6 },
+        "vin":    { "prod": 9,   "cons": 7 },
+        "epices": { "prod": 0.5, "cons": 0.7 }
+      },
+      "recipes": [],
+      "origin": { "startCargo": { "vin": 3 } }
+    },
+    {
+      "id": "rouen", "lon": 1.10, "lat": 49.44, "population": 40000, "region": "france", "faction": "france",
+      "tax": 0.04, "landmark": "spire",
+      "fairs": [ { "id": "saint_romain", "month": 10, "day": 23, "length": 10, "demand": { "drap": 1.5, "vin": 1.5, "epices": 1.6 } } ],
+      "market": {
+        "ble":    { "prod": 9,    "cons": 9 },
+        "sel":    { "prod": 6,    "cons": 4 },
+        "hareng": { "prod": 7,    "cons": 4.5 },
+        "laine":  { "prod": 2,    "cons": 2.5 },
+        "biere":  { "prod": 3,    "cons": 3.5 },
+        "drap":   { "prod": 2,    "cons": 2.2 },
+        "vin":    { "prod": 3,    "cons": 4 },
+        "epices": { "prod": 0.15, "cons": 0.25 }
+      },
+      "recipes": [],
+      "origin": { "startCargo": { "sel": 6 } }
+    },
+    {
+      "id": "bruges", "lon": 3.22, "lat": 51.21, "population": 45000, "region": "flandres", "faction": "flandre",
+      "tax": 0.04, "landmark": "belfry",
+      "fairs": [ { "id": "bruges_mai", "month": 5, "day": 1, "length": 28, "demand": { "drap": 1.4, "vin": 1.5, "epices": 1.3 } } ],
+      "market": {
+        "ble":    { "prod": 5,   "cons": 5.5 },
+        "sel":    { "prod": 3,   "cons": 4 },
+        "hareng": { "prod": 7,   "cons": 5 },
+        "laine":  { "prod": 6,   "cons": 4 },
+        "biere":  { "prod": 1,   "cons": 4 },
+        "drap":   { "prod": 3,   "cons": 3 },
+        "vin":    { "prod": 2.5, "cons": 3.5 },
+        "epices": { "prod": 0.6, "cons": 0.4 }
+      },
+      "recipes": [ { "id": "brasserie", "capacity": 1.5 } ],
+      "origin": { "startCargo": { "hareng": 6 } }
+    },
+    {
+      "id": "gand", "lon": 3.72, "lat": 51.05, "population": 60000, "region": "flandres", "faction": "flandre",
+      "tax": 0.04, "landmark": "belfry_church",
+      "fairs": [],
+      "market": {
+        "ble":    { "prod": 3,    "cons": 5 },
+        "sel":    { "prod": 2,    "cons": 3 },
+        "hareng": { "prod": 2,    "cons": 3 },
+        "laine":  { "prod": 4,    "cons": 1 },
+        "biere":  { "prod": 3,    "cons": 4 },
+        "drap":   { "prod": 0,    "cons": 1.2 },
+        "vin":    { "prod": 1.5,  "cons": 2.5 },
+        "epices": { "prod": 0.12, "cons": 0.2 }
+      },
+      "recipes": [ { "id": "tissage", "capacity": 2 } ],
+      "origin": { "startCargo": { "drap": 1 } }
+    },
+    {
+      "id": "anvers", "lon": 4.40, "lat": 51.22, "population": 18000, "region": "flandres", "faction": "brabant",
+      "tax": 0.03, "landmark": "tall_spire",
+      "fairs": [ { "id": "saint_bavon", "month": 10, "day": 1, "length": 21, "demand": { "drap": 1.5, "epices": 1.5, "vin": 1.4 } } ],
+      "market": {
+        "ble":    { "prod": 5,    "cons": 3 },
+        "sel":    { "prod": 5,    "cons": 3 },
+        "hareng": { "prod": 3,    "cons": 2.5 },
+        "laine":  { "prod": 1.5,  "cons": 2 },
+        "biere":  { "prod": 0,    "cons": 3.5 },
+        "drap":   { "prod": 1,    "cons": 1.5 },
+        "vin":    { "prod": 2,    "cons": 2 },
+        "epices": { "prod": 0.25, "cons": 0.3 }
+      },
+      "recipes": [ { "id": "brasserie", "capacity": 3 } ],
+      "origin": { "startCargo": { "biere": 6 } }
+    }
+  ]
+}

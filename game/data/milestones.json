@@ -1,0 +1,13 @@
+{
+  "milestones": [
+    { "id": "first_profit",  "type": "saleProfit", "value": 1 },
+    { "id": "big_sale",      "type": "saleProfit", "value": 100 },
+    { "id": "worth_500",     "type": "netWorth",   "value": 500 },
+    { "id": "horse",         "type": "vehicle",    "value": "charrette_cheval" },
+    { "id": "worth_1000",    "type": "netWorth",   "value": 1000 },
+    { "id": "all_cities",    "type": "visitedAll", "value": 0 },
+    { "id": "chariot",       "type": "vehicle",    "value": "chariot" },
+    { "id": "worth_2500",    "type": "netWorth",   "value": 2500 },
+    { "id": "worth_5000",    "type": "netWorth",   "value": 5000 }
+  ]
+}

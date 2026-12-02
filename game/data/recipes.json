@@ -1,0 +1,6 @@
+{
+  "recipes": [
+    { "id": "tissage",   "inputs": { "laine": 2 }, "outputs": { "drap": 1 } },
+    { "id": "brasserie", "inputs": { "ble": 1 },   "outputs": { "biere": 2 } }
+  ]
+}
