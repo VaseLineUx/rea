@@ -16,7 +16,7 @@ import { tip, hideTooltip } from './tooltip';
 import { skylineSvg } from './skyline';
 import { applySettings, loadSettings, saveSettings, type Settings } from './settings';
 import { renderMarket } from './panels/market';
-import { renderTravel, renderEnRoute } from './panels/travel';
+import { journeyBar, renderEnRoute, renderTravel } from './panels/travel';
 import { renderNews } from './panels/news';
 import { renderStable } from './panels/stable';
 import { renderJournal } from './panels/journal';
@@ -45,6 +45,9 @@ export class App {
   tradeQty = 1;
   sortKey = 'default';
   sortDir: 1 | -1 = 1;
+  tierFilter = 'all';
+  /** Marchandises affichées dans le tableau (pour la navigation au clavier). */
+  visibleGoods: string[] = [];
   selectedDest: string | null = null;
   journalFilter = 'all';
   speed = 1;
@@ -132,14 +135,24 @@ export class App {
     }
   }
 
-  saveSlot(slot: string): void {
+  saveSlot(slot: string): boolean {
     const g = this.game;
-    if (!g) return;
-    this.saves.write(slot, g.state, {
-      label: slot === AUTO_SLOT ? t('save.auto_label', { city: t(`city.${g.player.location ?? g.player.travel?.to}`) }) : t('save.manual_label', { n: slot }),
-      day: g.day, dateText: fmtDate(g.date), money: g.player.money, location: g.player.location, playerName: g.player.name,
-    });
+    if (!g) return false;
+    try {
+      this.saves.write(slot, g.state, {
+        label: slot === AUTO_SLOT ? t('save.auto_label', { city: t(`city.${g.player.location ?? g.player.travel?.to}`) }) : t('save.manual_label', { n: slot }),
+        day: g.day, dateText: fmtDate(g.date), money: g.player.money, location: g.player.location, playerName: g.player.name,
+      });
+      return true;
+    } catch (e) {
+      // On prévient une seule fois par session : le jeu continue, mais le joueur sait qu'il doit libérer de la place.
+      if (!this.saveErrorShown) { audio.error(); toast(t('toast.save_error'), t(String((e as Error).message))); }
+      this.saveErrorShown = true;
+      return false;
+    }
   }
+
+  private saveErrorShown = false;
 
   autosave(): void { this.saveSlot(AUTO_SLOT); }
 
@@ -156,11 +169,13 @@ export class App {
     this.game = g;
     this.selectedGood = null; this.selectedDest = null; this.paused = false; this.acc = 0;
     this.buildShell();
+    const here = g.player.location ?? g.player.travel?.to;
+    if (here) this.map.focusOn([here, ...g.neighbours(here).filter((c) => g.planTrip(c)?.route.type === 'land' || g.neighbours(here).length < 4)], 2.5);
     const b = g.bus;
     this.unsubs.push(
       b.on('change', () => { this.render(); this.scheduleAutosave(); }),
       b.on('trade', (e) => this.onTrade(e)),
-      b.on('depart', () => { sealStamp(); audio.seal(); audio.wheels(); audio.setMood('travel'); }),
+      b.on('depart', (e) => { sealStamp(); audio.seal(); audio.wheels(); audio.setMood('travel'); this.map.focusOn([e.from, e.to], 1.5); }),
       b.on('arrive', (e) => this.onArrive(e.city)),
       b.on('travelEvent', () => { audio.quill(); audio.setMood('event'); openEventModal(this); }),
       b.on('milestone', (e) => { audio.fanfare(); banner(t('milestone.kicker'), t(`milestone.${e.id}`)); }),
@@ -178,7 +193,7 @@ export class App {
     closeModal();
     this.titleEl?.remove(); this.titleEl = null;
     this.hud?.remove(); this.panel?.remove();
-    this.map.setState({ current: null, selected: null, travel: null, reachable: [] });
+    this.map.setState({ current: null, selected: null, travel: null, reachable: [], plan: [], rivals: [] });
   }
 
   private buildShell(): void {
@@ -215,6 +230,8 @@ export class App {
     } else {
       const city = g.player.location!;
       this.panel.append(this.cityHead(city, false));
+      const bar = journeyBar(this);
+      if (bar) this.panel.append(bar);
       const tabs = h('div', { class: 'tabs', role: 'tablist' }, TABS.map((tb) =>
         h('button', {
           class: 'tab', role: 'tab', 'aria-selected': String(this.tab === tb.id),
@@ -231,12 +248,33 @@ export class App {
     this.panelBody.scrollTop = scroll;
     // Carte
     const loc = g.player.location;
+    const closed: string[] = []; const danger: Record<string, number> = {};
+    for (const r of g.data.routes) { if (!g.routeIsOpen(r)) closed.push(r.id); danger[r.id] = g.dangerOf(r); }
     this.map.setState({
       current: loc,
       selected: this.tab === 'travel' ? this.selectedDest : null,
-      reachable: loc ? g.routesFrom(loc).map((r) => (r.a === loc ? r.b : r.a)) : [],
+      reachable: loc ? g.neighbours(loc) : [],
       travel: g.player.travel ? { routeId: g.player.travel.routeId, from: g.player.travel.from, to: g.player.travel.to, progress: g.travelProgress() } : null,
+      closed, danger,
+      rivals: g.world.rivals.filter((r) => r.leg && r.bankrupt === undefined).map((r) => ({
+        id: r.id, house: r.house, color: r.color, routeId: r.leg!.routeId, from: r.leg!.from, progress: Math.min(1, r.leg!.elapsed / r.leg!.days),
+      })),
     });
+    this.refreshMapPlan();
+  }
+
+  /** Surligne sur la carte le voyage prévu (destination choisie ou voyage en cours). */
+  refreshMapPlan(): void {
+    const g = this.game;
+    if (!g) return;
+    let plan: string[] = [];
+    const dest = g.player.journey?.dest ?? (this.tab === 'travel' ? this.selectedDest : null);
+    if (g.player.location && dest && dest !== g.player.location) plan = g.planJourney(dest)?.legs.map((l) => l.route.id) ?? [];
+    else if (g.player.travel && g.player.journey) {
+      const tr = g.player.travel;
+      plan = [tr.routeId];
+    }
+    this.map.setState({ plan, selected: this.tab === 'travel' ? this.selectedDest : null });
   }
 
   private renderHud(): void {
@@ -325,11 +363,13 @@ export class App {
   private onArrive(city: string): void {
     audio.bell();
     audio.setMood('city');
-    this.selectedDest = null;
+    const j = this.game?.player.journey;
+    this.selectedDest = j ? j.dest : null;
     this.tab = 'market';
     this.selectedGood = null;
     this.autosave();
-    toast(t('toast.arrived', { city: t(`city.${city}`) }), t('toast.autosaved'), 2600);
+    toast(t('toast.arrived', { city: t(`city.${city}`) }),
+      j ? tp('toast.stopover', { city: `city.${j.dest}` }) : t('toast.autosaved'), 2600);
   }
 
   onCityClick(id: string): void {
@@ -340,6 +380,8 @@ export class App {
     this.selectedDest = id;
     this.tab = 'travel';
     this.render();
+    const plan = g.planJourney(id);
+    if (plan) this.map.focusOn([g.player.location!, ...plan.legs.map((l) => l.to)], 2);
   }
 
   // ------------------------------------------------------------------ boucle de voyage
@@ -409,10 +451,13 @@ export class App {
       if (['1', '2', '3', '4'].includes(k)) this.setSpeed([1, 2, 4, 8][Number(k) - 1]);
       return;
     }
+    if (k === 'c' && g.player.journey && !e.ctrlKey && !e.metaKey) { this.continueJourney(); return; }
+    if ((e.key === '+' || e.key === '=') && !e.ctrlKey) { this.map.zoomBy(1.4); return; }
+    if (e.key === '-' && !e.ctrlKey && target.tagName !== 'INPUT') { this.map.zoomBy(1 / 1.4); return; }
     const map: Record<string, Tab> = { m: 'market', v: 'travel', n: 'news', e: 'stable', j: 'journal' };
     if (map[k] && !e.ctrlKey && !e.metaKey && !e.altKey) { this.tab = map[k]; audio.page(); this.render(); return; }
     if (this.tab === 'market') {
-      const goods = this.ctx.goods.map((x) => x.id);
+      const goods = this.visibleGoods.length ? this.visibleGoods : this.ctx.goods.map((x) => x.id);
       const i = this.selectedGood ? goods.indexOf(this.selectedGood) : -1;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -465,11 +510,30 @@ export class App {
     this.render();
   }
 
-  depart(to: string): void {
+  depart(to: string, routeId?: string): void {
     const g = this.game!;
-    if (!g.depart(to)) { audio.error(); return; }
+    if (!g.depart(to, routeId)) { audio.error(); return; }
     this.markHint('hint.travel');
     this.paused = false; this.acc = 0;
+  }
+
+  startJourney(dest: string): void {
+    const g = this.game!;
+    if (!g.startJourney(dest)) { audio.error(); return; }
+    this.markHint('hint.travel');
+    this.paused = false; this.acc = 0;
+  }
+
+  continueJourney(): void {
+    const g = this.game!;
+    if (!g.continueJourney()) { audio.error(); return; }
+    this.paused = false; this.acc = 0;
+  }
+
+  cancelJourney(): void {
+    this.game?.cancelJourney();
+    this.selectedDest = null;
+    audio.click();
   }
 
   // ------------------------------------------------------------------ aides contextuelles

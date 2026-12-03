@@ -73,6 +73,43 @@ function landmarkSvg(kind: string, W: number, H: number): string {
       return `<rect x="${x - 120}" y="${base - 44}" width="80" height="44" fill="${c}"/><path d="M${x - 92} ${base - 44} L${x - 80} ${base - 100} L${x - 68} ${base - 44}Z" fill="${c}"/>
         <rect x="${x - 14}" y="${base - 96}" width="28" height="96" fill="${c}"/><path d="M${x - 14} ${base - 96} L${x} ${base - 120} L${x + 14} ${base - 96}Z" fill="${c}"/>
         <rect x="${x + 50}" y="${base - 66}" width="26" height="66" fill="${c}"/>`;
+    case 'brick_gothic':
+      // Gothique de brique hanséatique : pignons à redents et deux flèches vertes.
+      return `<rect x="${x - 70}" y="${base - 48}" width="140" height="48" fill="${c}"/>
+        <path d="M${x - 70} ${base - 48} l10 -10 v-6 h8 v-6 h8 v-6 h8 v6 h8 v6 h8 v6 l10 10z" fill="${c}"/>
+        <rect x="${x + 10}" y="${base - 100}" width="22" height="100" fill="${c}"/><rect x="${x + 40}" y="${base - 100}" width="22" height="100" fill="${c}"/>
+        <path d="M${x + 10} ${base - 100} L${x + 21} ${base - 140} L${x + 32} ${base - 100}Z M${x + 40} ${base - 100} L${x + 51} ${base - 140} L${x + 62} ${base - 100}Z" fill="#3c5a48"/>`;
+    case 'stave':
+      return `<path d="M${x - 40} ${base} v-40 l40 -30 l40 30 v40z" fill="${c}"/><path d="M${x - 24} ${base - 58} l24 -22 l24 22z M${x - 12} ${base - 82} l12 -16 l12 16z" fill="${c}"/>
+        <path d="M${x - 90} ${base} v-26 l14 -12 l14 12 v26z M${x + 60} ${base} v-30 l16 -14 l16 14 v30z" fill="${c}"/>`;
+    case 'onion_dome':
+      return `<rect x="${x - 60}" y="${base - 50}" width="120" height="50" fill="${c}"/><rect x="${x - 14}" y="${base - 80}" width="28" height="30" fill="${c}"/>
+        <path d="M${x - 18} ${base - 80} q18 -36 18 -40 q0 4 18 40z" fill="#C9A227"/><path d="M${x} ${base - 124} v-12" stroke="#C9A227" stroke-width="3"/>
+        <rect x="${x - 52}" y="${base - 66}" width="16" height="16" fill="${c}"/><path d="M${x - 56} ${base - 66} q12 -22 12 -26 q0 4 12 26z" fill="#3c5a48"/>
+        <rect x="${x + 36}" y="${base - 66}" width="16" height="16" fill="${c}"/><path d="M${x + 32} ${base - 66} q12 -22 12 -26 q0 4 12 26z" fill="#3c5a48"/>`;
+    case 'tower':
+      // Une tour carrée crénelée au bord de l'eau.
+      return `<rect x="${x - 40}" y="${base - 72}" width="80" height="72" fill="${c}"/>
+        ${[0, 1, 2, 3, 4].map((i) => `<rect x="${x - 40 + i * 18}" y="${base - 82}" width="9" height="10" fill="${c}"/>`).join('')}
+        ${[-40, 30].map((dx) => `<rect x="${x + dx}" y="${base - 96}" width="10" height="24" fill="${c}"/><path d="M${x + dx - 2} ${base - 96} L${x + dx + 5} ${base - 108} L${x + dx + 12} ${base - 96}Z" fill="${c}"/>`).join('')}
+        <rect x="${x - 6}" y="${base - 30}" width="12" height="18" fill="#e8b85a" opacity=".5"/>`;
+    case 'fortress':
+      return `<path d="M${x - 110} ${base} v-30 h40 v-14 h10 v14 h60 v-36 h30 v36 h60 v-20 h10 v20 h10 v30z" fill="${c}"/>
+        <rect x="${x - 10}" y="${base - 92}" width="40" height="26" fill="${c}"/>
+        ${[0, 1, 2, 3].map((i) => `<rect x="${x - 10 + i * 11}" y="${base - 100}" width="6" height="8" fill="${c}"/>`).join('')}`;
+    case 'minaret':
+      return `<rect x="${x - 70}" y="${base - 40}" width="110" height="40" fill="${c}"/><path d="M${x - 50} ${base - 40} a30 30 0 0 1 60 0z" fill="${c}"/>
+        <rect x="${x + 50}" y="${base - 120}" width="14" height="120" fill="${c}"/><rect x="${x + 46}" y="${base - 96}" width="22" height="5" fill="${c}"/>
+        <path d="M${x + 50} ${base - 120} q7 -18 7 -22 q0 4 7 22z" fill="${c}"/><path d="M${x - 20} ${base - 70} v-8" stroke="${c}" stroke-width="3"/>`;
+    case 'campanile':
+      return `<rect x="${x - 90}" y="${base - 36}" width="110" height="36" fill="${c}"/><path d="M${x - 70} ${base - 36} a16 16 0 0 1 32 0z M${x - 30} ${base - 36} a16 16 0 0 1 32 0z" fill="${c}"/>
+        <rect x="${x + 40}" y="${base - 120}" width="22" height="120" fill="${c}"/><rect x="${x + 43}" y="${base - 112}" width="16" height="12" fill="#e8b85a" opacity=".5"/>
+        <path d="M${x + 38} ${base - 120} L${x + 51} ${base - 146} L${x + 64} ${base - 120}Z" fill="${c}"/>`;
+    case 'dome':
+      return `<rect x="${x - 80}" y="${base - 44}" width="160" height="44" fill="${c}"/><rect x="${x - 30}" y="${base - 64}" width="60" height="20" fill="${c}"/>
+        <path d="M${x - 34} ${base - 64} q34 -60 68 0z" fill="#8A4B26"/><path d="M${x - 34} ${base - 64} q34 -60 68 0" fill="none" stroke="${c}" stroke-width="2"/>
+        <rect x="${x - 5}" y="${base - 104}" width="10" height="12" fill="${c}"/>
+        <rect x="${x + 90}" y="${base - 96}" width="18" height="96" fill="${c}"/>`;
     case 'tall_spire':
     default:
       return `<rect x="${x - 40}" y="${base - 46}" width="80" height="46" fill="${c}"/><rect x="${x - 12}" y="${base - 90}" width="24" height="44" fill="${c}"/>

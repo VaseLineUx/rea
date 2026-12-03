@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "startYear": 1350,
   "startMonth": 2,
   "startDay": 2,
@@ -12,7 +12,7 @@
   "economy": {
     "elasticity": 0.9,
     "priceFloor": 0.35,
-    "priceCeiling": 3.0,
+    "priceCeiling": 4.0,
     "idealDays": 30,
     "spread": 0.08,
     "supplyShockDecay": 0.97,
@@ -20,12 +20,35 @@
     "supplyShockMax": 0.5,
     "dailyNoise": 0.04,
     "lentHerringDemand": 2.2,
-    "historyDays": 180,
+    "historyDays": 60,
     "backgroundTrade": {
-      "rate": 0.15,
-      "bandBase": 0.85,
-      "bandPerKm": 0.0015
-    }
+      "rate": 0.3,
+      "bandBase": 0.6,
+      "bandPerKm": 0.001,
+      "typeFactor": {
+        "land": 1,
+        "river": 0.5,
+        "sea": 0.3
+      },
+      "valueRef": 10,
+      "valueMin": 0.35,
+      "valueMax": 1.6
+    },
+    "derive": {
+      "supplyRatio": 1.0,
+      "recipeShare": 0.6,
+      "recipeUse": 0.85,
+      "prodIdealWeight": 0.5,
+      "localShare": {
+        "base": 0.5,
+        "artisanal": 0.25,
+        "luxe": 0,
+        "rare": 0
+      }
+    },
+    "consRatioMax": 1.3,
+    "surplusLoss": 0.1,
+    "surplusAt": 2.0
   },
   "travel": {
     "dayMsAt1x": 1500,
@@ -37,12 +60,55 @@
       12,
       1,
       2
+    ],
+    "riverDownKmDay": 70,
+    "riverUpKmDay": 28,
+    "seaKmDay": 110,
+    "freightPerDay": {
+      "river": 1,
+      "sea": 2
+    },
+    "freightPerUnitPer100km": {
+      "river": 0.06,
+      "sea": 0.03
+    },
+    "closedMonths": [
+      12,
+      1,
+      2
+    ],
+    "seaWinterDanger": 1,
+    "seaWinterMonths": [
+      11,
+      12,
+      1,
+      2
     ]
   },
   "knowledge": {
     "initialAgeMin": 8,
-    "initialAgeMax": 30
+    "initialAgeMax": 30,
+    "homeRegionOnly": true,
+    "gossipRadius": 1,
+    "courierBase": 6,
+    "courierPerDay": 0.6
   },
   "vehicleResale": 0.5,
-  "advisorCount": 3
+  "advisorCount": 3,
+  "rivals": {
+    "count": 14,
+    "moneyMin": 250,
+    "moneyMax": 2500,
+    "capacityMin": 60,
+    "capacityMax": 200,
+    "speedKmDay": 30,
+    "upkeepPerDay": 4,
+    "lookaheadHops": 3,
+    "minMargin": 0.12,
+    "replaceAfterDays": 60,
+    "activityMax": 240,
+    "houseCostFrom": 1500,
+    "houseCostRate": 0.002,
+    "lossPerDanger": 0.035
+  }
 }

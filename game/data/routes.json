@@ -1,16 +1,1997 @@
 {
-  "routes": [
-    { "id": "paris-rouen",   "a": "paris",  "b": "rouen",  "type": "land", "km": 135, "toll": 3, "danger": 1, "terrain": "plaine",
-      "path": [[1.75, 49.18]] },
-    { "id": "paris-gand",    "a": "paris",  "b": "gand",   "type": "land", "km": 285, "toll": 6, "danger": 3, "terrain": "plaine",
-      "path": [[2.6, 49.4], [2.95, 50.3], [3.25, 50.75]] },
-    { "id": "rouen-bruges",  "a": "rouen",  "b": "bruges", "type": "land", "km": 290, "toll": 5, "danger": 3, "terrain": "cote",
-      "path": [[1.85, 50.1], [2.25, 50.7], [2.8, 51.0]] },
-    { "id": "bruges-gand",   "a": "bruges", "b": "gand",   "type": "land", "km": 50,  "toll": 1, "danger": 0, "terrain": "plaine",
-      "path": [] },
-    { "id": "gand-anvers",   "a": "gand",   "b": "anvers", "type": "land", "km": 60,  "toll": 2, "danger": 1, "terrain": "plaine",
-      "path": [[4.05, 51.12]] },
-    { "id": "bruges-anvers", "a": "bruges", "b": "anvers", "type": "land", "km": 90,  "toll": 2, "danger": 2, "terrain": "marais",
-      "path": [[3.8, 51.3]] }
-  ]
+ "routes": [
+  {
+   "id": "paris-rouen",
+   "a": "paris",
+   "b": "rouen",
+   "type": "land",
+   "km": 130,
+   "toll": 2,
+   "danger": 1,
+   "terrain": "plaine",
+   "path": [
+    [
+     1.75,
+     49.18
+    ]
+   ]
+  },
+  {
+   "id": "paris-gand",
+   "a": "paris",
+   "b": "gand",
+   "type": "land",
+   "km": 305,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "plaine",
+   "path": [
+    [
+     2.6,
+     49.4
+    ],
+    [
+     2.95,
+     50.3
+    ],
+    [
+     3.25,
+     50.75
+    ]
+   ]
+  },
+  {
+   "id": "rouen-bruges",
+   "a": "rouen",
+   "b": "bruges",
+   "type": "land",
+   "km": 290,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "cote",
+   "path": [
+    [
+     1.85,
+     50.1
+    ],
+    [
+     2.25,
+     50.7
+    ],
+    [
+     2.8,
+     51.0
+    ]
+   ]
+  },
+  {
+   "id": "bruges-gand",
+   "a": "bruges",
+   "b": "gand",
+   "type": "land",
+   "km": 45,
+   "toll": 1,
+   "danger": 0,
+   "terrain": "plaine",
+   "path": []
+  },
+  {
+   "id": "gand-anvers",
+   "a": "gand",
+   "b": "anvers",
+   "type": "land",
+   "km": 60,
+   "toll": 1,
+   "danger": 1,
+   "terrain": "plaine",
+   "path": [
+    [
+     4.05,
+     51.12
+    ]
+   ]
+  },
+  {
+   "id": "bruges-anvers",
+   "a": "bruges",
+   "b": "anvers",
+   "type": "land",
+   "km": 95,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "marais",
+   "path": [
+    [
+     3.8,
+     51.3
+    ]
+   ]
+  },
+  {
+   "id": "paris-troyes",
+   "a": "paris",
+   "b": "troyes",
+   "type": "land",
+   "km": 165,
+   "toll": 3,
+   "danger": 1,
+   "terrain": "plaine",
+   "path": [
+    [
+     3.2,
+     48.5
+    ]
+   ]
+  },
+  {
+   "id": "troyes-lyon",
+   "a": "troyes",
+   "b": "lyon",
+   "type": "land",
+   "km": 335,
+   "toll": 6,
+   "danger": 2,
+   "terrain": "collines",
+   "path": [
+    [
+     4.6,
+     47.3
+    ],
+    [
+     4.85,
+     46.6
+    ]
+   ]
+  },
+  {
+   "id": "troyes-bale",
+   "a": "troyes",
+   "b": "bale",
+   "type": "land",
+   "km": 315,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "forets",
+   "path": [
+    [
+     5.3,
+     48.0
+    ],
+    [
+     6.5,
+     47.7
+    ]
+   ]
+  },
+  {
+   "id": "troyes-cologne",
+   "a": "troyes",
+   "b": "cologne",
+   "type": "land",
+   "km": 420,
+   "toll": 7,
+   "danger": 3,
+   "terrain": "forets",
+   "path": [
+    [
+     4.9,
+     49.3
+    ],
+    [
+     5.6,
+     50.2
+    ]
+   ]
+  },
+  {
+   "id": "anvers-cologne",
+   "a": "anvers",
+   "b": "cologne",
+   "type": "land",
+   "km": 210,
+   "toll": 4,
+   "danger": 2,
+   "terrain": "plaine",
+   "path": [
+    [
+     5.6,
+     51.0
+    ]
+   ]
+  },
+  {
+   "id": "paris-bordeaux",
+   "a": "paris",
+   "b": "bordeaux",
+   "type": "land",
+   "km": 575,
+   "toll": 10,
+   "danger": 3,
+   "terrain": "plaine",
+   "path": [
+    [
+     1.9,
+     47.9
+    ],
+    [
+     0.7,
+     46.6
+    ],
+    [
+     0.1,
+     45.6
+    ]
+   ]
+  },
+  {
+   "id": "lyon-montpellier",
+   "a": "lyon",
+   "b": "montpellier",
+   "type": "land",
+   "km": 300,
+   "toll": 5,
+   "danger": 2,
+   "terrain": "collines",
+   "path": [
+    [
+     4.75,
+     44.9
+    ],
+    [
+     4.4,
+     43.95
+    ]
+   ]
+  },
+  {
+   "id": "montpellier-marseille",
+   "a": "montpellier",
+   "b": "marseille",
+   "type": "land",
+   "km": 155,
+   "toll": 3,
+   "danger": 1,
+   "terrain": "cote",
+   "path": [
+    [
+     4.6,
+     43.7
+    ]
+   ]
+  },
+  {
+   "id": "montpellier-barcelone",
+   "a": "montpellier",
+   "b": "barcelone",
+   "type": "land",
+   "km": 345,
+   "toll": 6,
+   "danger": 3,
+   "terrain": "montagne",
+   "path": [
+    [
+     3.0,
+     43.2
+    ],
+    [
+     2.85,
+     42.5
+    ]
+   ]
+  },
+  {
+   "id": "bordeaux-montpellier",
+   "a": "bordeaux",
+   "b": "montpellier",
+   "type": "land",
+   "km": 495,
+   "toll": 8,
+   "danger": 3,
+   "terrain": "collines",
+   "path": [
+    [
+     0.4,
+     44.0
+    ],
+    [
+     1.44,
+     43.6
+    ],
+    [
+     2.35,
+     43.21
+    ]
+   ]
+  },
+  {
+   "id": "lyon-milan",
+   "a": "lyon",
+   "b": "milan",
+   "type": "land",
+   "km": 410,
+   "toll": 7,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     5.9,
+     45.55
+    ],
+    [
+     6.9,
+     45.2
+    ],
+    [
+     8.0,
+     45.2
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "bale-milan",
+   "a": "bale",
+   "b": "milan",
+   "type": "land",
+   "km": 305,
+   "toll": 5,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     8.3,
+     47.0
+    ],
+    [
+     8.6,
+     46.6
+    ],
+    [
+     8.95,
+     46.0
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "lyon-bale",
+   "a": "lyon",
+   "b": "bale",
+   "type": "land",
+   "km": 335,
+   "toll": 6,
+   "danger": 2,
+   "terrain": "collines",
+   "path": [
+    [
+     5.6,
+     46.5
+    ],
+    [
+     6.6,
+     47.1
+    ]
+   ]
+  },
+  {
+   "id": "cologne-hambourg",
+   "a": "cologne",
+   "b": "hambourg",
+   "type": "land",
+   "km": 420,
+   "toll": 7,
+   "danger": 3,
+   "terrain": "plaine",
+   "path": [
+    [
+     7.6,
+     51.95
+    ],
+    [
+     8.8,
+     53.1
+    ]
+   ]
+  },
+  {
+   "id": "hambourg-lubeck",
+   "a": "hambourg",
+   "b": "lubeck",
+   "type": "land",
+   "km": 65,
+   "toll": 1,
+   "danger": 1,
+   "terrain": "plaine",
+   "path": []
+  },
+  {
+   "id": "cologne-ratisbonne",
+   "a": "cologne",
+   "b": "ratisbonne",
+   "type": "land",
+   "km": 490,
+   "toll": 8,
+   "danger": 3,
+   "terrain": "forets",
+   "path": [
+    [
+     8.68,
+     50.11
+    ],
+    [
+     11.08,
+     49.45
+    ]
+   ]
+  },
+  {
+   "id": "ratisbonne-venise",
+   "a": "ratisbonne",
+   "b": "venise",
+   "type": "land",
+   "km": 495,
+   "toll": 8,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     11.4,
+     47.27
+    ],
+    [
+     11.35,
+     46.5
+    ],
+    [
+     12.2,
+     45.9
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "vienne-venise",
+   "a": "vienne",
+   "b": "venise",
+   "type": "land",
+   "km": 515,
+   "toll": 9,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     15.4,
+     47.07
+    ],
+    [
+     13.8,
+     46.6
+    ],
+    [
+     12.9,
+     45.9
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "vienne-raguse",
+   "a": "vienne",
+   "b": "raguse",
+   "type": "land",
+   "km": 730,
+   "toll": 12,
+   "danger": 5,
+   "terrain": "montagne",
+   "path": [
+    [
+     16.6,
+     46.4
+    ],
+    [
+     17.6,
+     44.5
+    ],
+    [
+     18.0,
+     43.3
+    ]
+   ]
+  },
+  {
+   "id": "dantzig-lubeck",
+   "a": "dantzig",
+   "b": "lubeck",
+   "type": "land",
+   "km": 645,
+   "toll": 11,
+   "danger": 3,
+   "terrain": "plaine",
+   "path": [
+    [
+     14.55,
+     53.43
+    ],
+    [
+     12.1,
+     54.1
+    ]
+   ]
+  },
+  {
+   "id": "dantzig-riga",
+   "a": "dantzig",
+   "b": "riga",
+   "type": "land",
+   "km": 515,
+   "toll": 9,
+   "danger": 4,
+   "terrain": "forets",
+   "path": [
+    [
+     21.0,
+     55.7
+    ]
+   ]
+  },
+  {
+   "id": "riga-novgorod",
+   "a": "riga",
+   "b": "novgorod",
+   "type": "land",
+   "km": 535,
+   "toll": 9,
+   "danger": 4,
+   "terrain": "forets",
+   "path": [
+    [
+     27.3,
+     57.8
+    ],
+    [
+     28.33,
+     57.81
+    ]
+   ]
+  },
+  {
+   "id": "dantzig-vienne",
+   "a": "dantzig",
+   "b": "vienne",
+   "type": "land",
+   "km": 850,
+   "toll": 14,
+   "danger": 4,
+   "terrain": "forets",
+   "path": [
+    [
+     17.0,
+     52.4
+    ],
+    [
+     17.03,
+     51.1
+    ],
+    [
+     17.6,
+     49.5
+    ]
+   ]
+  },
+  {
+   "id": "milan-genes",
+   "a": "milan",
+   "b": "genes",
+   "type": "land",
+   "km": 140,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "collines",
+   "path": [
+    [
+     8.9,
+     45.0
+    ]
+   ]
+  },
+  {
+   "id": "milan-venise",
+   "a": "milan",
+   "b": "venise",
+   "type": "land",
+   "km": 280,
+   "toll": 5,
+   "danger": 2,
+   "terrain": "plaine",
+   "path": [
+    [
+     10.0,
+     45.5
+    ],
+    [
+     11.0,
+     45.44
+    ]
+   ]
+  },
+  {
+   "id": "florence-pise",
+   "a": "florence",
+   "b": "pise",
+   "type": "land",
+   "km": 80,
+   "toll": 1,
+   "danger": 1,
+   "terrain": "plaine",
+   "path": []
+  },
+  {
+   "id": "florence-venise",
+   "a": "florence",
+   "b": "venise",
+   "type": "land",
+   "km": 245,
+   "toll": 4,
+   "danger": 3,
+   "terrain": "montagne",
+   "path": [
+    [
+     11.34,
+     44.49
+    ],
+    [
+     11.9,
+     44.9
+    ]
+   ]
+  },
+  {
+   "id": "florence-milan",
+   "a": "florence",
+   "b": "milan",
+   "type": "land",
+   "km": 290,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "montagne",
+   "path": [
+    [
+     10.33,
+     44.8
+    ]
+   ]
+  },
+  {
+   "id": "florence-naples",
+   "a": "florence",
+   "b": "naples",
+   "type": "land",
+   "km": 480,
+   "toll": 8,
+   "danger": 4,
+   "terrain": "collines",
+   "path": [
+    [
+     12.5,
+     41.9
+    ]
+   ]
+  },
+  {
+   "id": "genes-pise",
+   "a": "genes",
+   "b": "pise",
+   "type": "land",
+   "km": 160,
+   "toll": 3,
+   "danger": 2,
+   "terrain": "cote",
+   "path": [
+    [
+     9.8,
+     44.1
+    ]
+   ]
+  },
+  {
+   "id": "genes-marseille",
+   "a": "genes",
+   "b": "marseille",
+   "type": "land",
+   "km": 370,
+   "toll": 6,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     7.27,
+     43.7
+    ],
+    [
+     6.5,
+     43.3
+    ]
+   ]
+  },
+  {
+   "id": "barcelone-valence",
+   "a": "barcelone",
+   "b": "valence",
+   "type": "land",
+   "km": 355,
+   "toll": 6,
+   "danger": 3,
+   "terrain": "cote",
+   "path": [
+    [
+     0.8,
+     40.8
+    ]
+   ]
+  },
+  {
+   "id": "valence-seville",
+   "a": "valence",
+   "b": "seville",
+   "type": "land",
+   "km": 620,
+   "toll": 10,
+   "danger": 4,
+   "terrain": "montagne",
+   "path": [
+    [
+     -2.5,
+     38.6
+    ],
+    [
+     -4.8,
+     37.9
+    ]
+   ]
+  },
+  {
+   "id": "seville-lisbonne",
+   "a": "seville",
+   "b": "lisbonne",
+   "type": "land",
+   "km": 370,
+   "toll": 6,
+   "danger": 4,
+   "terrain": "collines",
+   "path": [
+    [
+     -7.9,
+     38.57
+    ]
+   ]
+  },
+  {
+   "id": "bordeaux-barcelone",
+   "a": "bordeaux",
+   "b": "barcelone",
+   "type": "land",
+   "km": 690,
+   "toll": 12,
+   "danger": 5,
+   "terrain": "montagne",
+   "path": [
+    [
+     -1.47,
+     43.5
+    ],
+    [
+     -1.64,
+     42.8
+    ],
+    [
+     0.9,
+     41.6
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "paris-rouen-fleuve",
+   "a": "paris",
+   "b": "rouen",
+   "type": "river",
+   "km": 120,
+   "toll": 1,
+   "danger": 0,
+   "terrain": "seine",
+   "path": [
+    [
+     2.0,
+     48.95
+    ],
+    [
+     1.5,
+     49.2
+    ]
+   ],
+   "downstream": "b"
+  },
+  {
+   "id": "lyon-marseille-fleuve",
+   "a": "lyon",
+   "b": "marseille",
+   "type": "river",
+   "km": 320,
+   "toll": 4,
+   "danger": 1,
+   "terrain": "rhone",
+   "path": [
+    [
+     4.83,
+     44.93
+    ],
+    [
+     4.8,
+     43.95
+    ],
+    [
+     4.65,
+     43.68
+    ]
+   ],
+   "downstream": "b"
+  },
+  {
+   "id": "bale-cologne-fleuve",
+   "a": "bale",
+   "b": "cologne",
+   "type": "river",
+   "km": 445,
+   "toll": 5,
+   "danger": 1,
+   "terrain": "rhin",
+   "path": [
+    [
+     7.75,
+     48.58
+    ],
+    [
+     8.45,
+     49.48
+    ],
+    [
+     8.27,
+     50.0
+    ],
+    [
+     7.6,
+     50.36
+    ]
+   ],
+   "downstream": "b"
+  },
+  {
+   "id": "cologne-anvers-fleuve",
+   "a": "cologne",
+   "b": "anvers",
+   "type": "river",
+   "km": 285,
+   "toll": 3,
+   "danger": 1,
+   "terrain": "rhin",
+   "path": [
+    [
+     6.17,
+     51.84
+    ],
+    [
+     5.4,
+     51.75
+    ],
+    [
+     4.6,
+     51.6
+    ]
+   ],
+   "downstream": "b"
+  },
+  {
+   "id": "ratisbonne-vienne-fleuve",
+   "a": "ratisbonne",
+   "b": "vienne",
+   "type": "river",
+   "km": 355,
+   "toll": 4,
+   "danger": 1,
+   "terrain": "danube",
+   "path": [
+    [
+     13.46,
+     48.57
+    ],
+    [
+     14.29,
+     48.31
+    ],
+    [
+     15.6,
+     48.4
+    ]
+   ],
+   "downstream": "b"
+  },
+  {
+   "id": "rouen-londres-mer",
+   "a": "rouen",
+   "b": "londres",
+   "type": "sea",
+   "km": 450,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "manche",
+   "path": [
+    [
+     0.1,
+     49.5
+    ],
+    [
+     0.5,
+     50.4
+    ],
+    [
+     1.5,
+     51.0
+    ],
+    [
+     1.4,
+     51.45
+    ]
+   ]
+  },
+  {
+   "id": "bruges-londres-mer",
+   "a": "bruges",
+   "b": "londres",
+   "type": "sea",
+   "km": 245,
+   "toll": 1,
+   "danger": 1,
+   "terrain": "manche",
+   "path": [
+    [
+     2.4,
+     51.4
+    ],
+    [
+     1.5,
+     51.5
+    ]
+   ]
+  },
+  {
+   "id": "anvers-londres-mer",
+   "a": "anvers",
+   "b": "londres",
+   "type": "sea",
+   "km": 335,
+   "toll": 1,
+   "danger": 2,
+   "terrain": "mer_du_nord",
+   "path": [
+    [
+     3.6,
+     51.5
+    ],
+    [
+     2.2,
+     51.6
+    ],
+    [
+     1.5,
+     51.5
+    ]
+   ]
+  },
+  {
+   "id": "bruges-hambourg-mer",
+   "a": "bruges",
+   "b": "hambourg",
+   "type": "sea",
+   "km": 655,
+   "toll": 3,
+   "danger": 2,
+   "terrain": "mer_du_nord",
+   "path": [
+    [
+     3.6,
+     51.6
+    ],
+    [
+     4.8,
+     53.3
+    ],
+    [
+     7.5,
+     54.0
+    ],
+    [
+     8.6,
+     54.0
+    ]
+   ]
+  },
+  {
+   "id": "londres-bergen-mer",
+   "a": "londres",
+   "b": "bergen",
+   "type": "sea",
+   "km": 1180,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "mer_du_nord",
+   "path": [
+    [
+     1.6,
+     51.6
+    ],
+    [
+     2.0,
+     54.0
+    ],
+    [
+     3.5,
+     58.0
+    ],
+    [
+     4.8,
+     60.1
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "hambourg-bergen-mer",
+   "a": "hambourg",
+   "b": "bergen",
+   "type": "sea",
+   "km": 910,
+   "toll": 4,
+   "danger": 2,
+   "terrain": "mer_du_nord",
+   "path": [
+    [
+     8.6,
+     54.0
+    ],
+    [
+     7.8,
+     56.5
+    ],
+    [
+     6.0,
+     58.6
+    ],
+    [
+     4.8,
+     60.1
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "lubeck-bergen-mer",
+   "a": "lubeck",
+   "b": "bergen",
+   "type": "sea",
+   "km": 1010,
+   "toll": 4,
+   "danger": 2,
+   "terrain": "skagerrak",
+   "path": [
+    [
+     11.0,
+     54.4
+    ],
+    [
+     11.0,
+     56.0
+    ],
+    [
+     10.6,
+     57.8
+    ],
+    [
+     7.0,
+     58.0
+    ],
+    [
+     4.8,
+     60.1
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "lubeck-visby-mer",
+   "a": "lubeck",
+   "b": "visby",
+   "type": "sea",
+   "km": 695,
+   "toll": 3,
+   "danger": 2,
+   "terrain": "baltique",
+   "path": [
+    [
+     11.0,
+     54.4
+    ],
+    [
+     14.0,
+     55.0
+    ],
+    [
+     17.0,
+     56.6
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "lubeck-dantzig-mer",
+   "a": "lubeck",
+   "b": "dantzig",
+   "type": "sea",
+   "km": 605,
+   "toll": 2,
+   "danger": 1,
+   "terrain": "baltique",
+   "path": [
+    [
+     11.0,
+     54.4
+    ],
+    [
+     14.5,
+     54.9
+    ],
+    [
+     18.0,
+     54.7
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "visby-riga-mer",
+   "a": "visby",
+   "b": "riga",
+   "type": "sea",
+   "km": 385,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "baltique",
+   "path": [
+    [
+     20.0,
+     57.5
+    ],
+    [
+     23.2,
+     57.4
+    ],
+    [
+     23.9,
+     57.1
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "visby-dantzig-mer",
+   "a": "visby",
+   "b": "dantzig",
+   "type": "sea",
+   "km": 390,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "baltique",
+   "path": [
+    [
+     18.5,
+     56.6
+    ],
+    [
+     18.9,
+     54.8
+    ]
+   ],
+   "winterClosed": true
+  },
+  {
+   "id": "riga-novgorod-mer",
+   "a": "riga",
+   "b": "novgorod",
+   "type": "sea",
+   "km": 990,
+   "toll": 4,
+   "danger": 3,
+   "terrain": "golfe",
+   "path": [
+    [
+     23.5,
+     57.9
+    ],
+    [
+     23.0,
+     59.4
+    ],
+    [
+     27.5,
+     59.9
+    ],
+    [
+     30.2,
+     59.95
+    ],
+    [
+     31.3,
+     59.9
+    ],
+    [
+     32.3,
+     59.2
+    ]
+   ],
+   "winterClosed": true,
+   "kmFactor": 1
+  },
+  {
+   "id": "londres-bordeaux-mer",
+   "a": "londres",
+   "b": "bordeaux",
+   "type": "sea",
+   "km": 1285,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "atlantique",
+   "path": [
+    [
+     1.4,
+     51.0
+    ],
+    [
+     -1.5,
+     50.2
+    ],
+    [
+     -5.3,
+     48.6
+    ],
+    [
+     -3.0,
+     46.5
+    ],
+    [
+     -1.4,
+     45.6
+    ]
+   ]
+  },
+  {
+   "id": "rouen-bordeaux-mer",
+   "a": "rouen",
+   "b": "bordeaux",
+   "type": "sea",
+   "km": 1105,
+   "toll": 4,
+   "danger": 3,
+   "terrain": "atlantique",
+   "path": [
+    [
+     0.1,
+     49.5
+    ],
+    [
+     -1.5,
+     49.8
+    ],
+    [
+     -5.3,
+     48.6
+    ],
+    [
+     -3.0,
+     46.5
+    ],
+    [
+     -1.4,
+     45.6
+    ]
+   ]
+  },
+  {
+   "id": "bruges-bordeaux-mer",
+   "a": "bruges",
+   "b": "bordeaux",
+   "type": "sea",
+   "km": 1315,
+   "toll": 5,
+   "danger": 3,
+   "terrain": "atlantique",
+   "path": [
+    [
+     2.4,
+     51.4
+    ],
+    [
+     1.2,
+     50.8
+    ],
+    [
+     -1.5,
+     50.2
+    ],
+    [
+     -5.3,
+     48.6
+    ],
+    [
+     -3.0,
+     46.5
+    ],
+    [
+     -1.4,
+     45.6
+    ]
+   ]
+  },
+  {
+   "id": "bordeaux-lisbonne-mer",
+   "a": "bordeaux",
+   "b": "lisbonne",
+   "type": "sea",
+   "km": 1400,
+   "toll": 6,
+   "danger": 4,
+   "terrain": "atlantique",
+   "path": [
+    [
+     -1.4,
+     45.6
+    ],
+    [
+     -5.0,
+     44.5
+    ],
+    [
+     -9.5,
+     43.3
+    ],
+    [
+     -9.6,
+     40.0
+    ],
+    [
+     -9.5,
+     38.75
+    ]
+   ]
+  },
+  {
+   "id": "lisbonne-seville-mer",
+   "a": "lisbonne",
+   "b": "seville",
+   "type": "sea",
+   "km": 550,
+   "toll": 2,
+   "danger": 3,
+   "terrain": "atlantique",
+   "path": [
+    [
+     -9.5,
+     38.6
+    ],
+    [
+     -9.0,
+     37.0
+    ],
+    [
+     -6.9,
+     36.8
+    ],
+    [
+     -6.35,
+     36.85
+    ]
+   ]
+  },
+  {
+   "id": "seville-valence-mer",
+   "a": "seville",
+   "b": "valence",
+   "type": "sea",
+   "km": 970,
+   "toll": 4,
+   "danger": 4,
+   "terrain": "detroit",
+   "path": [
+    [
+     -6.35,
+     36.8
+    ],
+    [
+     -5.6,
+     35.95
+    ],
+    [
+     -4.0,
+     36.4
+    ],
+    [
+     -1.8,
+     36.6
+    ],
+    [
+     -0.4,
+     38.0
+    ],
+    [
+     0.1,
+     39.0
+    ]
+   ]
+  },
+  {
+   "id": "lisbonne-bruges-mer",
+   "a": "lisbonne",
+   "b": "bruges",
+   "type": "sea",
+   "km": 1990,
+   "toll": 8,
+   "danger": 4,
+   "terrain": "atlantique",
+   "path": [
+    [
+     -9.6,
+     39.0
+    ],
+    [
+     -9.5,
+     43.3
+    ],
+    [
+     -5.3,
+     48.6
+    ],
+    [
+     -1.5,
+     50.2
+    ],
+    [
+     1.2,
+     50.8
+    ],
+    [
+     2.4,
+     51.4
+    ]
+   ]
+  },
+  {
+   "id": "valence-barcelone-mer",
+   "a": "valence",
+   "b": "barcelone",
+   "type": "sea",
+   "km": 320,
+   "toll": 1,
+   "danger": 2,
+   "terrain": "mediterranee",
+   "path": [
+    [
+     0.4,
+     39.9
+    ],
+    [
+     1.6,
+     41.0
+    ]
+   ]
+  },
+  {
+   "id": "barcelone-marseille-mer",
+   "a": "barcelone",
+   "b": "marseille",
+   "type": "sea",
+   "km": 360,
+   "toll": 1,
+   "danger": 2,
+   "terrain": "golfe_du_lion",
+   "path": [
+    [
+     3.3,
+     42.3
+    ],
+    [
+     4.4,
+     43.0
+    ]
+   ]
+  },
+  {
+   "id": "marseille-genes-mer",
+   "a": "marseille",
+   "b": "genes",
+   "type": "sea",
+   "km": 365,
+   "toll": 1,
+   "danger": 2,
+   "terrain": "mer_ligure",
+   "path": [
+    [
+     6.0,
+     43.0
+    ],
+    [
+     7.5,
+     43.5
+    ],
+    [
+     8.6,
+     44.2
+    ]
+   ]
+  },
+  {
+   "id": "barcelone-genes-mer",
+   "a": "barcelone",
+   "b": "genes",
+   "type": "sea",
+   "km": 700,
+   "toll": 3,
+   "danger": 3,
+   "terrain": "mer_ligure",
+   "path": [
+    [
+     3.5,
+     41.8
+    ],
+    [
+     6.5,
+     42.5
+    ],
+    [
+     8.4,
+     43.9
+    ]
+   ]
+  },
+  {
+   "id": "genes-pise-mer",
+   "a": "genes",
+   "b": "pise",
+   "type": "sea",
+   "km": 155,
+   "toll": 1,
+   "danger": 1,
+   "terrain": "mer_ligure",
+   "path": [
+    [
+     9.6,
+     44.0
+    ],
+    [
+     10.15,
+     43.7
+    ]
+   ]
+  },
+  {
+   "id": "pise-naples-mer",
+   "a": "pise",
+   "b": "naples",
+   "type": "sea",
+   "km": 520,
+   "toll": 2,
+   "danger": 3,
+   "terrain": "tyrrhenienne",
+   "path": [
+    [
+     10.5,
+     43.2
+    ],
+    [
+     11.5,
+     42.2
+    ],
+    [
+     13.0,
+     41.0
+    ],
+    [
+     14.1,
+     40.75
+    ]
+   ]
+  },
+  {
+   "id": "genes-naples-mer",
+   "a": "genes",
+   "b": "naples",
+   "type": "sea",
+   "km": 670,
+   "toll": 3,
+   "danger": 3,
+   "terrain": "tyrrhenienne",
+   "path": [
+    [
+     9.3,
+     43.7
+    ],
+    [
+     10.0,
+     42.6
+    ],
+    [
+     11.5,
+     42.0
+    ],
+    [
+     13.0,
+     41.0
+    ],
+    [
+     14.1,
+     40.75
+    ]
+   ]
+  },
+  {
+   "id": "valence-naples-mer",
+   "a": "valence",
+   "b": "naples",
+   "type": "sea",
+   "km": 1410,
+   "toll": 6,
+   "danger": 4,
+   "terrain": "mediterranee",
+   "path": [
+    [
+     1.5,
+     39.3
+    ],
+    [
+     5.0,
+     39.0
+    ],
+    [
+     9.3,
+     38.7
+    ],
+    [
+     12.5,
+     39.5
+    ],
+    [
+     14.0,
+     40.6
+    ]
+   ]
+  },
+  {
+   "id": "venise-raguse-mer",
+   "a": "venise",
+   "b": "raguse",
+   "type": "sea",
+   "km": 590,
+   "toll": 2,
+   "danger": 2,
+   "terrain": "adriatique",
+   "path": [
+    [
+     12.8,
+     45.0
+    ],
+    [
+     14.2,
+     44.2
+    ],
+    [
+     16.2,
+     43.2
+    ],
+    [
+     17.6,
+     42.8
+    ]
+   ]
+  },
+  {
+   "id": "raguse-naples-mer",
+   "a": "raguse",
+   "b": "naples",
+   "type": "sea",
+   "km": 1060,
+   "toll": 4,
+   "danger": 4,
+   "terrain": "ionienne",
+   "path": [
+    [
+     18.3,
+     42.2
+    ],
+    [
+     19.3,
+     40.6
+    ],
+    [
+     18.5,
+     39.7
+    ],
+    [
+     16.6,
+     38.6
+    ],
+    [
+     15.6,
+     38.1
+    ],
+    [
+     15.0,
+     39.6
+    ],
+    [
+     14.2,
+     40.6
+    ]
+   ]
+  },
+  {
+   "id": "raguse-constantinople-mer",
+   "a": "raguse",
+   "b": "constantinople",
+   "type": "sea",
+   "km": 1730,
+   "toll": 7,
+   "danger": 4,
+   "terrain": "egee",
+   "path": [
+    [
+     19.2,
+     41.0
+    ],
+    [
+     19.5,
+     39.4
+    ],
+    [
+     21.0,
+     37.2
+    ],
+    [
+     23.3,
+     36.3
+    ],
+    [
+     24.3,
+     37.5
+    ],
+    [
+     25.6,
+     39.8
+    ],
+    [
+     26.4,
+     40.2
+    ],
+    [
+     27.5,
+     40.7
+    ],
+    [
+     28.8,
+     40.95
+    ]
+   ]
+  },
+  {
+   "id": "constantinople-caffa-mer",
+   "a": "constantinople",
+   "b": "caffa",
+   "type": "sea",
+   "km": 730,
+   "toll": 3,
+   "danger": 4,
+   "terrain": "mer_noire",
+   "path": [
+    [
+     29.1,
+     41.3
+    ],
+    [
+     30.5,
+     42.0
+    ],
+    [
+     33.0,
+     43.8
+    ],
+    [
+     35.1,
+     44.7
+    ]
+   ],
+   "winterDanger": 1
+  },
+  {
+   "id": "raguse-alexandrie-mer",
+   "a": "raguse",
+   "b": "alexandrie",
+   "type": "sea",
+   "km": 1845,
+   "toll": 7,
+   "danger": 5,
+   "terrain": "mediterranee_orientale",
+   "path": [
+    [
+     19.2,
+     41.0
+    ],
+    [
+     19.5,
+     39.4
+    ],
+    [
+     20.5,
+     37.0
+    ],
+    [
+     23.5,
+     34.8
+    ],
+    [
+     27.5,
+     32.0
+    ],
+    [
+     29.8,
+     31.3
+    ]
+   ]
+  },
+  {
+   "id": "naples-alexandrie-mer",
+   "a": "naples",
+   "b": "alexandrie",
+   "type": "sea",
+   "km": 1975,
+   "toll": 8,
+   "danger": 5,
+   "terrain": "mediterranee_orientale",
+   "path": [
+    [
+     14.2,
+     40.5
+    ],
+    [
+     15.6,
+     38.2
+    ],
+    [
+     16.5,
+     37.0
+    ],
+    [
+     22.0,
+     34.0
+    ],
+    [
+     27.5,
+     32.0
+    ],
+    [
+     29.8,
+     31.3
+    ]
+   ]
+  },
+  {
+   "id": "constantinople-beyrouth-mer",
+   "a": "constantinople",
+   "b": "beyrouth",
+   "type": "sea",
+   "km": 1635,
+   "toll": 7,
+   "danger": 4,
+   "terrain": "levant",
+   "path": [
+    [
+     28.5,
+     40.5
+    ],
+    [
+     26.4,
+     40.2
+    ],
+    [
+     25.6,
+     39.0
+    ],
+    [
+     26.6,
+     37.0
+    ],
+    [
+     28.0,
+     36.2
+    ],
+    [
+     30.5,
+     36.2
+    ],
+    [
+     33.0,
+     35.8
+    ],
+    [
+     35.0,
+     34.2
+    ]
+   ]
+  },
+  {
+   "id": "alexandrie-beyrouth-mer",
+   "a": "alexandrie",
+   "b": "beyrouth",
+   "type": "sea",
+   "km": 640,
+   "toll": 3,
+   "danger": 3,
+   "terrain": "levant",
+   "path": [
+    [
+     30.5,
+     31.6
+    ],
+    [
+     33.0,
+     32.4
+    ],
+    [
+     35.0,
+     33.6
+    ]
+   ]
+  },
+  {
+   "id": "constantinople-alexandrie-mer",
+   "a": "constantinople",
+   "b": "alexandrie",
+   "type": "sea",
+   "km": 1440,
+   "toll": 6,
+   "danger": 5,
+   "terrain": "egee",
+   "path": [
+    [
+     28.5,
+     40.5
+    ],
+    [
+     26.4,
+     40.2
+    ],
+    [
+     25.6,
+     39.0
+    ],
+    [
+     26.0,
+     36.6
+    ],
+    [
+     27.3,
+     35.0
+    ],
+    [
+     29.5,
+     31.6
+    ]
+   ]
+  }
+ ]
 }

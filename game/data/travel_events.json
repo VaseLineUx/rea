@@ -1,438 +1,685 @@
 {
-  "events": [
+ "events": [
+  {
+   "id": "brigands",
+   "weight": 3,
+   "dangerMin": 1,
+   "art": "brigands",
+   "choices": [
     {
-      "id": "brigands",
-      "weight": 3,
-      "dangerMin": 1,
-      "art": "brigands",
-      "choices": [
-        {
-          "id": "payer",
-          "outcomes": [
-            {
-              "id": "paye",
-              "p": 1,
-              "effects": {
-                "moneyPct": -0.15,
-                "moneyMin": 5
-              }
-            }
-          ]
-        },
-        {
-          "id": "fuir",
-          "requires": {
-            "cargo": true
-          },
-          "outcomes": [
-            {
-              "id": "echappe",
-              "p": 0.6,
-              "effects": {}
-            },
-            {
-              "id": "rattrape",
-              "p": 0.4,
-              "effects": {
-                "cargoLossPct": 0.3
-              }
-            }
-          ]
-        },
-        {
-          "id": "combattre",
-          "outcomes": [
-            {
-              "id": "victoire",
-              "p": 0.45,
-              "effects": {
-                "moneyRange": [
-                  10,
-                  30
-                ]
-              }
-            },
-            {
-              "id": "defaite",
-              "p": 0.55,
-              "effects": {
-                "cargoLossPct": 0.4,
-                "days": 2
-              }
-            }
-          ]
-        }
-      ]
+     "id": "payer",
+     "outcomes": [
+      {
+       "id": "paye",
+       "p": 1,
+       "effects": {
+        "moneyPct": -0.15,
+        "moneyMin": 5
+       }
+      }
+     ]
     },
     {
-      "id": "peage_imprevu",
-      "weight": 2,
-      "dangerMin": 0,
-      "art": "castle",
-      "choices": [
-        {
-          "id": "payer",
-          "requires": {
-            "money": 8
-          },
-          "outcomes": [
-            {
-              "id": "paye",
-              "p": 1,
-              "effects": {
-                "money": -8
-              }
-            }
-          ]
-        },
-        {
-          "id": "refuser",
-          "outcomes": [
-            {
-              "id": "passe",
-              "p": 0.5,
-              "effects": {}
-            },
-            {
-              "id": "amende",
-              "p": 0.5,
-              "effects": {
-                "money": -20,
-                "days": 1
-              }
-            }
-          ]
-        }
-      ]
+     "id": "fuir",
+     "requires": {
+      "cargo": true
+     },
+     "outcomes": [
+      {
+       "id": "echappe",
+       "p": 0.6,
+       "effects": {}
+      },
+      {
+       "id": "rattrape",
+       "p": 0.4,
+       "effects": {
+        "cargoLossPct": 0.3
+       }
+      }
+     ]
     },
     {
-      "id": "roue_cassee",
-      "weight": 2,
-      "dangerMin": 0,
-      "art": "wheel",
-      "choices": [
-        {
-          "id": "charron",
-          "requires": {
-            "money": 6
-          },
-          "outcomes": [
-            {
-              "id": "repare",
-              "p": 1,
-              "effects": {
-                "money": -6,
-                "days": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "soi_meme",
-          "outcomes": [
-            {
-              "id": "bricole",
-              "p": 0.7,
-              "effects": {
-                "days": 2
-              }
-            },
-            {
-              "id": "renverse",
-              "p": 0.3,
-              "effects": {
-                "days": 3,
-                "cargoLossPct": 0.05
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "moine_malade",
-      "weight": 1.5,
-      "dangerMin": 0,
-      "art": "monk",
-      "choices": [
-        {
-          "id": "aider",
-          "outcomes": [
-            {
-              "id": "benit",
-              "p": 1,
-              "effects": {
-                "days": 1,
-                "reveal": "random"
-              }
-            }
-          ]
-        },
-        {
-          "id": "passer",
-          "outcomes": [
-            {
-              "id": "rien",
-              "p": 1,
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "colporteur",
-      "weight": 2,
-      "dangerMin": 0,
-      "art": "peddler",
-      "choices": [
-        {
-          "id": "acheter_nouvelles",
-          "requires": {
-            "money": 5
-          },
-          "outcomes": [
-            {
-              "id": "nouvelles",
-              "p": 1,
-              "effects": {
-                "money": -5,
-                "reveal": "destination"
-              }
-            }
-          ]
-        },
-        {
-          "id": "decliner",
-          "outcomes": [
-            {
-              "id": "rien",
-              "p": 1,
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "boue",
-      "weight": 2,
-      "dangerMin": 0,
-      "months": [
-        10,
-        11,
-        12,
-        1,
-        2,
-        3,
-        4
-      ],
-      "art": "rain",
-      "choices": [
-        {
-          "id": "attendre",
-          "outcomes": [
-            {
-              "id": "attend",
-              "p": 1,
-              "effects": {
-                "days": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "forcer",
-          "outcomes": [
-            {
-              "id": "passe",
-              "p": 0.6,
-              "effects": {}
-            },
-            {
-              "id": "embourbe",
-              "p": 0.4,
-              "effects": {
-                "days": 1,
-                "cargoLossPct": 0.05
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "contrebandier",
-      "weight": 1.2,
-      "dangerMin": 1,
-      "art": "smuggler",
-      "choices": [
-        {
-          "id": "acheter",
-          "requires": {
-            "space": 1,
-            "money": 144
-          },
-          "outcomes": [
-            {
-              "id": "bonne_affaire",
-              "p": 0.8,
-              "effects": {
-                "buyGood": {
-                  "good": "epices",
-                  "qty": 2,
-                  "priceFactor": 0.6
-                }
-              }
-            },
-            {
-              "id": "sable",
-              "p": 0.2,
-              "effects": {
-                "buyGood": {
-                  "good": "epices",
-                  "qty": 2,
-                  "priceFactor": 0.6,
-                  "fake": true
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "decliner",
-          "outcomes": [
-            {
-              "id": "rien",
-              "p": 1,
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pelerins",
-      "weight": 1.5,
-      "dangerMin": 0,
-      "art": "pilgrims",
-      "choices": [
-        {
-          "id": "escorter",
-          "outcomes": [
-            {
-              "id": "merci",
-              "p": 1,
-              "effects": {
-                "money": 12,
-                "days": 1
-              }
-            }
-          ]
-        },
-        {
-          "id": "decliner",
-          "outcomes": [
-            {
-              "id": "rien",
-              "p": 1,
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pont_effondre",
-      "weight": 1.5,
-      "dangerMin": 0,
-      "art": "bridge",
-      "choices": [
-        {
-          "id": "attendre",
-          "outcomes": [
-            {
-              "id": "attend",
-              "p": 1,
-              "effects": {
-                "days": 2
-              }
-            }
-          ]
-        },
-        {
-          "id": "gue",
-          "outcomes": [
-            {
-              "id": "traverse",
-              "p": 0.7,
-              "effects": {}
-            },
-            {
-              "id": "emporte",
-              "p": 0.3,
-              "effects": {
-                "cargoLossPct": 0.1
-              }
-            }
-          ]
-        },
-        {
-          "id": "detour",
-          "outcomes": [
-            {
-              "id": "detour",
-              "p": 1,
-              "effects": {
-                "days": 1
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "douanier",
-      "weight": 2,
-      "dangerMin": 1,
-      "art": "toll",
-      "choices": [
-        {
-          "id": "payer",
-          "requires": {
-            "cargo": true
-          },
-          "outcomes": [
-            {
-              "id": "paye",
-              "p": 1,
-              "effects": {
-                "cargoValuePct": -0.05
-              }
-            }
-          ]
-        },
-        {
-          "id": "discuter",
-          "requires": {
-            "cargo": true
-          },
-          "outcomes": [
-            {
-              "id": "convaincu",
-              "p": 0.5,
-              "effects": {}
-            },
-            {
-              "id": "furieux",
-              "p": 0.5,
-              "effects": {
-                "cargoValuePct": -0.1
-              }
-            }
-          ]
-        }
-      ]
+     "id": "combattre",
+     "outcomes": [
+      {
+       "id": "victoire",
+       "p": 0.45,
+       "effects": {
+        "moneyRange": [
+         10,
+         30
+        ]
+       }
+      },
+      {
+       "id": "defaite",
+       "p": 0.55,
+       "effects": {
+        "cargoLossPct": 0.4,
+        "days": 2
+       }
+      }
+     ]
     }
-  ]
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "peage_imprevu",
+   "weight": 2,
+   "dangerMin": 0,
+   "art": "castle",
+   "choices": [
+    {
+     "id": "payer",
+     "requires": {
+      "money": 8
+     },
+     "outcomes": [
+      {
+       "id": "paye",
+       "p": 1,
+       "effects": {
+        "money": -8
+       }
+      }
+     ]
+    },
+    {
+     "id": "refuser",
+     "outcomes": [
+      {
+       "id": "passe",
+       "p": 0.5,
+       "effects": {}
+      },
+      {
+       "id": "amende",
+       "p": 0.5,
+       "effects": {
+        "money": -20,
+        "days": 1
+       }
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land",
+    "river"
+   ]
+  },
+  {
+   "id": "roue_cassee",
+   "weight": 2,
+   "dangerMin": 0,
+   "art": "wheel",
+   "choices": [
+    {
+     "id": "charron",
+     "requires": {
+      "money": 6
+     },
+     "outcomes": [
+      {
+       "id": "repare",
+       "p": 1,
+       "effects": {
+        "money": -6,
+        "days": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "soi_meme",
+     "outcomes": [
+      {
+       "id": "bricole",
+       "p": 0.7,
+       "effects": {
+        "days": 2
+       }
+      },
+      {
+       "id": "renverse",
+       "p": 0.3,
+       "effects": {
+        "days": 3,
+        "cargoLossPct": 0.05
+       }
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "moine_malade",
+   "weight": 1.5,
+   "dangerMin": 0,
+   "art": "monk",
+   "choices": [
+    {
+     "id": "aider",
+     "outcomes": [
+      {
+       "id": "benit",
+       "p": 1,
+       "effects": {
+        "days": 1,
+        "reveal": "random"
+       }
+      }
+     ]
+    },
+    {
+     "id": "passer",
+     "outcomes": [
+      {
+       "id": "rien",
+       "p": 1,
+       "effects": {}
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land",
+    "river"
+   ]
+  },
+  {
+   "id": "colporteur",
+   "weight": 2,
+   "dangerMin": 0,
+   "art": "peddler",
+   "choices": [
+    {
+     "id": "acheter_nouvelles",
+     "requires": {
+      "money": 5
+     },
+     "outcomes": [
+      {
+       "id": "nouvelles",
+       "p": 1,
+       "effects": {
+        "money": -5,
+        "reveal": "destination"
+       }
+      }
+     ]
+    },
+    {
+     "id": "decliner",
+     "outcomes": [
+      {
+       "id": "rien",
+       "p": 1,
+       "effects": {}
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land",
+    "river"
+   ]
+  },
+  {
+   "id": "boue",
+   "weight": 2,
+   "dangerMin": 0,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "art": "rain",
+   "choices": [
+    {
+     "id": "attendre",
+     "outcomes": [
+      {
+       "id": "attend",
+       "p": 1,
+       "effects": {
+        "days": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "forcer",
+     "outcomes": [
+      {
+       "id": "passe",
+       "p": 0.6,
+       "effects": {}
+      },
+      {
+       "id": "embourbe",
+       "p": 0.4,
+       "effects": {
+        "days": 1,
+        "cargoLossPct": 0.05
+       }
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "contrebandier",
+   "weight": 1.2,
+   "dangerMin": 1,
+   "art": "smuggler",
+   "choices": [
+    {
+     "id": "acheter",
+     "requires": {
+      "space": 1,
+      "money": 144
+     },
+     "outcomes": [
+      {
+       "id": "bonne_affaire",
+       "p": 0.8,
+       "effects": {
+        "buyGood": {
+         "good": "epices",
+         "qty": 2,
+         "priceFactor": 0.6
+        }
+       }
+      },
+      {
+       "id": "sable",
+       "p": 0.2,
+       "effects": {
+        "buyGood": {
+         "good": "epices",
+         "qty": 2,
+         "priceFactor": 0.6,
+         "fake": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "decliner",
+     "outcomes": [
+      {
+       "id": "rien",
+       "p": 1,
+       "effects": {}
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "pelerins",
+   "weight": 1.5,
+   "dangerMin": 0,
+   "art": "pilgrims",
+   "choices": [
+    {
+     "id": "escorter",
+     "outcomes": [
+      {
+       "id": "merci",
+       "p": 1,
+       "effects": {
+        "money": 12,
+        "days": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "decliner",
+     "outcomes": [
+      {
+       "id": "rien",
+       "p": 1,
+       "effects": {}
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "pont_effondre",
+   "weight": 1.5,
+   "dangerMin": 0,
+   "art": "bridge",
+   "choices": [
+    {
+     "id": "attendre",
+     "outcomes": [
+      {
+       "id": "attend",
+       "p": 1,
+       "effects": {
+        "days": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "gue",
+     "outcomes": [
+      {
+       "id": "traverse",
+       "p": 0.7,
+       "effects": {}
+      },
+      {
+       "id": "emporte",
+       "p": 0.3,
+       "effects": {
+        "cargoLossPct": 0.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "detour",
+     "outcomes": [
+      {
+       "id": "detour",
+       "p": 1,
+       "effects": {
+        "days": 1
+       }
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land"
+   ]
+  },
+  {
+   "id": "douanier",
+   "weight": 2,
+   "dangerMin": 1,
+   "art": "toll",
+   "choices": [
+    {
+     "id": "payer",
+     "requires": {
+      "cargo": true
+     },
+     "outcomes": [
+      {
+       "id": "paye",
+       "p": 1,
+       "effects": {
+        "cargoValuePct": -0.05
+       }
+      }
+     ]
+    },
+    {
+     "id": "discuter",
+     "requires": {
+      "cargo": true
+     },
+     "outcomes": [
+      {
+       "id": "convaincu",
+       "p": 0.5,
+       "effects": {}
+      },
+      {
+       "id": "furieux",
+       "p": 0.5,
+       "effects": {
+        "cargoValuePct": -0.1
+       }
+      }
+     ]
+    }
+   ],
+   "routeTypes": [
+    "land",
+    "river"
+   ]
+  },
+  {
+   "id": "tempete",
+   "weight": 3,
+   "dangerMin": 1,
+   "art": "storm",
+   "routeTypes": [
+    "sea"
+   ],
+   "choices": [
+    {
+     "id": "abri",
+     "outcomes": [
+      {
+       "id": "abrite",
+       "p": 1,
+       "effects": {
+        "days": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "tenir",
+     "outcomes": [
+      {
+       "id": "passe",
+       "p": 0.6,
+       "effects": {}
+      },
+      {
+       "id": "jet",
+       "p": 0.4,
+       "effects": {
+        "cargoLossPct": 0.25
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pirates",
+   "weight": 2,
+   "dangerMin": 3,
+   "art": "pirates",
+   "routeTypes": [
+    "sea"
+   ],
+   "choices": [
+    {
+     "id": "rancon",
+     "outcomes": [
+      {
+       "id": "paye",
+       "p": 1,
+       "effects": {
+        "moneyPct": -0.2,
+        "moneyMin": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "fuir",
+     "outcomes": [
+      {
+       "id": "echappe",
+       "p": 0.5,
+       "effects": {
+        "days": 1
+       }
+      },
+      {
+       "id": "pris",
+       "p": 0.5,
+       "effects": {
+        "cargoLossPct": 0.5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calme_plat",
+   "weight": 2,
+   "dangerMin": 0,
+   "art": "calm",
+   "routeTypes": [
+    "sea"
+   ],
+   "choices": [
+    {
+     "id": "attendre",
+     "outcomes": [
+      {
+       "id": "vent",
+       "p": 1,
+       "effects": {
+        "days": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "rameurs",
+     "requires": {
+      "money": 10
+     },
+     "outcomes": [
+      {
+       "id": "rame",
+       "p": 1,
+       "effects": {
+        "money": -10
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "banc_de_sable",
+   "weight": 2,
+   "dangerMin": 0,
+   "art": "barge",
+   "routeTypes": [
+    "river"
+   ],
+   "choices": [
+    {
+     "id": "alleger",
+     "requires": {
+      "cargo": true
+     },
+     "outcomes": [
+      {
+       "id": "degage",
+       "p": 1,
+       "effects": {
+        "cargoLossPct": 0.05
+       }
+      }
+     ]
+    },
+    {
+     "id": "haleurs",
+     "requires": {
+      "money": 6
+     },
+     "outcomes": [
+      {
+       "id": "tire",
+       "p": 1,
+       "effects": {
+        "money": -6,
+        "days": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "attendre",
+     "outcomes": [
+      {
+       "id": "crue",
+       "p": 1,
+       "effects": {
+        "days": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marin_nouvelles",
+   "weight": 1.5,
+   "dangerMin": 0,
+   "art": "peddler",
+   "routeTypes": [
+    "sea",
+    "river"
+   ],
+   "choices": [
+    {
+     "id": "ecouter",
+     "requires": {
+      "money": 3
+     },
+     "outcomes": [
+      {
+       "id": "nouvelles",
+       "p": 1,
+       "effects": {
+        "money": -3,
+        "reveal": "random"
+       }
+      }
+     ]
+    },
+    {
+     "id": "decliner",
+     "outcomes": [
+      {
+       "id": "rien",
+       "p": 1,
+       "effects": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -321,3 +321,27 @@ table.market td, table.market th { overflow-wrap: anywhere; }
   table.market .col-best { white-space: normal; }
   table.market th { font-size: .7rem; letter-spacing: 0; }
 }
+
+/* ---------------------------------------------------------------- étape 2 : carte, voyages, rivaux */
+.map-controls { position: absolute; z-index: 5; display: flex; flex-direction: column; gap: .3rem; }
+.map-btn {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--or); cursor: pointer;
+  background: rgba(30, 42, 74, .85); color: var(--velin); font: 1.25rem/1 'EB Garamond', serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.map-btn:hover, .map-btn:focus-visible { background: var(--indigo); outline: 2px solid var(--or); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .2rem 0 .5rem; }
+.card.closed { opacity: .65; }
+.card.journey .legs { margin: .2rem 0; padding-left: 1.2rem; display: grid; gap: .1rem; }
+.card.journey .legs li { display: flex; justify-content: space-between; gap: .5rem; }
+.journey-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .45rem .75rem;
+  background: var(--indigo); color: var(--velin); border-bottom: 2px solid var(--or);
+}
+.journey-bar > span { flex: 1; min-width: 12rem; }
+.rival-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; border: 1px solid var(--encre); vertical-align: middle; }
+.log.knowledge li { align-items: center; }
+.log.knowledge .btn { margin-left: auto; }
+h4 { margin: .6rem 0 .2rem; font-family: 'Pirata One', serif; font-weight: 400; color: var(--sienne); font-size: 1.05rem; }
+.log.news li { display: block; }
+.log.knowledge li { grid-template-columns: 6.5rem 1fr auto; }

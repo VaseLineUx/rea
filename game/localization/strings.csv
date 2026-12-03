@@ -6,7 +6,7 @@ title.new,Nouvelle partie
 title.load,Charger
 title.settings,Réglages
 title.credits,Crédits
-title.foot,"Vertical Slice 0 · Flandres, Normandie et Île-de-France"
+title.foot,Étape 2 · 37 villes de Bergen à Alexandrie
 ui.close,Fermer
 ui.cancel,Annuler
 ui.ok,Bien
@@ -45,7 +45,7 @@ city.bruges,Bruges
 city.gand,Gand
 city.anvers,Anvers
 region.france,Royaume de France
-region.flandres,Comté de Flandre et Brabant
+region.flandres,"Flandre, Brabant et Angleterre"
 city.sub,{pop} âmes · taxe {tax} %
 origin.paris,La plus grande ville d’Occident. Tu pars avec 3 tonneaux de vin d’Île-de-France.
 origin.rouen,Le port de la Seine. Tu pars avec 6 sacs de sel de la baie.
@@ -70,35 +70,35 @@ recipe.brasserie,brasseurs
 good.ble,Blé
 good.ble.unit,setier
 good.ble.units,setiers
-good.ble.desc,Le pain de tous. Se garde mal sur la route. Moins cher après la moisson.
+good.ble.desc,Le pain de tous. Se garde mal sur la route. Moins cher après la moisson. Dantzig et Naples en exportent.
 good.sel,Sel
 good.sel.unit,sac
 good.sel.units,sacs
-good.sel.desc,Il conserve tout et ne se gâte jamais. Les salines de Zélande en regorgent.
+good.sel.desc,"Il conserve tout et ne se gâte jamais. Lunebourg (par Lübeck), Lisbonne et la Provence en regorgent."
 good.hareng,Hareng
 good.hareng.unit,caque
 good.hareng.units,caques
-good.hareng.desc,"Le poisson du carême. Pendant les 40 jours, tout le monde en veut. Il se gâte vite."
+good.hareng.desc,"Le poisson du carême. Bergen et la Baltique le salent. Pendant les 40 jours, tout le monde en veut. Il se gâte vite."
 good.laine,Laine brute
 good.laine.unit,balle
 good.laine.units,balles
-good.laine.desc,La laine anglaise fait tourner les métiers de Flandre.
+good.laine.desc,La laine anglaise fait tourner les métiers de Flandre et de Florence.
 good.biere,Bière
 good.biere.unit,tonnelet
 good.biere.units,tonnelets
-good.biere.desc,Brassée avec du blé. Les brasseurs d’Anvers en font plus qu’ils n’en boivent.
+good.biere.desc,Brassée avec du blé. Hambourg en exporte des navires entiers.
 good.drap,Drap
 good.drap.unit,pièce
 good.drap.units,pièces
-good.drap.desc,Le fameux drap flamand. Gand le tisse à partir de la laine.
+good.drap.desc,"Le drap de laine : Gand, Florence et Rouen le tissent. Plus cher que tout le reste, hors luxe."
 good.vin,Vin
 good.vin.unit,tonneau
 good.vin.units,tonneaux
-good.vin.desc,Le vin d’Île-de-France descend la Seine. Les Flamands l’adorent.
+good.vin.desc,"Bordeaux, Rhin, Bourgogne, Naples : le vin voyage partout. Les Hanséates le paient cher."
 good.epices,Épices
 good.epices.unit,sac
 good.epices.units,sacs
-good.epices.desc,"Poivre et cannelle arrivés de Venise par les galées. Léger, cher, jamais gâté."
+good.epices.desc,"Cannelle, gingembre, girofle : d’Alexandrie et de Beyrouth, par Venise. Léger, cher, jamais gâté."
 vehicle.charrette_bras,Charrette à bras
 vehicle.charrette_bras.desc,"Tes bras, deux roues et beaucoup de courage."
 vehicle.charrette_cheval,Charrette à cheval
@@ -473,3 +473,314 @@ keys.11,"Vitesse ×1, ×2, ×4, ×8"
 keys.12,Menu
 keys.13,Outils de debug
 market.keep_travel_money,"Attention : il ne te restera que {left} écus, et le voyage le moins cher en coûte {n}."
+good.seigle,Seigle
+good.seigle.unit,setier
+good.seigle.units,setiers
+good.seigle.desc,Le pain noir du Nord. Les plaines de Prusse et de Livonie en débordent ; on en manque au sud.
+good.bois,Bois
+good.bois.unit,stère
+good.bois.units,stères
+good.bois.desc,"Mâts, planches, tonneaux. Lourd. Les forêts baltes en regorgent ; l’Égypte et Venise n’en ont pas."
+good.poix,Poix
+good.poix.unit,baril
+good.poix.units,barils
+good.poix.desc,Goudron de résine pour calfater les coques. Riga et Dantzig la vendent à tous les chantiers navals.
+good.toile,Toile
+good.toile.unit,pièce
+good.toile.units,pièces
+good.toile.desc,"Lin de Champagne et de Brabant, futaine de Milan. Plus modeste que le drap, vendue partout."
+good.cuir,Cuir
+good.cuir.unit,ballot
+good.cuir.units,ballots
+good.cuir.desc,"Cordouan de Séville, peaux de Novgorod. Selles, bottes, reliures."
+good.fer,Fer
+good.fer.unit,saumon
+good.fer.units,saumons
+good.fer.desc,"Lingots de l’île d’Elbe (par Pise), de Styrie et du Rhin. Lourd. Les forges en font des outils."
+good.outils,Outils
+good.outils.unit,caisse
+good.outils.units,caisses
+good.outils.desc,"Faux, socs, couteaux, armures légères. Milan forge pour toute l’Europe."
+good.huile,Huile d’olive
+good.huile.unit,jarre
+good.huile.units,jarres
+good.huile.desc,"L’or liquide de Séville, de Naples et de Provence. Inconnue au Nord, où elle se vend cher."
+good.cire,Cire
+good.cire.unit,pain
+good.cire.units,pains
+good.cire.desc,Les forêts russes la fournissent ; les églises d’Occident la brûlent en cierges.
+good.fourrures,Fourrures
+good.fourrures.unit,timbre
+good.fourrures.units,timbres
+good.fourrures.desc,"Zibeline, martre, vair : la Hanse les achète à Novgorod, les princes les portent."
+good.ambre,Ambre
+good.ambre.unit,sac
+good.ambre.units,sacs
+good.ambre.desc,La résine d’or des côtes prussiennes. Les chapelets de Venise et de Bruges en sont faits.
+good.soie,Soie
+good.soie.unit,ballot
+good.soie.units,ballots
+good.soie.desc,"De Constantinople, de Lucques, de Valence. Très chère, très légère."
+good.sucre,Sucre
+good.sucre.unit,pain
+good.sucre.units,pains
+good.sucre.desc,"Le sucre de Chypre, d’Égypte et de Valence : un remède et un luxe d’apothicaire."
+good.alun,Alun
+good.alun.unit,sac
+good.alun.units,sacs
+good.alun.desc,"Il fixe les teintures. Sans alun, pas de drap écarlate : Gand et Florence en manquent toujours."
+good.verre,Verre de Murano
+good.verre.unit,caisse
+good.verre.units,caisses
+good.verre.desc,"Coupes, miroirs et perles de Venise. Fragile, cher, envié partout."
+good.poivre,Poivre
+good.poivre.unit,sac
+good.poivre.units,sacs
+good.poivre.desc,Venu des Indes par la mer Rouge. Alexandrie et Beyrouth le vendent aux galées de Venise.
+good.safran,Safran
+good.safran.unit,once
+good.safran.units,onces
+good.safran.desc,L’épice la plus chère au poids. Valence et la Catalogne le cultivent.
+good.encens,Encens
+good.encens.unit,sac
+good.encens.units,sacs
+good.encens.desc,Résine d’Arabie pour les églises. Rare au Nord.
+good.pierres,Pierres précieuses
+good.pierres.unit,bourse
+good.pierres.units,bourses
+good.pierres.desc,"Rubis, saphirs, perles d’Orient. Presque sans poids, et une fortune par bourse."
+recipe.forge,forgerons
+tier.base,de base
+tier.artisanal,artisanales
+tier.luxe,de luxe
+tier.rare,rares
+tier.all,toutes
+region.hanse,Hanse et Baltique
+region.empire,Saint-Empire
+region.iberie,Péninsule ibérique
+region.italie,Italie
+region.orient,Orient
+city.lubeck,Lübeck
+city.hambourg,Hambourg
+city.bergen,Bergen
+city.visby,Visby
+city.dantzig,Dantzig
+city.riga,Riga
+city.novgorod,Novgorod
+city.cologne,Cologne
+city.bale,Bâle
+city.ratisbonne,Ratisbonne
+city.vienne,Vienne
+city.londres,Londres
+city.troyes,Troyes
+city.lyon,Lyon
+city.bordeaux,Bordeaux
+city.marseille,Marseille
+city.montpellier,Montpellier
+city.lisbonne,Lisbonne
+city.seville,Séville
+city.barcelone,Barcelone
+city.valence,Valence
+city.venise,Venise
+city.genes,Gênes
+city.florence,Florence
+city.milan,Milan
+city.pise,Pise
+city.naples,Naples
+city.raguse,Raguse
+city.constantinople,Constantinople
+city.caffa,Caffa
+city.alexandrie,Alexandrie
+city.beyrouth,Beyrouth
+origin.lubeck,La reine de la Hanse et du sel. Tu pars avec 6 sacs de sel de Lunebourg.
+origin.hambourg,La brasserie du Nord. Tu pars avec 8 tonnelets de bière.
+origin.bergen,Le comptoir du poisson séché. Tu pars avec 6 caques de hareng.
+origin.visby,L’île des marchands de Gotland. Tu pars avec 2 pains de cire.
+origin.dantzig,Le grenier de la Baltique. Tu pars avec 10 setiers de seigle.
+origin.riga,"Bois, poix et cire de Livonie. Tu pars avec 6 barils de poix."
+origin.novgorod,Le bout du monde hanséatique : fourrures et cire. Tu pars avec 3 pains de cire.
+origin.cologne,"La plus grande ville de l’Empire, sur le Rhin. Tu pars avec 4 tonneaux de vin du Rhin."
+origin.bale,Là où le Rhin devient navigable. Tu pars avec 4 pièces de toile.
+origin.ratisbonne,Le port du Danube. Tu pars avec 6 sacs de sel de Bavière.
+origin.vienne,Vin et grain du Danube. Tu pars avec 4 tonneaux de vin.
+origin.londres,La laine des moutons anglais. Tu pars avec 8 balles de laine.
+origin.troyes,La ville des foires de Champagne. Tu pars avec 4 pièces de toile.
+origin.lyon,Entre la Saône et le Rhône. Tu pars avec 4 tonneaux de vin.
+origin.bordeaux,Le vin de Gascogne pour l’Angleterre. Tu pars avec 5 tonneaux de vin.
+origin.marseille,Le port de Provence. Tu pars avec 4 jarres d’huile.
+origin.montpellier,Épiciers et marchands du Levant. Tu pars avec 6 sacs de sel.
+origin.lisbonne,Sel et vin au bord de l’Océan. Tu pars avec 8 sacs de sel.
+origin.seville,Huile et cuir d’Andalousie. Tu pars avec 4 jarres d’huile.
+origin.barcelone,La grande marine de la Couronne d’Aragon. Tu pars avec 3 jarres d’huile.
+origin.valence,"Sucre, safran et soie. Tu pars avec 2 pains de sucre."
+origin.venise,"La Sérénissime : verre, épices et galées. Tu pars avec 1 caisse de verre."
+origin.genes,Banquiers et marins. Tu pars avec 3 jarres d’huile.
+origin.florence,Drap et banque : les Bardi y règnent. Tu pars avec 2 pièces de drap.
+origin.milan,La ville des armuriers. Tu pars avec 2 caisses d’outils.
+origin.pise,Le port du fer d’Elbe. Tu pars avec 4 saumons de fer.
+origin.naples,Le grenier du Midi. Tu pars avec 10 setiers de blé.
+origin.raguse,La petite république du sel. Tu pars avec 6 sacs de sel.
+origin.constantinople,"La Ville des villes, sur le détroit. Tu pars avec 2 sacs d’alun."
+origin.caffa,Le comptoir génois de Crimée. Tu pars avec 6 sacs de sel.
+origin.alexandrie,"Le marché du poivre, aux portes de l’Inde. Tu pars avec 2 pains de sucre."
+origin.beyrouth,Le port de Damas et des caravanes. Tu pars avec 1 sac d’épices.
+fair.saint_jean,foire chaude de Troyes
+fair.saint_remi,foire froide de Troyes
+fair.lyon_paques,foire de Pâques
+fair.saint_barthelemy,foire de la Saint-Barthélemy
+fair.cologne_automne,foire d’automne
+fair.novgorod_ete,foire d’été
+fair.genes_noel,foire de Noël
+fair.sensa,foire de la Sensa
+fair.montpellier_mai,foire de mai
+fair.seville_avril,foire d’avril
+fair.caffa_ete,foire des caravanes
+terrain.collines,collines
+terrain.forets,forêts
+terrain.montagne,montagne
+terrain.seine,Seine
+terrain.rhone,Rhône
+terrain.rhin,Rhin
+terrain.danube,Danube
+terrain.manche,Manche
+terrain.mer_du_nord,mer du Nord
+terrain.skagerrak,Skagerrak
+terrain.baltique,Baltique
+terrain.golfe,golfe de Finlande
+terrain.atlantique,Atlantique
+terrain.detroit,détroit de Gibraltar
+terrain.mediterranee,Méditerranée
+terrain.golfe_du_lion,golfe du Lion
+terrain.mer_ligure,mer Ligure
+terrain.tyrrhenienne,mer Tyrrhénienne
+terrain.adriatique,Adriatique
+terrain.ionienne,mer Ionienne
+terrain.egee,mer Égée
+terrain.mer_noire,mer Noire
+terrain.mediterranee_orientale,Méditerranée orientale
+terrain.levant,côtes du Levant
+rival.bardi,les Bardi
+rival.peruzzi,les Peruzzi
+rival.datini,les Datini
+rival.contarini,les Contarini
+rival.cornaro,les Cornaro
+rival.spinola,les Spinola
+rival.doria,les Doria
+rival.veckinchusen,les Veckinchusen
+rival.castorp,les Castorp
+rival.de_la_pole,les de la Pole
+rival.marcel,les Marcel
+rival.paumgartner,les Paumgartner
+rival.ram,les Ram
+rival.van_artevelde,les van Artevelde
+rival.ghisolfi,les Ghisolfi
+rival.al_karimi,les Kârimî
+rival.lomellini,les Lomellini
+rival.rucellai,les Rucellai
+rival.gozze,les Gozze
+rival.sauli,les Sauli
+event.tempete.title,Tempête !
+event.tempete.text,"Le ciel vire au plomb, la houle se creuse. Le patron crie qu’il faut décider maintenant."
+event.tempete.abri,Gagner une crique à l’abri
+event.tempete.tenir,Tenir la route coûte que coûte
+event.tempete.out.abrite,"Deux jours à l’ancre, à écouter le vent. Mais tout est sauf."
+event.tempete.out.passe,"Le navire geint, les hommes prient, et l’on passe."
+event.tempete.out.jet,"Pour alléger le navire, on jette une partie des marchandises par-dessus bord."
+event.pirates.title,Une voile pirate
+event.pirates.text,"Une galée basse, sans pavillon, coupe votre route. Ses rameurs vont plus vite que votre vent."
+event.pirates.rancon,Payer une rançon
+event.pirates.fuir,Tout donner pour fuir
+event.pirates.out.paye,Ils prennent la bourse et vous laissent la cargaison. Les affaires sont les affaires.
+event.pirates.out.echappe,Le vent forcit au bon moment. Ils abandonnent la chasse.
+event.pirates.out.pris,Ils vous rattrapent et vident la moitié de la cale.
+event.calme_plat.title,Calme plat
+event.calme_plat.text,Plus un souffle. La voile pend comme un drap mouillé.
+event.calme_plat.attendre,Attendre le vent
+event.calme_plat.rameurs,Payer des rameurs (10 écus)
+event.calme_plat.out.vent,Le vent revient au bout de deux jours.
+event.calme_plat.out.rame,"Les avirons sortent. Le navire avance, lentement mais sûrement."
+event.banc_de_sable.title,Échoué sur un banc de sable
+event.banc_de_sable.text,La barque racle le fond et s’immobilise. L’eau est basse cette saison.
+event.banc_de_sable.alleger,Alléger la barque
+event.banc_de_sable.haleurs,Payer des haleurs (6 écus)
+event.banc_de_sable.attendre,Attendre que l’eau monte
+event.banc_de_sable.out.degage,"Quelques ballots à l’eau, et la barque flotte de nouveau."
+event.banc_de_sable.out.tire,Les haleurs tirent toute une journée. Vous repartez.
+event.banc_de_sable.out.crue,Une pluie en amont fait monter l’eau deux jours plus tard.
+event.marin_nouvelles.title,Un marin bavard
+event.marin_nouvelles.text,Un vieux matelot affirme connaître les prix d’un port lointain. Il veut juste de quoi boire.
+event.marin_nouvelles.ecouter,Lui payer à boire (3 écus)
+event.marin_nouvelles.decliner,Le laisser à ses histoires
+event.marin_nouvelles.out.nouvelles,"Entre deux chopes, il dit vrai : tu notes les prix."
+event.marin_nouvelles.out.rien,Il hausse les épaules et trouve un autre auditoire.
+news.baltic_closed,La Baltique et la mer du Nord sont fermées par les glaces : pas de navire avant mars.
+news.baltic_closing,La Baltique fermera en décembre : derniers navires pour Riga et Bergen.
+news.rival_buy,{house} ont acheté {what} à {city} {age}.
+news.rival_sell,{house} ont vendu {what} à {city} {age}.
+news.rival_bankrupt,{house} ont fait faillite à {city} {age}. Une maison de moins.
+news.rivals,Les maisons rivales
+news.rivals_help,Ce qu’on raconte des autres marchands. Ils achètent et vendent sur les mêmes marchés que toi.
+news.rivals_none,On ne parle d’aucun concurrent par ici.
+news.courier,Envoyer un courrier
+news.courier_help,Un messager te rapporte les prix d’une ville lointaine. Ils auront l’âge du trajet.
+news.courier_btn,Courrier ({n} écus)
+news.courier_age,prix d’il y a {n} j
+news.unknown,jamais entendu parler
+journal.courier,Courrier pour {city} : {n} écus (prix d’il y a {age} j).
+toast.save_error,Sauvegarde impossible
+save.error.quota,Le stockage du navigateur est plein. Supprime d’anciennes sauvegardes.
+map.mare_balticum,MARE BALTICUM
+map.oceanus_atlanticus,OCEANUS ATLANTICUS
+map.mare_mediterraneum,MARE NOSTRUM
+map.mare_adriaticum,MARE ADRIATICUM
+map.mare_tyrrhenum,MARE TYRRHENUM
+map.mare_ionium,MARE IONIUM
+map.mare_aegaeum,MARE AEGAEUM
+map.pontus_euxinus,PONTUS EUXINUS
+map.mare_levantis,MARE LEVANTIS
+map.hispania,Hispania
+map.italia,Italia
+map.alemania,Alemania
+map.polonia,Polonia
+map.ruthenia,Ruthenia
+map.norvegia,Norvegia
+map.suecia,Suecia
+map.hungaria,Hungaria
+map.graecia,Graecia
+map.anatolia,Anatolia
+map.aegyptus,Aegyptus
+map.barbaria,Barbaria
+map.scotia,Scotia
+map.livonia,Livonia
+map.zoom_in,Zoomer
+map.zoom_out,Dézoomer
+map.recenter,Recentrer sur ma position
+map.closed,fermée l’hiver
+map.help,Glisser pour déplacer · molette ou pincement pour zoomer
+travel.cost_freight,Fret (place sur le bateau)
+travel.freight_help,"Sur l’eau, tu loues une place sur un navire ou une barque : un prix par jour et un prix par charge transportée."
+travel.days_help_river,"{km} km au fil de l’eau : rapide en descendant le courant, lent en le remontant (halage)."
+travel.days_help_sea,"{km} km par mer, à la voile : rapide, mais gare aux tempêtes et aux pirates."
+travel.danger_winter,Plus dangereux en hiver.
+travel.closed,Fermée l’hiver : les glaces et les tempêtes interdisent la navigation jusqu’en mars.
+travel.closed_help,Route fermée pour l’hiver.
+travel.journey_danger,Risque d’au moins un incident sur tout le voyage : {total}.
+travel.continue,Continuer
+travel.go_journey,Partir ({n} étapes)
+travel.journey_legs,"{n} étapes, avec une escale à chaque ville"
+travel.leg,{from} → {to}
+travel.leg_facts,{days} j · {cost} écus
+travel.journey_money,"Tu peux payer la première étape, pas tout le voyage ({n} écus) : il faudra vendre en route."
+travel.cancel_journey,Abandonner ce voyage
+travel.cancel_short,Rester ici
+travel.current_journey,Voyage en cours
+travel.far_title,Voyage lointain
+travel.neighbours,Étapes voisines
+travel.no_path,Aucune route ouverte vers {city} en ce moment.
+travel.map_hint_far,"Astuce : clique sur n’importe quelle ville de la carte, même lointaine : le chemin est calculé pour toi."
+travel.journey_then,puis vers {city}
+travel.stopover,Escale sur la route de {city}. Prochaine étape : {next} ({days} j).
+toast.stopover,Escale. Le voyage vers {city} continue quand tu veux (touche C).
+market.filter,Filtrer par gamme
+key.c,C
+news.rival_loss,{house} ont perdu {what} sur la route de {city} {age}.

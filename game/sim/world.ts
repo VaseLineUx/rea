@@ -4,8 +4,10 @@
  */
 import { Rng, type RngState } from '../core/rng';
 import { addDays, isLent, type GameDate } from '../core/calendar';
-import type { CityDef, GameData, GoodDef } from '../core/data';
+import { deriveMarkets, type CityDef, type GameData, type GoodDef, type RecipeDef, type RouteDef } from '../core/data';
 import { refPrice, type PriceParams } from './economy';
+import { routeIndex, routeOpen } from './routing';
+import { createRivals, tickRivals, type RivalActivity, type RivalState } from './rivals';
 
 export interface CityState {
   stock: Record<string, number>;
@@ -18,6 +20,9 @@ export interface WorldState {
   day: number;
   cities: Record<string, CityState>;
   rng: RngState;
+  rivals: RivalState[];
+  /** Activité récente des rivaux (achats, ventes, faillites). */
+  activity: RivalActivity[];
 }
 
 /** Index pré-calculés à partir des données (non sauvegardés). */
@@ -31,11 +36,16 @@ export class SimContext {
   readonly recipeDemand = new Map<string, Record<string, number>>();
   readonly priceParams: PriceParams;
   readonly startDate: GameDate;
+  readonly recipeById: Map<string, RecipeDef>;
+  private readonly routesByCity: Map<string, RouteDef[]>;
 
   constructor(readonly data: GameData) {
+    deriveMarkets(data);
     this.goods = data.goods;
     for (const g of data.goods) this.goodById.set(g.id, g);
     const recipes = new Map(data.recipes.map((r) => [r.id, r]));
+    this.recipeById = recipes;
+    this.routesByCity = routeIndex(data);
     const e = data.balance.economy;
     for (const c of data.cities) {
       this.cityById.set(c.id, c);
@@ -45,7 +55,10 @@ export class SimContext {
         for (const [g, q] of Object.entries(r.inputs)) rd[g] = (rd[g] ?? 0) + q * cr.capacity;
       }
       const ideal: Record<string, number> = {};
-      for (const g of data.goods) ideal[g.id] = (c.market[g.id].cons + (rd[g.id] ?? 0)) * e.idealDays;
+      // Les villes productrices sont des entrepôts : leur stock idéal tient compte d'une part de la production.
+      for (const g of data.goods) {
+        ideal[g.id] = (c.market[g.id].cons + (rd[g.id] ?? 0) + e.derive.prodIdealWeight * c.market[g.id].prod) * e.idealDays;
+      }
       this.ideal.set(c.id, ideal);
       this.recipeDemand.set(c.id, rd);
     }
@@ -55,6 +68,8 @@ export class SimContext {
     const b = data.balance;
     this.startDate = { year: b.startYear, month: b.startMonth, day: b.startDay };
   }
+
+  routesOf(cityId: string): RouteDef[] { return this.routesByCity.get(cityId) ?? []; }
 
   dateOf(day: number): GameDate { return addDays(this.startDate, day); }
 
@@ -106,7 +121,8 @@ export function createWorld(ctx: SimContext, seed: string, warmupDays = 60, onTi
     }
     cities[c.id] = st;
   }
-  const world: WorldState = { day: -warmupDays, cities, rng: rng.getState() };
+  const rivals = createRivals(ctx, rng);
+  const world: WorldState = { day: -warmupDays, cities, rng: rng.getState(), rivals, activity: [] };
   for (let i = 0; i < warmupDays; i++) { tickDay(ctx, world); onTick?.(world); }
   return world;
 }
@@ -115,7 +131,7 @@ function estimateEquilibriumRatio(ctx: SimContext, c: CityDef, goodId: string, p
   // Ajoute la production attendue des ateliers pour les marchandises produites.
   let extra = 0;
   for (const cr of c.recipes) {
-    const r = ctx.data.recipes.find((x) => x.id === cr.id)!;
+    const r = ctx.recipeById.get(cr.id)!;
     if (r.outputs[goodId]) extra += r.outputs[goodId] * cr.capacity * 0.8;
   }
   return (prod + extra) / demand;
@@ -134,7 +150,7 @@ export function tickDay(ctx: SimContext, world: WorldState): void {
     // 1. Ateliers (chaînes de production) : limités par le stock d'entrée.
     const recipeDelta: Record<string, number> = {};
     for (const cr of c.recipes) {
-      const r = ctx.data.recipes.find((x) => x.id === cr.id)!;
+      const r = ctx.recipeById.get(cr.id)!;
       let level = 1;
       for (const g of Object.keys(r.inputs)) level = Math.min(level, st.stock[g] / ideal[g]);
       const runs = cr.capacity * Math.max(0, Math.min(1, level));
@@ -151,7 +167,10 @@ export function tickDay(ctx: SimContext, world: WorldState): void {
       if (lentNow && g.id === 'hareng') demand *= e.lentHerringDemand;
       for (const f of c.fairs) if (f.demand[g.id] && fairActive(f.month, f.day, f.length, date)) demand *= f.demand[g.id];
       const s = st.stock[g.id];
-      const cons = m.cons * demand * (s / ideal[g.id]);
+      // La demande baisse quand le stock manque et monte un peu quand il abonde ; au-delà, les
+      // surplus se perdent (entrepôts pleins) : les villes productrices ont intérêt à exporter.
+      const ratio = s / ideal[g.id];
+      const cons = m.cons * demand * Math.min(ratio, e.consRatioMax) + e.surplusLoss * Math.max(0, s - e.surplusAt * ideal[g.id]);
       st.stock[g.id] = Math.max(0, s + prod - cons + (recipeDelta[g.id] ?? 0));
       // 3. Choc d'offre lent (AR(1)) : crée des occasions qui vont et viennent.
       const sh = st.shock[g.id] * e.supplyShockDecay + e.supplyShockStep * (rng.next() * 2 - 1);
@@ -162,7 +181,8 @@ export function tickDay(ctx: SimContext, world: WorldState): void {
       if (h.length > hist) h.splice(0, h.length - hist);
     }
   }
-  backgroundTrade(ctx, world);
+  backgroundTrade(ctx, world, date.month);
+  tickRivals(ctx, world, rng);
   world.day++;
   world.rng = rng.getState();
 }
@@ -172,14 +192,18 @@ export function tickDay(ctx: SimContext, world: WorldState): void {
  * dès que l'écart dépasse le coût du transport. Le joueur garde donc les marges « normales »
  * du trajet, plus les occasions créées par les saisons, les foires et les chocs.
  */
-function backgroundTrade(ctx: SimContext, world: WorldState): void {
+function backgroundTrade(ctx: SimContext, world: WorldState, month: number): void {
   const bt = ctx.data.balance.economy.backgroundTrade;
   if (!bt || bt.rate <= 0) return;
   for (const r of ctx.data.routes) {
-    const band = Math.log(1 + bt.bandBase + bt.bandPerKm * r.km);
+    if (!routeOpen(ctx.data, r, month)) continue;
+    const kmEff = r.km * (bt.typeFactor[r.type] ?? 1);
     const A = world.cities[r.a]; const B = world.cities[r.b];
     if (!A || !B) continue;
     for (const g of ctx.goods) {
+      // Le transport pèse moins sur les marchandises chères et légères (épices) que sur le blé.
+      const vf = Math.min(bt.valueMax, Math.max(bt.valueMin, Math.sqrt(bt.valueRef * g.weight / g.base)));
+      const band = Math.log(1 + (bt.bandBase + bt.bandPerKm * kmEff) * vf);
       const ia = ctx.idealOf(r.a, g.id); const ib = ctx.idealOf(r.b, g.id);
       const pa = refPrice(g.base, A.stock[g.id], ia, ctx.priceParams);
       const pb = refPrice(g.base, B.stock[g.id], ib, ctx.priceParams);
@@ -187,7 +211,8 @@ function backgroundTrade(ctx: SimContext, world: WorldState): void {
       const excess = Math.abs(gap) - band;
       if (excess <= 0) continue;
       const [src, dst] = gap > 0 ? [A, B] : [B, A];
-      const qty = Math.min(src.stock[g.id] * 0.25, bt.rate * excess * Math.min(ia, ib));
+      // Les marchandises chères et légères voyagent plus volontiers (plus de marchands s'y intéressent).
+      const qty = Math.min(src.stock[g.id] * 0.25, (bt.rate / vf) * excess * Math.min(ia, ib));
       src.stock[g.id] -= qty;
       dst.stock[g.id] += qty;
     }

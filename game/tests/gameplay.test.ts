@@ -94,9 +94,11 @@ describe('événements sans blocage', () => {
     g.data.balance.travel.eventChanceBase = 1;
     for (const k of Object.keys(g.player.cargo)) delete g.player.cargo[k];
     for (let trip = 0; trip < 60; trip++) {
-      g.player.money = 25; // de quoi partir, pas de quoi payer les péages imprévus
+      g.player.money = g.planTrip(g.neighbours(g.player.location!)[0])!.cost + 60; // de quoi partir, pas de quoi payer les imprévus
       const here = g.player.location!;
-      const dest = g.routesFrom(here).map((r) => (r.a === here ? r.b : r.a))[trip % 2 ? 0 : g.routesFrom(here).length - 1];
+      const n = g.neighbours(here).filter((c) => g.planTrip(c)?.open);
+      const dest = n[trip % 2 ? 0 : n.length - 1];
+      g.player.money = g.planTrip(dest)!.cost + 5;
       expect(g.depart(dest)).toBe(true);
       g.player.money = 0;
       while (g.player.travel) {

@@ -1,0 +1,24 @@
+{
+  "houses": [
+    { "id": "bardi",         "home": "florence",       "color": "#8a2f2f" },
+    { "id": "peruzzi",       "home": "florence",       "color": "#6b3d7a" },
+    { "id": "datini",        "home": "montpellier",    "color": "#3d5a7a" },
+    { "id": "contarini",     "home": "venise",         "color": "#2f6b5a" },
+    { "id": "cornaro",       "home": "venise",         "color": "#9a6a1f" },
+    { "id": "spinola",       "home": "genes",          "color": "#a0422a" },
+    { "id": "doria",         "home": "genes",          "color": "#4a4a7a" },
+    { "id": "veckinchusen",  "home": "lubeck",         "color": "#5a6b2f" },
+    { "id": "castorp",       "home": "lubeck",         "color": "#7a4a2f" },
+    { "id": "de_la_pole",    "home": "londres",        "color": "#2f4a6b" },
+    { "id": "marcel",        "home": "paris",          "color": "#6b2f4a" },
+    { "id": "paumgartner",   "home": "ratisbonne",     "color": "#3f5f3f" },
+    { "id": "ram",           "home": "barcelone",      "color": "#8a5a2a" },
+    { "id": "van_artevelde", "home": "gand",           "color": "#2a5a6a" },
+    { "id": "ghisolfi",      "home": "caffa",          "color": "#6a4a6a" },
+    { "id": "al_karimi",     "home": "alexandrie",     "color": "#5a3a1a" },
+    { "id": "lomellini",     "home": "lisbonne",       "color": "#3a3a5a" },
+    { "id": "rucellai",      "home": "pise",           "color": "#7a3a3a" },
+    { "id": "gozze",         "home": "raguse",         "color": "#4a6a4a" },
+    { "id": "sauli",         "home": "naples",         "color": "#6a5a2a" }
+  ]
+}

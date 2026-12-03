@@ -58,6 +58,16 @@ export function renderMarket(app: App): HTMLElement {
       return (typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb))) * app.sortDir;
     });
   }
+  // Filtre par gamme (la cargaison reste toujours visible).
+  const tiers = ['all', 'base', 'artisanal', 'luxe', 'rare'];
+  const tierOf = (good: string) => g.ctx.goodById.get(good)!.tier;
+  const shown = rows.filter((r) => app.tierFilter === 'all' || tierOf(r.good) === app.tierFilter || r.cargo > 0);
+  app.visibleGoods = shown.map((r) => r.good);
+  wrap.append(h('div', { class: 'chips', role: 'group', 'aria-label': t('market.filter') }, tiers.map((tier) =>
+    h('button', {
+      class: 'chip', 'aria-pressed': String(app.tierFilter === tier),
+      onclick: () => { app.tierFilter = tier; audio.click(); app.render(); },
+    }, t(`tier.${tier}`), tier === 'all' ? null : h('span', { class: 'muted small' }, ` ${rows.filter((r) => tierOf(r.good) === tier).length}`)))));
   const thead = h('thead', null, h('tr', null, cols.map((c) => {
     const arrow = app.sortKey === c.key ? (app.sortDir > 0 ? ' ▲' : ' ▼') : '';
     const th = h('th', {
@@ -71,7 +81,7 @@ export function renderMarket(app: App): HTMLElement {
     tip(th, c.help);
     return th;
   })));
-  const tbody = h('tbody', null, rows.map((r) => marketRow(app, r)));
+  const tbody = h('tbody', null, shown.map((r) => marketRow(app, r)));
   wrap.append(h('table', { class: 'market' }, thead, tbody));
 
   // ---------------------------------------------------------------- zone d'échange

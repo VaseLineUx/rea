@@ -1,6 +1,31 @@
 {
-  "recipes": [
-    { "id": "tissage",   "inputs": { "laine": 2 }, "outputs": { "drap": 1 } },
-    { "id": "brasserie", "inputs": { "ble": 1 },   "outputs": { "biere": 2 } }
-  ]
+ "recipes": [
+  {
+   "id": "tissage",
+   "inputs": {
+    "laine": 2
+   },
+   "outputs": {
+    "drap": 1
+   }
+  },
+  {
+   "id": "brasserie",
+   "inputs": {
+    "ble": 1
+   },
+   "outputs": {
+    "biere": 2
+   }
+  },
+  {
+   "id": "forge",
+   "inputs": {
+    "fer": 1
+   },
+   "outputs": {
+    "outils": 1
+   }
+  }
+ ]
 }

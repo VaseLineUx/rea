@@ -1,18 +1,329 @@
 {
-  "goods": [
-    { "id": "ble",     "tier": "base",       "base": 6,   "weight": 1,   "spoilPerDay": 0.003, "season": "harvest" },
-    { "id": "sel",     "tier": "base",       "base": 8,   "weight": 1,   "spoilPerDay": 0 },
-    { "id": "hareng",  "tier": "base",       "base": 11,  "weight": 1,   "spoilPerDay": 0.012, "season": "herring" },
-    { "id": "laine",   "tier": "base",       "base": 14,  "weight": 1,   "spoilPerDay": 0,     "season": "shearing" },
-    { "id": "biere",   "tier": "base",       "base": 7,   "weight": 1,   "spoilPerDay": 0.006 },
-    { "id": "drap",    "tier": "artisanal",  "base": 42,  "weight": 1,   "spoilPerDay": 0 },
-    { "id": "vin",     "tier": "artisanal",  "base": 24,  "weight": 1,   "spoilPerDay": 0.002, "season": "vintage" },
-    { "id": "epices",  "tier": "luxe",       "base": 120, "weight": 0.5, "spoilPerDay": 0 }
-  ],
-  "seasonProfiles": {
-    "harvest":  [0.6, 0.6, 0.7, 0.8, 0.8, 0.9, 1.3, 1.8, 1.7, 1.2, 0.9, 0.7],
-    "herring":  [0.8, 0.8, 0.7, 0.7, 0.8, 0.9, 1.0, 1.4, 1.6, 1.4, 1.0, 0.9],
-    "shearing": [0.7, 0.7, 0.8, 1.0, 1.6, 1.6, 1.2, 1.0, 0.9, 0.9, 0.8, 0.8],
-    "vintage":  [0.7, 0.7, 0.7, 0.8, 0.8, 0.8, 0.8, 0.9, 1.9, 2.0, 1.2, 0.9]
+ "goods": [
+  {
+   "id": "ble",
+   "tier": "base",
+   "base": 6,
+   "weight": 1,
+   "spoilPerDay": 0.003,
+   "consPer10k": 2.0,
+   "season": "harvest"
+  },
+  {
+   "id": "seigle",
+   "tier": "base",
+   "base": 4,
+   "weight": 1,
+   "spoilPerDay": 0.003,
+   "consPer10k": 1.0,
+   "season": "harvest",
+   "consByRegion": {
+    "hanse": 3,
+    "empire": 1.5,
+    "italie": 0.2,
+    "iberie": 0.2,
+    "orient": 0.3
+   }
+  },
+  {
+   "id": "sel",
+   "tier": "base",
+   "base": 8,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.7
+  },
+  {
+   "id": "hareng",
+   "tier": "base",
+   "base": 11,
+   "weight": 1,
+   "spoilPerDay": 0.012,
+   "consPer10k": 0.6,
+   "season": "herring",
+   "consByRegion": {
+    "hanse": 1.5,
+    "flandres": 1.5,
+    "orient": 0.2
+   }
+  },
+  {
+   "id": "bois",
+   "tier": "base",
+   "base": 5,
+   "weight": 2,
+   "spoilPerDay": 0,
+   "consPer10k": 0.8,
+   "consByRegion": {
+    "orient": 2,
+    "italie": 1.5,
+    "iberie": 1.5,
+    "hanse": 0.5
+   }
+  },
+  {
+   "id": "biere",
+   "tier": "base",
+   "base": 7,
+   "weight": 1,
+   "spoilPerDay": 0.006,
+   "consPer10k": 1.0,
+   "consByRegion": {
+    "hanse": 2.5,
+    "flandres": 2,
+    "empire": 1.5,
+    "france": 0.6,
+    "italie": 0.1,
+    "iberie": 0.1,
+    "orient": 0.05
+   }
+  },
+  {
+   "id": "laine",
+   "tier": "base",
+   "base": 14,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.3,
+   "season": "shearing"
+  },
+  {
+   "id": "poix",
+   "tier": "base",
+   "base": 9,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.15,
+   "consByRegion": {
+    "italie": 1.5,
+    "iberie": 1.3
+   }
+  },
+  {
+   "id": "drap",
+   "tier": "artisanal",
+   "base": 42,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.25
+  },
+  {
+   "id": "toile",
+   "tier": "artisanal",
+   "base": 20,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.3
+  },
+  {
+   "id": "cuir",
+   "tier": "artisanal",
+   "base": 18,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.25
+  },
+  {
+   "id": "fer",
+   "tier": "artisanal",
+   "base": 16,
+   "weight": 1.5,
+   "spoilPerDay": 0,
+   "consPer10k": 0.2
+  },
+  {
+   "id": "outils",
+   "tier": "artisanal",
+   "base": 30,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.15
+  },
+  {
+   "id": "vin",
+   "tier": "artisanal",
+   "base": 24,
+   "weight": 1,
+   "spoilPerDay": 0.002,
+   "consPer10k": 0.5,
+   "season": "vintage",
+   "consByRegion": {
+    "hanse": 0.6,
+    "orient": 0.4
+   }
+  },
+  {
+   "id": "huile",
+   "tier": "artisanal",
+   "base": 20,
+   "weight": 1,
+   "spoilPerDay": 0.001,
+   "consPer10k": 0.3,
+   "consByRegion": {
+    "hanse": 0.3,
+    "flandres": 0.5,
+    "empire": 0.4
+   }
+  },
+  {
+   "id": "cire",
+   "tier": "artisanal",
+   "base": 35,
+   "weight": 0.5,
+   "spoilPerDay": 0,
+   "consPer10k": 0.08
+  },
+  {
+   "id": "fourrures",
+   "tier": "luxe",
+   "base": 90,
+   "weight": 0.5,
+   "spoilPerDay": 0,
+   "consPer10k": 0.03,
+   "consByRegion": {
+    "orient": 0.6
+   }
+  },
+  {
+   "id": "ambre",
+   "tier": "luxe",
+   "base": 110,
+   "weight": 0.3,
+   "spoilPerDay": 0,
+   "consPer10k": 0.012
+  },
+  {
+   "id": "epices",
+   "tier": "luxe",
+   "base": 120,
+   "weight": 0.5,
+   "spoilPerDay": 0,
+   "consPer10k": 0.04
+  },
+  {
+   "id": "soie",
+   "tier": "luxe",
+   "base": 150,
+   "weight": 0.3,
+   "spoilPerDay": 0,
+   "consPer10k": 0.025
+  },
+  {
+   "id": "sucre",
+   "tier": "luxe",
+   "base": 70,
+   "weight": 0.8,
+   "spoilPerDay": 0,
+   "consPer10k": 0.04
+  },
+  {
+   "id": "alun",
+   "tier": "luxe",
+   "base": 40,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.04
+  },
+  {
+   "id": "verre",
+   "tier": "luxe",
+   "base": 85,
+   "weight": 1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.02
+  },
+  {
+   "id": "poivre",
+   "tier": "rare",
+   "base": 160,
+   "weight": 0.3,
+   "spoilPerDay": 0,
+   "consPer10k": 0.025
+  },
+  {
+   "id": "safran",
+   "tier": "rare",
+   "base": 300,
+   "weight": 0.1,
+   "spoilPerDay": 0,
+   "consPer10k": 0.006
+  },
+  {
+   "id": "encens",
+   "tier": "rare",
+   "base": 200,
+   "weight": 0.3,
+   "spoilPerDay": 0,
+   "consPer10k": 0.008,
+   "consByRegion": {
+    "orient": 0.5
+   }
+  },
+  {
+   "id": "pierres",
+   "tier": "rare",
+   "base": 500,
+   "weight": 0.05,
+   "spoilPerDay": 0,
+   "consPer10k": 0.003
   }
+ ],
+ "seasonProfiles": {
+  "harvest": [
+   0.6,
+   0.6,
+   0.7,
+   0.8,
+   0.8,
+   0.9,
+   1.3,
+   1.8,
+   1.7,
+   1.2,
+   0.9,
+   0.7
+  ],
+  "herring": [
+   0.8,
+   0.8,
+   0.7,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.4,
+   1.6,
+   1.4,
+   1.0,
+   0.9
+  ],
+  "shearing": [
+   0.7,
+   0.7,
+   0.8,
+   1.0,
+   1.6,
+   1.6,
+   1.2,
+   1.0,
+   0.9,
+   0.9,
+   0.8,
+   0.8
+  ],
+  "vintage": [
+   0.7,
+   0.7,
+   0.7,
+   0.8,
+   0.8,
+   0.8,
+   0.8,
+   0.9,
+   1.9,
+   2.0,
+   1.2,
+   0.9
+  ]
+ }
 }

@@ -70,6 +70,8 @@ export interface PlayerState {
   cargo: Record<string, CargoLot>;
   location: string | null;
   travel: TravelState | null;
+  /** Voyage en plusieurs étapes : destination finale. */
+  journey: { dest: string } | null;
   knowledge: Record<string, KnownMarket>;
   visited: string[];
   milestones: string[];
@@ -87,4 +89,6 @@ export interface GameState {
   journal: JournalEntry[];
   /** Aides contextuelles déjà vues, etc. */
   flags: Record<string, boolean>;
+  /** Sauvegarde convertie depuis une version au monde plus petit : monde à reconstruire à ce jour. */
+  rebuildWorldAtDay?: number;
 }

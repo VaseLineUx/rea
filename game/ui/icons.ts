@@ -11,6 +11,25 @@ export const GOOD_ICONS: Record<string, string> = {
   drap: S('<path d="M4 8l8-3 8 3v9l-8 3-8-3z" fill="#B8322A"/><path d="M4 8l8 3 8-3M12 11v9"/><path d="M7 9.2v8M16.5 9.4v8" stroke="#E2C25A"/>'),
   vin: S('<ellipse cx="12" cy="12" rx="7" ry="8.5" fill="#8A4B26"/><path d="M5.5 8.5h13M5.5 15.5h13" stroke="#2A2118" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="2" ry="2.5" fill="#6B1E2A"/>'),
   epices: S('<path d="M7 9c0-2 2-3 5-3s5 1 5 3l1 9c0 2-3 3-6 3s-6-1-6-3z" fill="#C9A227"/><path d="M8 8.5c2 1 6 1 8 0"/><path d="M12 6V4M10 4h4"/><circle cx="10" cy="14" r=".8" fill="#B8322A"/><circle cx="14" cy="15" r=".8" fill="#B8322A"/><circle cx="12" cy="17.5" r=".8" fill="#B8322A"/>'),
+  seigle: S('<path d="M12 22V7"/><path d="M12 8l-2-3M12 8l2-3M12 11l-2.5-2.5M12 11l2.5-2.5M12 14l-3-2.5M12 14l3-2.5M12 17l-3-2M12 17l3-2" stroke="#8A6A26"/><path d="M12 4v2" stroke="#8A6A26"/>'),
+  bois: S('<rect x="3" y="7" width="18" height="4" rx="2" fill="#B07A45"/><rect x="5" y="12" width="16" height="4" rx="2" fill="#9A6535"/><rect x="3" y="17" width="16" height="4" rx="2" fill="#B07A45"/><circle cx="19" cy="9" r="1.2"/><circle cx="19" cy="14" r="1.2"/>'),
+  poix: S('<path d="M6 6h12v14H6z" fill="#3B2A1E"/><path d="M6 10h12M6 16h12" stroke="#8A6A26"/><path d="M9 6c0-2 6-2 6 0" /><path d="M11 3c0 1.5 2 1.5 2 3" stroke="#2A2118"/>'),
+  toile: S('<path d="M5 6h14v12H5z" fill="#E8DCC0"/><path d="M5 9h14M5 12h14M5 15h14M8 6v12M11 6v12M14 6v12M17 6v12" stroke="#B8A47A" stroke-width=".8"/>'),
+  cuir: S('<path d="M6 4c2 1 4 1 6 0 2 1 4 1 6 0l-1 5 2 4-3 7c-3-1-5-1-8 0l-3-7 2-4z" fill="#8A4B26"/><path d="M9 9c2 1 4 1 6 0" stroke="#C89B5A"/>'),
+  fer: S('<path d="M3 16l4-6h12l-2 6z" fill="#7C8590"/><path d="M7 10l3-3h10l-1 3" fill="#A3ABB5"/><path d="M19 16l2-3"/>'),
+  outils: S('<path d="M5 19l9-9" stroke="#5A3A22" stroke-width="2.2"/><path d="M13 5c3-2 6 1 6 1l-3 3-3-1z" fill="#7C8590"/><path d="M19 19l-7-7" stroke="#5A3A22" stroke-width="2.2"/><path d="M5 5l4 1-1 3-3 1z" fill="#A3ABB5"/>'),
+  huile: S('<path d="M9 4h6l-1 3c3 1 5 4 5 7 0 4-3 7-7 7s-7-3-7-7c0-3 2-6 5-7z" fill="#C9B24A"/><path d="M8 13c2 1 6 1 8 0" stroke="#7A6A20"/><path d="M15 9c2 1 3 2 3 4" stroke="#F3E7C9"/>'),
+  cire: S('<rect x="6" y="9" width="12" height="11" rx="2" fill="#E9C46A"/><path d="M8 12h8M8 15h8M8 18h8" stroke="#B88A2A"/><path d="M12 9V5" stroke="#2A2118"/><path d="M12 2c1.5 1.5 1.5 3 0 3s-1.5-1.5 0-3z" fill="#E8833A"/>'),
+  fourrures: S('<path d="M4 14c2-6 6-9 11-8 3 1 5 3 5 6-1 4-5 7-10 7-3 0-6-2-6-5z" fill="#7A5232"/><path d="M8 11l1 2M11 9l1 2M14 9l1 2M10 14l1 2M14 13l1 2" stroke="#C89B5A"/><path d="M20 12l2-1" />'),
+  ambre: S('<path d="M12 3l6 5-2 10-4 3-4-3-2-10z" fill="#E09A2A"/><path d="M12 3v18M6 8l6 3 6-3" stroke="#B0661A" stroke-width=".9"/><circle cx="10" cy="9" r="1" fill="#FFE0A0" stroke="none"/>'),
+  soie: S('<path d="M4 7c4-2 12-2 16 0v10c-4 2-12 2-16 0z" fill="#C04A7A"/><path d="M4 7c4 2 12 2 16 0M8 8v10M16 8v10" stroke="#F3D07A"/>'),
+  sucre: S('<path d="M12 3l6 17H6z" fill="#F7F3EA"/><path d="M8 14h8M9.5 10h5" stroke="#C9B48A"/><path d="M6 20h12" stroke="#3A4C78" stroke-width="2"/>'),
+  alun: S('<path d="M5 15l3-8 4 3 4-4 3 9-7 4z" fill="#E6ECF2"/><path d="M8 7l4 11M12 10l4-4M16 6l-4 12M5 15l14 0" stroke="#9AA8B8" stroke-width=".8"/>'),
+  verre: S('<path d="M8 3h8l-1 7c0 2-1.5 3-3 3s-3-1-3-3z" fill="#9AD0D8" fill-opacity=".7"/><path d="M12 13v6M8 21h8" /><path d="M10 6h4" stroke="#F3E7C9"/>'),
+  poivre: S('<circle cx="8" cy="9" r="2.4" fill="#2A2118"/><circle cx="13" cy="7" r="2.4" fill="#3B2A1E"/><circle cx="16" cy="12" r="2.4" fill="#2A2118"/><circle cx="11" cy="13" r="2.4" fill="#3B2A1E"/><circle cx="8" cy="17" r="2.4" fill="#2A2118"/><circle cx="14" cy="17.5" r="2.4" fill="#3B2A1E"/>'),
+  safran: S('<path d="M12 21v-7" stroke="#3F7A5A"/><path d="M12 14c-4-1-6-4-5-8 3 0 5 3 5 8zM12 14c4-1 6-4 5-8-3 0-5 3-5 8zM12 14c-1-4 0-8 0-10 1 2 1 6 0 10z" fill="#8E6BB0"/><path d="M12 12l-2-6M12 12l2-6" stroke="#D03A1E" stroke-width="1.6"/>'),
+  encens: S('<path d="M7 13h10l-2 7H9z" fill="#C89B5A"/><path d="M6 13h12"/><path d="M10 10c-1-2 1-3 0-5M13 10c-1-2 1-3 0-6M16 10c-1-1 0-2-.5-3.5" stroke="#9AA8B8"/>'),
+  pierres: S('<path d="M6 9l3-4h6l3 4-6 11z" fill="#B8322A"/><path d="M6 9h12M9 5l3 15 3-15M9 9l3-4 3 4" stroke="#7a1e18" stroke-width=".9"/><circle cx="18.5" cy="17" r="2.5" fill="#3A6BC0"/><circle cx="5" cy="17.5" r="2" fill="#3F7A5A"/>'),
 };
 
 export const ICON = {
@@ -40,6 +59,10 @@ export function eventArt(kind: string | undefined): string {
     smuggler: '<path d="M25 70c5-25 45-25 50 0z" fill="#3B2617"/><path d="M30 45h40l-5-12H35z" fill="#2A2118"/><circle cx="58" cy="52" r="3" fill="#E2C25A"/>',
     pilgrims: '<path d="M40 80V35M40 35c8-6 16 0 24-4v14c-8 4-16-2-24 4" fill="#E9D8B0" stroke="#2A2118" stroke-width="2.5"/><path d="M55 60h12M61 54v18" stroke="#B8322A" stroke-width="3"/>',
     bridge: '<path d="M15 60h25l5 8M85 60H60l-5 8" stroke="#5A3A22" stroke-width="5" fill="none"/><path d="M15 75c15-6 55-6 70 0" stroke="#3A4C78" stroke-width="4" fill="none"/>',
+    storm: '<path d="M20 62c10-8 20 8 30 0s20 8 30 0v20H20z" fill="#3A4C78"/><path d="M40 30l-8 18h10l-6 16 18-22H44l6-12z" fill="#C9A227" stroke="#2A2118" stroke-width="1.5"/>',
+    pirates: '<path d="M22 64h56l-8 12H30z" fill="#5A3A22" stroke="#2A2118" stroke-width="2"/><path d="M50 64V22M50 24l22 20H50" fill="#2A2118" stroke="#2A2118" stroke-width="2"/><circle cx="60" cy="38" r="3" fill="#E9D8B0"/>',
+    calm: '<path d="M22 66h56l-8 10H30z" fill="#8A4B26" stroke="#2A2118" stroke-width="2"/><path d="M50 66V24M50 26c14 6 14 30 0 36" fill="#F3E7C9" stroke="#2A2118" stroke-width="2"/><circle cx="76" cy="26" r="7" fill="#C9A227"/><path d="M15 82h70" stroke="#3A4C78" stroke-width="2"/>',
+    barge: '<path d="M18 60h64l-6 10H24z" fill="#8A4B26" stroke="#2A2118" stroke-width="2"/><path d="M15 78c12-5 22 5 35 0s23 5 35 0" stroke="#3A4C78" stroke-width="3" fill="none"/><path d="M60 60V34" stroke="#2A2118" stroke-width="3"/>',
     toll: '<rect x="30" y="35" width="40" height="40" fill="#C9A227" stroke="#2A2118" stroke-width="2"/><path d="M38 50h24M38 60h24" stroke="#2A2118" stroke-width="2"/>',
   };
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">

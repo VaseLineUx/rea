@@ -149,6 +149,9 @@ function openKeys(): void {
 
 export function openNewGame(app: App): void {
   let origin = 'bruges';
+  let region = 'flandres';
+  const regions = [...new Set(app.data.cities.map((c) => c.region))];
+  const regionBox = h('div', { class: 'chips' });
   let difficulty: Difficulty = 'marchand';
   const names = ['Jehan Lemercier', 'Agnès Drapier', 'Willem van Brugge', 'Margot Salière', 'Hennequin Leclerc', 'Isabeau Marchand'];
   const nameIn = h('input', { type: 'text', value: names[Math.floor(Math.random() * names.length)], maxlength: '28', id: 'ng-name' }) as HTMLInputElement;
@@ -156,7 +159,11 @@ export function openNewGame(app: App): void {
   const originBox = h('div', { class: 'options' });
   const diffBox = h('div', { class: 'options' });
   const renderOpts = () => {
-    originBox.replaceChildren(...app.data.cities.map((c) => h('button', {
+    regionBox.replaceChildren(...regions.map((r) => h('button', {
+      class: 'chip', 'aria-pressed': String(region === r),
+      onclick: () => { region = r; origin = app.data.cities.find((c) => c.region === r)!.id; audio.click(); renderOpts(); },
+    }, t(`region.${r}`))));
+    originBox.replaceChildren(...app.data.cities.filter((c) => c.region === region).map((c) => h('button', {
       class: 'option', 'aria-pressed': String(origin === c.id), onclick: () => { origin = c.id; audio.click(); renderOpts(); },
     }, h('span', { class: 't' }, t(`city.${c.id}`)), h('span', { class: 'd' }, t(`origin.${c.id}`)))));
     diffBox.replaceChildren(...DIFFICULTIES.map((d) => h('button', {
@@ -168,7 +175,7 @@ export function openNewGame(app: App): void {
     h('h2', null, t('newgame.title')),
     h('p', { class: 'small muted' }, t('newgame.intro')),
     h('div', { class: 'field' }, h('label', { for: 'ng-name' }, t('newgame.name')), nameIn),
-    h('div', { class: 'field' }, h('span', { class: 'label' }, t('newgame.origin')), originBox),
+    h('div', { class: 'field' }, h('span', { class: 'label' }, t('newgame.origin')), regionBox, originBox),
     h('div', { class: 'field' }, h('span', { class: 'label' }, t('newgame.difficulty')), diffBox),
     h('div', { class: 'field' }, h('label', { for: 'ng-seed' }, t('newgame.seed')),
       h('div', { style: { display: 'flex', gap: '.4rem' } }, seedIn,
@@ -198,7 +205,7 @@ export function openSaves(app: App, mode: 'save' | 'load'): void {
         h('div', { class: 'card-head' },
           h('h3', null, slot === AUTO_SLOT ? t('save.auto') : t('save.slot', { n: slot })),
           canSave ? h('button', { class: 'btn primary small', onclick: () => {
-            app.saveSlot(slot); audio.seal(); render();
+            if (app.saveSlot(slot)) audio.seal(); render();
           } }, m ? t('save.overwrite') : t('save.save')) : null,
           mode === 'load' && m ? h('button', { class: 'btn primary small', onclick: () => { closeModal(); app.loadSlot(slot); } }, t('save.load')) : null,
           m ? h('button', { class: 'btn ghost small', 'aria-label': t('save.delete'), onclick: () => { app.saves.remove(slot); render(); } }, '✕') : null),
@@ -262,6 +269,9 @@ export function openDebug(app: App): void {
   const body = h('div', { class: 'debug' });
   const render = () => {
     const cities = g.data.cities;
+    // Tableau des stocks : la ville actuelle (ou la destination) et ses voisines, pour rester lisible.
+    const focus = g.player.location ?? g.player.travel!.to;
+    const near = cities.filter((c) => c.id === focus || g.neighbours(focus).includes(c.id));
     body.replaceChildren(
       h('h2', null, 'Debug'),
       h('div', { class: 'filters' },
@@ -270,7 +280,7 @@ export function openDebug(app: App): void {
         ...[1, 7, 30].map((n) => h('button', { class: 'btn small', disabled: !g.player.location, onclick: () => { for (let i = 0; i < n; i++) g.waitDay(); render(); } }, `+${n} j`)),
       ),
       h('div', { class: 'filters' }, h('span', null, 'Téléporter : '), cities.map((c) => h('button', { class: 'chip', onclick: () => {
-        g.player.travel = null; g.player.location = c.id;
+        g.player.travel = null; g.player.journey = null; g.player.location = c.id;
         if (!g.player.visited.includes(c.id)) g.player.visited.push(c.id);
         g.refreshKnowledge(); closeModal(); app.render();
       } }, t(`city.${c.id}`)))),
@@ -279,8 +289,8 @@ export function openDebug(app: App): void {
       } }, e.id))),
       h('p', { class: 'small muted' }, `Graine ${g.state.seed} · jour ${g.day} · fortune ${fmtInt(g.netWorth())}`),
       h('table', null,
-        h('tr', null, h('th', null, 'Stock (prix)'), cities.map((c) => h('th', null, t(`city.${c.id}`)))),
-        g.ctx.goods.map((gd) => h('tr', null, h('td', null, t(`good.${gd.id}`)), cities.map((c) =>
+        h('tr', null, h('th', null, 'Stock (prix)'), near.map((c) => h('th', null, t(`city.${c.id}`)))),
+        g.ctx.goods.map((gd) => h('tr', null, h('td', null, t(`good.${gd.id}`)), near.map((c) =>
           h('td', null, `${fmtInt(g.world.cities[c.id].stock[gd.id])} (${fmtPrice(g.ctx.refPriceOf(g.world, c.id, gd.id))})`))))),
       h('div', { class: 'modal-actions' }, h('button', { class: 'btn', onclick: () => closeModal() }, t('ui.close'))),
     );

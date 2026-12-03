@@ -1,89 +1,1368 @@
 {
-  "cities": [
+ "cities": [
+  {
+   "id": "lubeck",
+   "lon": 10.69,
+   "lat": 53.87,
+   "population": 22000,
+   "region": "hanse",
+   "faction": "hanse",
+   "tax": 0.03,
+   "port": true,
+   "bank": true,
+   "landmark": "brick_gothic",
+   "fairs": [],
+   "produces": {
+    "sel": 3,
+    "hareng": 2,
+    "biere": 2,
+    "bois": 1
+   },
+   "demands": {
+    "drap": 1.3,
+    "vin": 1.2,
+    "epices": 1.2
+   },
+   "recipes": [
     {
-      "id": "paris", "lon": 2.35, "lat": 48.86, "population": 200000, "region": "france", "faction": "france",
-      "tax": 0.05, "landmark": "cathedral_twin",
-      "fairs": [ { "id": "lendit", "month": 6, "day": 11, "length": 14, "demand": { "drap": 1.6, "epices": 1.8, "laine": 1.3 } } ],
-      "market": {
-        "ble":    { "prod": 30,  "cons": 24 },
-        "sel":    { "prod": 5,   "cons": 7 },
-        "hareng": { "prod": 6,   "cons": 9 },
-        "laine":  { "prod": 4,   "cons": 5 },
-        "biere":  { "prod": 8,   "cons": 9 },
-        "drap":   { "prod": 4,   "cons": 6 },
-        "vin":    { "prod": 9,   "cons": 7 },
-        "epices": { "prod": 0.5, "cons": 0.7 }
-      },
-      "recipes": [],
-      "origin": { "startCargo": { "vin": 3 } }
-    },
-    {
-      "id": "rouen", "lon": 1.10, "lat": 49.44, "population": 40000, "region": "france", "faction": "france",
-      "tax": 0.04, "landmark": "spire",
-      "fairs": [ { "id": "saint_romain", "month": 10, "day": 23, "length": 10, "demand": { "drap": 1.5, "vin": 1.5, "epices": 1.6 } } ],
-      "market": {
-        "ble":    { "prod": 9,    "cons": 9 },
-        "sel":    { "prod": 6,    "cons": 4 },
-        "hareng": { "prod": 7,    "cons": 4.5 },
-        "laine":  { "prod": 2,    "cons": 2.5 },
-        "biere":  { "prod": 3,    "cons": 3.5 },
-        "drap":   { "prod": 2,    "cons": 2.2 },
-        "vin":    { "prod": 3,    "cons": 4 },
-        "epices": { "prod": 0.15, "cons": 0.25 }
-      },
-      "recipes": [],
-      "origin": { "startCargo": { "sel": 6 } }
-    },
-    {
-      "id": "bruges", "lon": 3.22, "lat": 51.21, "population": 45000, "region": "flandres", "faction": "flandre",
-      "tax": 0.04, "landmark": "belfry",
-      "fairs": [ { "id": "bruges_mai", "month": 5, "day": 1, "length": 28, "demand": { "drap": 1.4, "vin": 1.5, "epices": 1.3 } } ],
-      "market": {
-        "ble":    { "prod": 5,   "cons": 5.5 },
-        "sel":    { "prod": 3,   "cons": 4 },
-        "hareng": { "prod": 7,   "cons": 5 },
-        "laine":  { "prod": 6,   "cons": 4 },
-        "biere":  { "prod": 1,   "cons": 4 },
-        "drap":   { "prod": 3,   "cons": 3 },
-        "vin":    { "prod": 2.5, "cons": 3.5 },
-        "epices": { "prod": 0.6, "cons": 0.4 }
-      },
-      "recipes": [ { "id": "brasserie", "capacity": 1.5 } ],
-      "origin": { "startCargo": { "hareng": 6 } }
-    },
-    {
-      "id": "gand", "lon": 3.72, "lat": 51.05, "population": 60000, "region": "flandres", "faction": "flandre",
-      "tax": 0.04, "landmark": "belfry_church",
-      "fairs": [],
-      "market": {
-        "ble":    { "prod": 3,    "cons": 5 },
-        "sel":    { "prod": 2,    "cons": 3 },
-        "hareng": { "prod": 2,    "cons": 3 },
-        "laine":  { "prod": 4,    "cons": 1 },
-        "biere":  { "prod": 3,    "cons": 4 },
-        "drap":   { "prod": 0,    "cons": 1.2 },
-        "vin":    { "prod": 1.5,  "cons": 2.5 },
-        "epices": { "prod": 0.12, "cons": 0.2 }
-      },
-      "recipes": [ { "id": "tissage", "capacity": 2 } ],
-      "origin": { "startCargo": { "drap": 1 } }
-    },
-    {
-      "id": "anvers", "lon": 4.40, "lat": 51.22, "population": 18000, "region": "flandres", "faction": "brabant",
-      "tax": 0.03, "landmark": "tall_spire",
-      "fairs": [ { "id": "saint_bavon", "month": 10, "day": 1, "length": 21, "demand": { "drap": 1.5, "epices": 1.5, "vin": 1.4 } } ],
-      "market": {
-        "ble":    { "prod": 5,    "cons": 3 },
-        "sel":    { "prod": 5,    "cons": 3 },
-        "hareng": { "prod": 3,    "cons": 2.5 },
-        "laine":  { "prod": 1.5,  "cons": 2 },
-        "biere":  { "prod": 0,    "cons": 3.5 },
-        "drap":   { "prod": 1,    "cons": 1.5 },
-        "vin":    { "prod": 2,    "cons": 2 },
-        "epices": { "prod": 0.25, "cons": 0.3 }
-      },
-      "recipes": [ { "id": "brasserie", "capacity": 3 } ],
-      "origin": { "startCargo": { "biere": 6 } }
+     "id": "brasserie",
+     "level": 2
     }
-  ]
+   ],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "hambourg",
+   "lon": 9.99,
+   "lat": 53.55,
+   "population": 16000,
+   "region": "hanse",
+   "faction": "hanse",
+   "tax": 0.03,
+   "port": true,
+   "bank": false,
+   "landmark": "brick_gothic",
+   "fairs": [],
+   "produces": {
+    "biere": 3,
+    "ble": 1,
+    "seigle": 1
+   },
+   "demands": {
+    "drap": 1.2,
+    "sel": 1.2
+   },
+   "recipes": [
+    {
+     "id": "brasserie",
+     "level": 3
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "biere": 8
+    }
+   }
+  },
+  {
+   "id": "bergen",
+   "lon": 5.32,
+   "lat": 60.39,
+   "population": 7000,
+   "region": "hanse",
+   "faction": "norvege",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "stave",
+   "fairs": [],
+   "produces": {
+    "hareng": 3,
+    "fourrures": 1
+   },
+   "demands": {
+    "ble": 1.8,
+    "seigle": 1.8,
+    "biere": 1.6,
+    "drap": 1.2,
+    "sel": 1.5
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "hareng": 6
+    }
+   }
+  },
+  {
+   "id": "visby",
+   "lon": 18.29,
+   "lat": 57.64,
+   "population": 8000,
+   "region": "hanse",
+   "faction": "hanse",
+   "tax": 0.03,
+   "port": true,
+   "bank": false,
+   "landmark": "brick_gothic",
+   "fairs": [],
+   "produces": {
+    "cire": 1,
+    "fourrures": 1,
+    "hareng": 1
+   },
+   "demands": {
+    "sel": 1.3,
+    "drap": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "cire": 2
+    }
+   }
+  },
+  {
+   "id": "dantzig",
+   "lon": 18.65,
+   "lat": 54.35,
+   "population": 15000,
+   "region": "hanse",
+   "faction": "ordre",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "brick_gothic",
+   "fairs": [],
+   "produces": {
+    "ble": 3,
+    "seigle": 3,
+    "bois": 3,
+    "poix": 2,
+    "ambre": 3
+   },
+   "demands": {
+    "sel": 1.5,
+    "drap": 1.4,
+    "vin": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "seigle": 10
+    }
+   }
+  },
+  {
+   "id": "riga",
+   "lon": 24.11,
+   "lat": 56.95,
+   "population": 8000,
+   "region": "hanse",
+   "faction": "ordre",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "brick_gothic",
+   "fairs": [],
+   "produces": {
+    "bois": 2,
+    "poix": 2,
+    "cire": 2,
+    "fourrures": 2,
+    "seigle": 2,
+    "ambre": 1
+   },
+   "demands": {
+    "sel": 1.8,
+    "drap": 1.4,
+    "hareng": 1.4
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "poix": 6
+    }
+   }
+  },
+  {
+   "id": "novgorod",
+   "lon": 31.27,
+   "lat": 58.52,
+   "population": 30000,
+   "region": "hanse",
+   "faction": "novgorod",
+   "tax": 0.05,
+   "port": true,
+   "bank": false,
+   "landmark": "onion_dome",
+   "fairs": [
+    {
+     "id": "novgorod_ete",
+     "month": 6,
+     "day": 20,
+     "length": 20,
+     "demand": {
+      "drap": 1.6,
+      "sel": 1.5,
+      "vin": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "fourrures": 3,
+    "cire": 3,
+    "cuir": 1
+   },
+   "demands": {
+    "sel": 2,
+    "drap": 1.6,
+    "hareng": 1.6,
+    "vin": 1.5
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "cire": 3
+    }
+   }
+  },
+  {
+   "id": "cologne",
+   "lon": 6.96,
+   "lat": 50.94,
+   "population": 40000,
+   "region": "empire",
+   "faction": "empire",
+   "tax": 0.05,
+   "port": false,
+   "bank": true,
+   "landmark": "cathedral_twin",
+   "fairs": [
+    {
+     "id": "cologne_automne",
+     "month": 9,
+     "day": 15,
+     "length": 14,
+     "demand": {
+      "vin": 1.5,
+      "drap": 1.4,
+      "epices": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "vin": 2,
+    "fer": 2,
+    "toile": 1,
+    "outils": 1
+   },
+   "demands": {
+    "hareng": 1.3,
+    "epices": 1.2
+   },
+   "recipes": [
+    {
+     "id": "forge",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "vin": 4
+    }
+   }
+  },
+  {
+   "id": "bale",
+   "lon": 7.59,
+   "lat": 47.56,
+   "population": 10000,
+   "region": "empire",
+   "faction": "empire",
+   "tax": 0.04,
+   "port": false,
+   "bank": false,
+   "landmark": "tall_spire",
+   "fairs": [],
+   "produces": {
+    "toile": 1,
+    "fer": 1,
+    "vin": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "sel": 1.6,
+    "epices": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "toile": 4
+    }
+   }
+  },
+  {
+   "id": "ratisbonne",
+   "lon": 12.1,
+   "lat": 49.02,
+   "population": 12000,
+   "region": "empire",
+   "faction": "empire",
+   "tax": 0.04,
+   "port": false,
+   "bank": false,
+   "landmark": "spire",
+   "fairs": [],
+   "produces": {
+    "sel": 2,
+    "fer": 2,
+    "outils": 1,
+    "seigle": 1
+   },
+   "demands": {
+    "vin": 1.3,
+    "epices": 1.2,
+    "drap": 1.2
+   },
+   "recipes": [
+    {
+     "id": "forge",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "vienne",
+   "lon": 16.37,
+   "lat": 48.21,
+   "population": 20000,
+   "region": "empire",
+   "faction": "autriche",
+   "tax": 0.05,
+   "port": false,
+   "bank": false,
+   "landmark": "spire",
+   "fairs": [],
+   "produces": {
+    "vin": 2,
+    "ble": 2,
+    "cire": 1,
+    "fer": 1
+   },
+   "demands": {
+    "drap": 1.3,
+    "sel": 1.5,
+    "epices": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "vin": 4
+    }
+   }
+  },
+  {
+   "id": "bruges",
+   "lon": 3.22,
+   "lat": 51.21,
+   "population": 45000,
+   "region": "flandres",
+   "faction": "flandre",
+   "tax": 0.04,
+   "port": true,
+   "bank": true,
+   "landmark": "belfry",
+   "fairs": [
+    {
+     "id": "bruges_mai",
+     "month": 5,
+     "day": 1,
+     "length": 28,
+     "demand": {
+      "drap": 1.4,
+      "vin": 1.5,
+      "epices": 1.3
+     }
+    }
+   ],
+   "produces": {
+    "drap": 2,
+    "hareng": 1
+   },
+   "demands": {
+    "laine": 1.3,
+    "vin": 1.4,
+    "epices": 1.4,
+    "soie": 1.4,
+    "fourrures": 1.4
+   },
+   "recipes": [
+    {
+     "id": "brasserie",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "hareng": 6
+    }
+   }
+  },
+  {
+   "id": "gand",
+   "lon": 3.72,
+   "lat": 51.05,
+   "population": 60000,
+   "region": "flandres",
+   "faction": "flandre",
+   "tax": 0.04,
+   "port": false,
+   "bank": false,
+   "landmark": "belfry_church",
+   "fairs": [],
+   "produces": {
+    "toile": 1
+   },
+   "demands": {
+    "laine": 2.5,
+    "ble": 1.3,
+    "alun": 2
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 3
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "drap": 2
+    }
+   }
+  },
+  {
+   "id": "anvers",
+   "lon": 4.4,
+   "lat": 51.22,
+   "population": 18000,
+   "region": "flandres",
+   "faction": "brabant",
+   "tax": 0.035,
+   "port": true,
+   "bank": false,
+   "landmark": "tall_spire",
+   "fairs": [
+    {
+     "id": "saint_bavon",
+     "month": 10,
+     "day": 1,
+     "length": 21,
+     "demand": {
+      "drap": 1.4,
+      "epices": 1.4,
+      "vin": 1.3
+     }
+    }
+   ],
+   "produces": {
+    "toile": 2,
+    "biere": 1
+   },
+   "demands": {
+    "vin": 1.2,
+    "epices": 1.2
+   },
+   "recipes": [
+    {
+     "id": "brasserie",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "toile": 4
+    }
+   }
+  },
+  {
+   "id": "londres",
+   "lon": -0.09,
+   "lat": 51.51,
+   "population": 45000,
+   "region": "flandres",
+   "faction": "angleterre",
+   "tax": 0.05,
+   "port": true,
+   "bank": true,
+   "landmark": "tower",
+   "fairs": [
+    {
+     "id": "saint_barthelemy",
+     "month": 8,
+     "day": 24,
+     "length": 7,
+     "demand": {
+      "drap": 1.5,
+      "vin": 1.5,
+      "cuir": 1.3
+     }
+    }
+   ],
+   "produces": {
+    "laine": 3,
+    "cuir": 2,
+    "fer": 1
+   },
+   "demands": {
+    "vin": 1.6,
+    "epices": 1.3,
+    "soie": 1.3,
+    "sel": 1.3
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "laine": 8
+    }
+   }
+  },
+  {
+   "id": "paris",
+   "lon": 2.35,
+   "lat": 48.86,
+   "population": 200000,
+   "region": "france",
+   "faction": "france",
+   "tax": 0.05,
+   "port": false,
+   "bank": true,
+   "landmark": "cathedral_twin",
+   "fairs": [
+    {
+     "id": "lendit",
+     "month": 6,
+     "day": 11,
+     "length": 14,
+     "demand": {
+      "drap": 1.6,
+      "epices": 1.8,
+      "laine": 1.3
+     }
+    }
+   ],
+   "produces": {
+    "ble": 3,
+    "vin": 1,
+    "outils": 1
+   },
+   "demands": {
+    "drap": 1.3,
+    "epices": 1.5,
+    "soie": 1.6,
+    "pierres": 1.6,
+    "hareng": 1.3,
+    "sel": 1.2
+   },
+   "recipes": [
+    {
+     "id": "forge",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "vin": 3
+    }
+   }
+  },
+  {
+   "id": "rouen",
+   "lon": 1.1,
+   "lat": 49.44,
+   "population": 40000,
+   "region": "france",
+   "faction": "france",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "spire",
+   "fairs": [
+    {
+     "id": "saint_romain",
+     "month": 10,
+     "day": 23,
+     "length": 10,
+     "demand": {
+      "drap": 1.5,
+      "vin": 1.5,
+      "epices": 1.6
+     }
+    }
+   ],
+   "produces": {
+    "sel": 1,
+    "hareng": 2,
+    "toile": 1,
+    "drap": 1
+   },
+   "demands": {
+    "vin": 1.3
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "troyes",
+   "lon": 4.08,
+   "lat": 48.3,
+   "population": 20000,
+   "region": "france",
+   "faction": "champagne",
+   "tax": 0.04,
+   "port": false,
+   "bank": false,
+   "landmark": "tall_spire",
+   "fairs": [
+    {
+     "id": "saint_jean",
+     "month": 7,
+     "day": 9,
+     "length": 30,
+     "demand": {
+      "drap": 1.8,
+      "epices": 1.8,
+      "toile": 1.4,
+      "soie": 1.6,
+      "laine": 1.4
+     }
+    },
+    {
+     "id": "saint_remi",
+     "month": 10,
+     "day": 2,
+     "length": 30,
+     "demand": {
+      "drap": 1.7,
+      "epices": 1.7,
+      "cire": 1.4,
+      "cuir": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "toile": 2,
+    "ble": 2,
+    "cuir": 1
+   },
+   "demands": {
+    "epices": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "toile": 4
+    }
+   }
+  },
+  {
+   "id": "lyon",
+   "lon": 4.84,
+   "lat": 45.76,
+   "population": 25000,
+   "region": "france",
+   "faction": "france",
+   "tax": 0.045,
+   "port": false,
+   "bank": true,
+   "landmark": "tall_spire",
+   "fairs": [
+    {
+     "id": "lyon_paques",
+     "month": 4,
+     "day": 10,
+     "length": 15,
+     "demand": {
+      "soie": 1.6,
+      "epices": 1.5,
+      "drap": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "ble": 1,
+    "vin": 2,
+    "soie": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "epices": 1.3,
+    "sel": 1.4,
+    "drap": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "vin": 4
+    }
+   }
+  },
+  {
+   "id": "bordeaux",
+   "lon": -0.58,
+   "lat": 44.84,
+   "population": 30000,
+   "region": "france",
+   "faction": "angleterre",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "spire",
+   "fairs": [],
+   "produces": {
+    "vin": 3,
+    "sel": 1,
+    "poix": 1
+   },
+   "demands": {
+    "drap": 1.3,
+    "ble": 1.3,
+    "hareng": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "vin": 5
+    }
+   }
+  },
+  {
+   "id": "marseille",
+   "lon": 5.37,
+   "lat": 43.3,
+   "population": 25000,
+   "region": "france",
+   "faction": "provence",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "fortress",
+   "fairs": [],
+   "produces": {
+    "sel": 2,
+    "huile": 2
+   },
+   "demands": {
+    "ble": 1.3,
+    "drap": 1.2,
+    "bois": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "huile": 4
+    }
+   }
+  },
+  {
+   "id": "montpellier",
+   "lon": 3.88,
+   "lat": 43.61,
+   "population": 35000,
+   "region": "france",
+   "faction": "france",
+   "tax": 0.04,
+   "port": false,
+   "bank": true,
+   "landmark": "tall_spire",
+   "fairs": [
+    {
+     "id": "montpellier_mai",
+     "month": 5,
+     "day": 15,
+     "length": 10,
+     "demand": {
+      "epices": 1.5,
+      "drap": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "vin": 1,
+    "sel": 1,
+    "drap": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "epices": 1.5,
+    "alun": 1.3,
+    "poivre": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "lisbonne",
+   "lon": -9.14,
+   "lat": 38.72,
+   "population": 35000,
+   "region": "iberie",
+   "faction": "portugal",
+   "tax": 0.05,
+   "port": true,
+   "bank": false,
+   "landmark": "fortress",
+   "fairs": [],
+   "produces": {
+    "sel": 3,
+    "vin": 1,
+    "huile": 1,
+    "sucre": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "ble": 1.5,
+    "drap": 1.4,
+    "bois": 1.3,
+    "toile": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sel": 8
+    }
+   }
+  },
+  {
+   "id": "seville",
+   "lon": -5.98,
+   "lat": 37.39,
+   "population": 40000,
+   "region": "iberie",
+   "faction": "castille",
+   "tax": 0.05,
+   "port": true,
+   "bank": true,
+   "landmark": "minaret",
+   "fairs": [
+    {
+     "id": "seville_avril",
+     "month": 4,
+     "day": 20,
+     "length": 15,
+     "demand": {
+      "drap": 1.5,
+      "toile": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "huile": 3,
+    "vin": 1,
+    "cuir": 2,
+    "laine": 1
+   },
+   "demands": {
+    "drap": 1.4,
+    "bois": 1.3,
+    "toile": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "huile": 4
+    }
+   }
+  },
+  {
+   "id": "barcelone",
+   "lon": 2.17,
+   "lat": 41.39,
+   "population": 35000,
+   "region": "iberie",
+   "faction": "aragon",
+   "tax": 0.045,
+   "port": true,
+   "bank": true,
+   "landmark": "cathedral_twin",
+   "fairs": [],
+   "produces": {
+    "drap": 1,
+    "huile": 1,
+    "vin": 1,
+    "safran": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "ble": 1.6,
+    "epices": 1.3,
+    "bois": 1.3
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "huile": 3
+    }
+   }
+  },
+  {
+   "id": "valence",
+   "lon": -0.38,
+   "lat": 39.47,
+   "population": 30000,
+   "region": "iberie",
+   "faction": "aragon",
+   "tax": 0.045,
+   "port": true,
+   "bank": false,
+   "landmark": "tall_spire",
+   "fairs": [],
+   "produces": {
+    "sucre": 2,
+    "safran": 2,
+    "soie": 1,
+    "huile": 1,
+    "cuir": 1
+   },
+   "demands": {
+    "ble": 1.5,
+    "drap": 1.2
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sucre": 2
+    }
+   }
+  },
+  {
+   "id": "venise",
+   "lon": 12.33,
+   "lat": 45.44,
+   "population": 110000,
+   "region": "italie",
+   "faction": "venise",
+   "tax": 0.05,
+   "port": true,
+   "bank": true,
+   "landmark": "campanile",
+   "fairs": [
+    {
+     "id": "sensa",
+     "month": 5,
+     "day": 10,
+     "length": 15,
+     "demand": {
+      "verre": 1.4,
+      "epices": 1.6,
+      "soie": 1.5,
+      "drap": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "verre": 3,
+    "sel": 2,
+    "soie": 1,
+    "drap": 1
+   },
+   "demands": {
+    "ble": 1.5,
+    "bois": 1.6,
+    "fer": 1.4,
+    "laine": 1.4,
+    "fourrures": 1.4,
+    "ambre": 1.4
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 1
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "verre": 1
+    }
+   }
+  },
+  {
+   "id": "genes",
+   "lon": 8.93,
+   "lat": 44.41,
+   "population": 60000,
+   "region": "italie",
+   "faction": "genes",
+   "tax": 0.05,
+   "port": true,
+   "bank": true,
+   "landmark": "fortress",
+   "fairs": [
+    {
+     "id": "genes_noel",
+     "month": 12,
+     "day": 1,
+     "length": 20,
+     "demand": {
+      "epices": 1.4,
+      "soie": 1.4,
+      "drap": 1.3
+     }
+    }
+   ],
+   "produces": {
+    "huile": 1,
+    "alun": 1,
+    "soie": 1,
+    "drap": 1
+   },
+   "demands": {
+    "ble": 1.6,
+    "bois": 1.5,
+    "sel": 1.3,
+    "laine": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "huile": 3
+    }
+   }
+  },
+  {
+   "id": "florence",
+   "lon": 11.26,
+   "lat": 43.77,
+   "population": 95000,
+   "region": "italie",
+   "faction": "florence",
+   "tax": 0.05,
+   "port": false,
+   "bank": true,
+   "landmark": "dome",
+   "fairs": [],
+   "produces": {
+    "soie": 1,
+    "vin": 1
+   },
+   "demands": {
+    "laine": 3,
+    "alun": 3,
+    "ble": 1.4,
+    "epices": 1.3,
+    "pierres": 1.3
+   },
+   "recipes": [
+    {
+     "id": "tissage",
+     "level": 3
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "drap": 2
+    }
+   }
+  },
+  {
+   "id": "milan",
+   "lon": 9.19,
+   "lat": 45.46,
+   "population": 100000,
+   "region": "italie",
+   "faction": "milan",
+   "tax": 0.05,
+   "port": false,
+   "bank": true,
+   "landmark": "dome",
+   "fairs": [],
+   "produces": {
+    "fer": 2,
+    "outils": 3,
+    "toile": 2,
+    "ble": 2
+   },
+   "demands": {
+    "laine": 1.5,
+    "sel": 1.4,
+    "epices": 1.2,
+    "soie": 1.3
+   },
+   "recipes": [
+    {
+     "id": "forge",
+     "level": 2
+    }
+   ],
+   "origin": {
+    "startCargo": {
+     "outils": 2
+    }
+   }
+  },
+  {
+   "id": "pise",
+   "lon": 10.4,
+   "lat": 43.72,
+   "population": 25000,
+   "region": "italie",
+   "faction": "florence",
+   "tax": 0.04,
+   "port": true,
+   "bank": false,
+   "landmark": "campanile",
+   "fairs": [],
+   "produces": {
+    "fer": 2,
+    "cuir": 1,
+    "ble": 1
+   },
+   "demands": {
+    "sel": 1.3,
+    "bois": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "fer": 4
+    }
+   }
+  },
+  {
+   "id": "naples",
+   "lon": 14.27,
+   "lat": 40.85,
+   "population": 40000,
+   "region": "italie",
+   "faction": "naples",
+   "tax": 0.05,
+   "port": true,
+   "bank": false,
+   "landmark": "fortress",
+   "fairs": [],
+   "produces": {
+    "ble": 3,
+    "huile": 2,
+    "vin": 2,
+    "soie": 1
+   },
+   "demands": {
+    "drap": 1.4,
+    "bois": 1.3,
+    "fer": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "ble": 10
+    }
+   }
+  },
+  {
+   "id": "raguse",
+   "lon": 18.09,
+   "lat": 42.65,
+   "population": 7000,
+   "region": "orient",
+   "faction": "raguse",
+   "tax": 0.035,
+   "port": true,
+   "bank": false,
+   "landmark": "fortress",
+   "fairs": [],
+   "produces": {
+    "sel": 2,
+    "cire": 1,
+    "cuir": 1,
+    "fer": 1
+   },
+   "demands": {
+    "drap": 1.4,
+    "ble": 1.4
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "constantinople",
+   "lon": 28.98,
+   "lat": 41.01,
+   "population": 50000,
+   "region": "orient",
+   "faction": "byzance",
+   "tax": 0.06,
+   "port": true,
+   "bank": true,
+   "landmark": "dome",
+   "fairs": [],
+   "produces": {
+    "soie": 3,
+    "alun": 2,
+    "epices": 1,
+    "encens": 1,
+    "pierres": 1
+   },
+   "demands": {
+    "ble": 1.8,
+    "drap": 1.5,
+    "bois": 1.5,
+    "fer": 1.3,
+    "fourrures": 1.6
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "alun": 2
+    }
+   }
+  },
+  {
+   "id": "caffa",
+   "lon": 35.38,
+   "lat": 45.03,
+   "population": 30000,
+   "region": "orient",
+   "faction": "genes",
+   "tax": 0.05,
+   "port": true,
+   "bank": false,
+   "landmark": "fortress",
+   "fairs": [
+    {
+     "id": "caffa_ete",
+     "month": 7,
+     "day": 1,
+     "length": 20,
+     "demand": {
+      "drap": 1.6,
+      "vin": 1.4
+     }
+    }
+   ],
+   "produces": {
+    "ble": 2,
+    "fourrures": 2,
+    "sel": 2,
+    "cuir": 2,
+    "epices": 1,
+    "soie": 1
+   },
+   "demands": {
+    "drap": 1.6,
+    "vin": 1.4,
+    "huile": 1.4,
+    "toile": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sel": 6
+    }
+   }
+  },
+  {
+   "id": "alexandrie",
+   "lon": 29.92,
+   "lat": 31.2,
+   "population": 60000,
+   "region": "orient",
+   "faction": "mamelouks",
+   "tax": 0.07,
+   "port": true,
+   "bank": true,
+   "landmark": "minaret",
+   "fairs": [],
+   "produces": {
+    "poivre": 3,
+    "epices": 3,
+    "sucre": 2,
+    "encens": 2,
+    "pierres": 2,
+    "ble": 1
+   },
+   "demands": {
+    "drap": 1.8,
+    "bois": 2.5,
+    "fer": 1.8,
+    "fourrures": 1.5,
+    "ambre": 1.4,
+    "huile": 1.3
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "sucre": 2
+    }
+   }
+  },
+  {
+   "id": "beyrouth",
+   "lon": 35.5,
+   "lat": 33.89,
+   "population": 15000,
+   "region": "orient",
+   "faction": "mamelouks",
+   "tax": 0.06,
+   "port": true,
+   "bank": false,
+   "landmark": "minaret",
+   "fairs": [],
+   "produces": {
+    "poivre": 2,
+    "epices": 2,
+    "soie": 2,
+    "sucre": 2,
+    "encens": 2,
+    "verre": 1
+   },
+   "demands": {
+    "drap": 1.7,
+    "bois": 2,
+    "fer": 1.6,
+    "toile": 1.4
+   },
+   "recipes": [],
+   "origin": {
+    "startCargo": {
+     "epices": 1
+    }
+   }
+  }
+ ]
 }

@@ -48,6 +48,15 @@ export class Rng {
     return items[items.length - 1];
   }
 
+  /** Mélange en place (Fisher-Yates) et renvoie le tableau. */
+  shuffle<T>(arr: T[]): T[] {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(this.next() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   /** Crée un flux indépendant dérivé (pour séparer monde / événements). */
   fork(label: string): Rng {
     return new Rng(`${this.a}:${this.b}:${this.c}:${this.d}:${label}`);

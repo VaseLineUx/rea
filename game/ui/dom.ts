@@ -64,7 +64,7 @@ export function tp(key: string, params?: Record<string, string | number>): strin
   if (!params) return t(key);
   const p: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(params)) {
-    p[k] = typeof v === 'string' && /^(good|city|fair|vehicle|milestone|recipe|event)\./.test(v) ? t(v) : v;
+    p[k] = typeof v === 'string' && /^(good|city|fair|vehicle|milestone|recipe|event|rival|region)\./.test(v) ? t(v) : v;
   }
   return t(key, p);
 }

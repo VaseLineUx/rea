@@ -27,6 +27,7 @@ interface GameResult {
   firstVehicle: Record<string, { day: number; legs: number }>;
   traded: Record<string, number>;
   bankrupt: boolean;
+  rivals?: { money: number; bankrupt: boolean; trades: number }[];
 }
 
 function playOne(seed: string, ctx: SimContext): GameResult {
@@ -58,6 +59,7 @@ function playOne(seed: string, ctx: SimContext): GameResult {
       }
       open = null;
       target = null;
+      g.cancelJourney();
       // 2. Améliorer le véhicule si la bourse le permet largement.
       for (const v of g.data.vehicles) {
         if (v.price > g.vehicle.price && g.player.money > v.price * 1.4 + 80 && g.canBuyVehicle(v.id).ok) {
@@ -82,21 +84,16 @@ function playOne(seed: string, ctx: SimContext): GameResult {
         }
       }
       if (!target) {
-        // Explorer pour rafraîchir les informations (la plus vieille d'abord)
-        const neigh = g.routesFrom(here).map((r) => (r.a === here ? r.b : r.a));
+        // Explorer pour rafraîchir les informations (la plus vieille, ou inconnue, d'abord)
+        const neigh = g.neighbours(here).filter((n) => g.planTrip(n)?.open);
         neigh.sort((a, b) => (g.knowledgeAge(b) ?? 999) - (g.knowledgeAge(a) ?? 999));
-        target = neigh[0];
+        target = neigh[0] ?? null;
       }
     }
-    // 4. Prochaine étape vers la cible.
-    const neigh = g.routesFrom(here).map((r) => (r.a === here ? r.b : r.a));
-    let next = neigh.includes(target!) ? target! : neigh[0];
-    let best = Infinity;
-    for (const n of neigh) {
-      const d = g.travelDays(g.routeBetween(here, n)!) + (n === target ? 0 : g.pathDays(n, target!)?.days ?? 999);
-      if (d < best) { best = d; next = n; }
-    }
-    const plan = g.planTrip(next)!;
+    if (!target) { g.waitDay(); continue; }
+    // 4. Prochaine étape vers la cible (voyage en plusieurs étapes).
+    const plan = g.planJourney(target);
+    if (!plan) { target = null; g.waitDay(); continue; }
     if (!plan.affordable) {
       // Sans le sou : travailler sur les quais jusqu'à pouvoir partir.
       g.workDay();
@@ -104,8 +101,9 @@ function playOne(seed: string, ctx: SimContext): GameResult {
       continue;
     }
     idleDays = 0;
-    if (open) { open.travelCost += plan.cost; open.maxDanger = Math.max(open.maxDanger, plan.route.danger); }
-    g.depart(next);
+    const leg = plan.legs[0];
+    if (open) { open.travelCost += leg.cost; open.maxDanger = Math.max(open.maxDanger, leg.danger); }
+    g.depart(leg.to, leg.route.id);
     legs++;
     while (g.player.travel) {
       if (g.advanceTravelDay() === 'event') {
@@ -115,6 +113,7 @@ function playOne(seed: string, ctx: SimContext): GameResult {
     }
   }
   for (const d of checkpoints) if (res.worthAt[d] === undefined) res.worthAt[d] = g.netWorth();
+  res.rivals = g.world.rivals.map((r) => ({ money: r.money, bankrupt: r.bankrupt !== undefined, trades: r.trades }));
   return res;
 }
 
@@ -179,6 +178,8 @@ out('## Alertes');
 out(flagged.length ? flagged.map((f) => `- ⚠ Route trop rentable sans risque : ${f}`).join('\n') : '- Aucune route > 150 % sans risque.');
 const unused = ctx.goods.map((g) => g.id).filter((g) => results.every((r) => !r.traded[g]));
 out(unused.length ? `- ⚠ Marchandises jamais utilisées : ${unused.join(', ')}` : '- Toutes les marchandises sont utilisées.');
+const rv = results.flatMap((r) => r.rivals ?? []);
+out(`- Rivaux en fin de partie : fortune médiane ${Math.round(pct(rv.map((r) => r.money), 0.5))} écus (p10 ${Math.round(pct(rv.map((r) => r.money), 0.1))}, p90 ${Math.round(pct(rv.map((r) => r.money), 0.9))}), ${rv.filter((r) => r.bankrupt).length}/${rv.length} en faillite, ${Math.round(pct(rv.map((r) => r.trades), 0.5))} ventes médianes.`);
 const usage = ctx.goods.map((g) => `${g.id} ${results.reduce((a, r) => a + (r.traded[g.id] ?? 0), 0)}`).join(' · ');
 out(`- Volumes échangés : ${usage}`);
 

@@ -15,3 +15,13 @@
 ## Données historiques
 Positions des villes et des côtes approximées à la main d'après des cartes du domaine public.
 Dates de foires et du carême : sources historiques générales (foire du Lendit, foire Saint-Romain, Saint-Bavon, foire de mai de Bruges).
+
+## Étape 2
+| Ressource | Auteur | Licence | Source |
+|---|---|---|---|
+| Traits de côte *Natural Earth* 1:50m | Natural Earth | Domaine public | https://www.naturalearthdata.com, via le paquet npm `world-atlas` (ISC) |
+| `topojson-client` (outil de génération de la carte, non livré dans le jeu) | Mike Bostock | ISC | npm |
+
+Les côtes sont simplifiées par `tools/build_map.ts` dans `game/data/geo.json`. Les fleuves, les noms latins, les routes
+et les positions des villes sont tracés à la main pour le projet. Les maisons rivales portent les noms de familles marchandes
+historiques du XIVᵉ siècle (Bardi, Peruzzi, Datini, Spinola, Veckinchusen…) ; leurs actions dans le jeu sont fictives.
