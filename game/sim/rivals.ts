@@ -220,7 +220,7 @@ function sellCargo(ctx: SimContext, world: WorldState, r: RivalState): void {
   logActivity(ctx, world, { day: world.day, rival: r.id, house: r.house, city: here, good: c.good, qty, kind: 'sell', profit: total - c.cost });
 }
 
-function logActivity(ctx: SimContext, world: WorldState, a: RivalActivity): void {
+export function logActivity(ctx: SimContext, world: WorldState, a: RivalActivity): void {
   world.activity.push(a);
   const max = ctx.data.balance.rivals.activityMax;
   if (world.activity.length > max) world.activity.splice(0, world.activity.length - max);

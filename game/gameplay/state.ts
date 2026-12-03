@@ -89,6 +89,8 @@ export interface GameState {
   journal: JournalEntry[];
   /** Aides contextuelles déjà vues, etc. */
   flags: Record<string, boolean>;
+  /** Mode admin : `used` marque la partie dès le premier pouvoir utilisé (affiché dans les sauvegardes et les statistiques). */
+  admin?: { used: boolean; noEvents: boolean };
   /** Sauvegarde convertie depuis une version au monde plus petit : monde à reconstruire à ce jour. */
   rebuildWorldAtDay?: number;
 }

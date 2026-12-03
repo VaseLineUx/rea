@@ -28,7 +28,7 @@ npm run build        # version statique dans dist/ (déployable telle quelle)
 | Espace, 1 à 4 | Pause, vitesse ×1 ×2 ×4 ×8 pendant un voyage |
 | 1 à 4 | Choix d'un événement |
 | Échap | Menu (sauvegarder, charger, réglages) |
-| F12 ou Ctrl+Maj+D | Debug : argent, temps, téléportation, événements, stocks de toutes les villes |
+| F12 ou Ctrl+Maj+D, ou bouton ♛ | Mode admin (à activer dans Réglages → Mode admin, aussi sur téléphone) : argent, temps, téléportation, marchandises et véhicule gratuits, tous les prix, voyages sans événements, ruiner un rival, déclencher un événement |
 
 ## Outils
 

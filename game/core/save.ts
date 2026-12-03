@@ -19,6 +19,8 @@ export interface SaveMeta {
   money: number;
   location: string | null;
   playerName: string;
+  /** Partie où le mode admin a servi. */
+  admin?: boolean;
 }
 
 export interface SaveFile {

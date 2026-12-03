@@ -471,7 +471,7 @@ keys.9,Mode achat / vente
 keys.10,Pause du voyage
 keys.11,"Vitesse ×1, ×2, ×4, ×8"
 keys.12,Menu
-keys.13,Outils de debug
+keys.13,Mode admin (aussi : Réglages → Mode admin)
 market.keep_travel_money,"Attention : il ne te restera que {left} écus, et le voyage le moins cher en coûte {n}."
 good.seigle,Seigle
 good.seigle.unit,setier
@@ -784,3 +784,37 @@ toast.stopover,Escale. Le voyage vers {city} continue quand tu veux (touche C).
 market.filter,Filtrer par gamme
 key.c,C
 news.rival_loss,{house} ont perdu {what} sur la route de {city} {age}.
+settings.admin,Mode admin (triche)
+settings.admin_help,"Affiche un bouton ♛ dans la barre du haut : argent, temps, téléportation, marchandises, véhicules, prix de toutes les villes. Une partie où l’on s’en sert est marquée « admin »."
+admin.title,Mode admin
+admin.short,Admin
+admin.help,"Pouvoirs de triche. Dès le premier utilisé, la partie est marquée « admin » dans le journal et les sauvegardes."
+admin.money,Argent
+admin.money_zero,Vider la bourse
+admin.time,Temps
+admin.days,+{n} j
+admin.arrive_now,Arriver maintenant
+admin.teleport,Téléportation
+admin.go,Y aller
+admin.cargo,Marchandises gratuites
+admin.cargo_added,{what} ajoutés à la cargaison.
+admin.cargo_full,Plus de place dans la cargaison.
+admin.cargo_help,Place libre : {n}. Les marchandises gratuites sont comptées à coût nul (toute vente est un bénéfice).
+admin.vehicle,Véhicule gratuit
+admin.vehicle_take,Prendre
+admin.vehicle_full,La cargaison ne tient pas dans ce véhicule.
+admin.world,Monde
+admin.reveal,Connaître tous les prix
+admin.revealed,Prix du jour de toutes les villes connus.
+admin.no_events,Voyages sans événements
+admin.rivals,Maisons rivales
+admin.ruin,Ruiner
+admin.ruined,La maison fera faillite demain.
+admin.events,Déclencher un événement
+admin.events_help,Disponible pendant un voyage.
+admin.stocks,Stocks et prix des villes voisines
+admin.stock_price,Stock (prix)
+admin.seed,Graine
+admin.day,jour
+journal.admin,Mode admin utilisé : cette partie est marquée « admin ».
+saves.admin,admin

@@ -20,7 +20,7 @@ import { journeyBar, renderEnRoute, renderTravel } from './panels/travel';
 import { renderNews } from './panels/news';
 import { renderStable } from './panels/stable';
 import { renderJournal } from './panels/journal';
-import { openEventModal, openMenu, openNewGame, openSaves, openSettings, openDebug, openCredits, closeModal, hasModal } from './modals';
+import { openEventModal, openMenu, openNewGame, openSaves, openSettings, openAdmin, openCredits, closeModal, hasModal } from './modals';
 
 export type Tab = 'market' | 'travel' | 'news' | 'stable' | 'journal';
 const TABS: { id: Tab; key: string; kbd: string }[] = [
@@ -141,7 +141,7 @@ export class App {
     try {
       this.saves.write(slot, g.state, {
         label: slot === AUTO_SLOT ? t('save.auto_label', { city: t(`city.${g.player.location ?? g.player.travel?.to}`) }) : t('save.manual_label', { n: slot }),
-        day: g.day, dateText: fmtDate(g.date), money: g.player.money, location: g.player.location, playerName: g.player.name,
+        day: g.day, dateText: fmtDate(g.date), money: g.player.money, location: g.player.location, playerName: g.player.name, admin: !!g.state.admin?.used,
       });
       return true;
     } catch (e) {
@@ -303,6 +303,7 @@ export class App {
       h('span', { class: 'hud-name hud-hide-sm' }, g.player.name),
       this.purseEl, this.cartEl, dateEl,
       h('span', { class: 'hud-spacer' }),
+      ...(this.settings.admin ? [h('button', { class: 'btn small admin-btn', 'aria-label': t('admin.title'), onclick: () => openAdmin(this) }, '♛', h('span', { class: 'hud-hide-sm' }, ' ', t('admin.short')))] : []),
       h('button', { class: 'btn small icon', 'aria-label': t('menu.title'), onclick: () => openMenu(this) }, '☰', h('kbd', null, 'Échap')),
     );
   }
@@ -432,7 +433,7 @@ export class App {
   private onKey(e: KeyboardEvent): void {
     if (e.key === 'F12' || (e.key === 'D' && e.ctrlKey && e.shiftKey)) {
       e.preventDefault();
-      if (this.game) openDebug(this);
+      if (this.game) openAdmin(this);
       return;
     }
     const target = e.target as HTMLElement;

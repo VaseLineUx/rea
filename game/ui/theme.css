@@ -345,3 +345,12 @@ table.market td, table.market th { overflow-wrap: anywhere; }
 h4 { margin: .6rem 0 .2rem; font-family: 'Pirata One', serif; font-weight: 400; color: var(--sienne); font-size: 1.05rem; }
 .log.news li { display: block; }
 .log.knowledge li { grid-template-columns: 6.5rem 1fr auto; }
+
+/* Mode admin */
+.admin-btn { color: var(--gold, #C9A227); font-weight: 700; }
+.admin .admin-section { border-top: 1px solid rgba(138,75,38,.25); padding-top: .4rem; margin-top: .5rem; }
+.admin .admin-section h4 { margin: 0 0 .3rem; }
+.admin select { min-height: 2.4rem; max-width: 100%; flex: 1 1 10rem; font: inherit; }
+.admin .btn.small { min-height: 2.4rem; }
+.admin .table-scroll { overflow-x: auto; }
+.admin details summary { cursor: pointer; margin-top: .6rem; }

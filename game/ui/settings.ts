@@ -8,13 +8,15 @@ export interface Settings {
   language: string;
   dangerLayer: boolean;
   subtitles: boolean;
+  /** Mode admin : bouton « Admin » dans la barre du haut (pouvoirs de triche). */
+  admin: boolean;
 }
 
 const KEY = 'lemarchand.settings';
 
 export const DEFAULT_SETTINGS: Settings = {
   textScale: 1, reduceMotion: false, musicVolume: 0.35, sfxVolume: 0.7, voiceVolume: 0.8,
-  language: 'fr', dangerLayer: true, subtitles: true,
+  language: 'fr', dangerLayer: true, subtitles: true, admin: false,
 };
 
 export function loadSettings(): Settings {

@@ -8,7 +8,7 @@ import { audio } from '../audio/audio';
 import type { App } from './app';
 import { fmtInt, fmtMoney, fmtPct, fmtPrice, goodQty, h, svg, tp } from './dom';
 import { eventArt } from './icons';
-import { floater } from './fx';
+import { floater, toast } from './fx';
 
 let current: HTMLElement | null = null;
 let onCloseCb: (() => void) | null = null;
@@ -209,7 +209,7 @@ export function openSaves(app: App, mode: 'save' | 'load'): void {
           } }, m ? t('save.overwrite') : t('save.save')) : null,
           mode === 'load' && m ? h('button', { class: 'btn primary small', onclick: () => { closeModal(); app.loadSlot(slot); } }, t('save.load')) : null,
           m ? h('button', { class: 'btn ghost small', 'aria-label': t('save.delete'), onclick: () => { app.saves.remove(slot); render(); } }, '✕') : null),
-        m ? h('div', { class: 'small' }, `${m.playerName} · ${m.dateText} · ${fmtMoney(m.money)} · ${m.location ? t(`city.${m.location}`) : t('save.on_road')}`)
+        m ? h('div', { class: 'small' }, `${m.playerName} · ${m.dateText} · ${fmtMoney(m.money)} · ${m.location ? t(`city.${m.location}`) : t('save.on_road')}${m.admin ? ` · ♛ ${t('saves.admin')}` : ''}`)
           : h('div', { class: 'small muted' }, t('save.empty')),
         m ? h('div', { class: 'small muted' }, new Date(m.savedAt).toLocaleString('fr-FR')) : null);
     }));
@@ -230,9 +230,9 @@ export function openSettings(app: App): void {
     inp.addEventListener('change', () => { app.updateSettings({ [key]: Number(inp.value) }); if (key === 'sfxVolume') audio.coins(4); });
     return h('div', { class: 'field' }, h('label', { for: `set-${key}` }, t(`settings.${key}`), ' ', out), inp);
   };
-  const check = (key: 'reduceMotion' | 'dangerLayer' | 'subtitles', label: string) => {
+  const check = (key: 'reduceMotion' | 'dangerLayer' | 'subtitles' | 'admin', label: string) => {
     const inp = h('input', { type: 'checkbox', checked: s[key] }) as HTMLInputElement;
-    inp.addEventListener('change', () => app.updateSettings({ [key]: inp.checked }));
+    inp.addEventListener('change', () => { app.updateSettings({ [key]: inp.checked }); if (key === 'admin') app.render(); });
     return h('label', { class: 'check field' }, inp, t(label));
   };
   const g = app.game;
@@ -253,6 +253,8 @@ export function openSettings(app: App): void {
     check('subtitles', 'settings.subtitles'),
     advisor,
     h('div', { class: 'field' }, h('label', { for: 'set-lang' }, t('settings.language')), lang),
+    check('admin', 'settings.admin'),
+    h('p', { class: 'small muted' }, t('settings.admin_help')),
     h('p', { class: 'small muted' }, t('settings.note')),
     h('div', { class: 'modal-actions' }, h('button', { class: 'btn primary', onclick: () => closeModal() }, t('ui.ok')))));
 }
@@ -262,37 +264,65 @@ export function openCredits(): void {
     h('div', { class: 'modal-actions' }, h('button', { class: 'btn', onclick: () => closeModal() }, t('ui.close')))));
 }
 
-// ---------------------------------------------------------------- debug (F12)
+// ---------------------------------------------------------------- mode admin (bouton ♛, ou F12 / Ctrl+Maj+D)
 
-export function openDebug(app: App): void {
-  const g = app.game!;
-  const body = h('div', { class: 'debug' });
+export function openAdmin(app: App): void {
+  const g = app.game;
+  if (!g) return;
+  const body = h('div', { class: 'debug admin' });
+  const done = (msg?: string) => { if (msg) toast(msg); app.render(); render(); };
+  const regions = [...new Set(g.data.cities.map((c) => c.region))];
+  const citySelect = () => h('select', { 'aria-label': t('admin.teleport') }, regions.map((reg) => h('optgroup', { label: t(`region.${reg}`) },
+    g.data.cities.filter((c) => c.region === reg).map((c) => h('option', { value: c.id, selected: c.id === g.player.location }, t(`city.${c.id}`)))))) as HTMLSelectElement;
+  const section = (title: string, ...kids: unknown[]) => h('section', { class: 'admin-section' }, h('h4', null, title), ...(kids as Node[]));
+  const row = (...kids: unknown[]) => h('div', { class: 'filters' }, ...(kids as Node[]));
+  const btn = (label: string, fn: () => void, disabled = false) => h('button', { class: 'btn small', disabled, onclick: fn }, label);
   const render = () => {
-    const cities = g.data.cities;
-    // Tableau des stocks : la ville actuelle (ou la destination) et ses voisines, pour rester lisible.
+    const travelling = !!g.player.travel;
     const focus = g.player.location ?? g.player.travel!.to;
-    const near = cities.filter((c) => c.id === focus || g.neighbours(focus).includes(c.id));
+    const near = g.data.cities.filter((c) => c.id === focus || g.neighbours(focus).includes(c.id));
+    const dest = citySelect();
+    const goodSel = h('select', { 'aria-label': t('admin.cargo') }, g.ctx.goods.map((gd) => h('option', { value: gd.id }, t(`good.${gd.id}`)))) as HTMLSelectElement;
+    const vehSel = h('select', { 'aria-label': t('admin.vehicle') }, g.data.vehicles.map((v) => h('option', { value: v.id, selected: v.id === g.player.vehicle }, t(`vehicle.${v.id}`)))) as HTMLSelectElement;
+    const alive = g.world.rivals.filter((r) => r.bankrupt === undefined);
+    const rivSel = h('select', { 'aria-label': t('admin.rivals') }, alive.map((r) => h('option', { value: r.id }, `${t(`rival.${r.house}`)} · ${fmtInt(r.money)}`))) as HTMLSelectElement;
+    const noEv = h('input', { type: 'checkbox', checked: !!g.state.admin?.noEvents }) as HTMLInputElement;
+    noEv.addEventListener('change', () => { g.adminSetNoEvents(noEv.checked); done(); });
     body.replaceChildren(
-      h('h2', null, 'Debug'),
-      h('div', { class: 'filters' },
-        h('button', { class: 'btn small', onclick: () => { g.player.money += 100; app.render(); render(); } }, '+100 écus'),
-        h('button', { class: 'btn small', onclick: () => { g.player.money += 1000; app.render(); render(); } }, '+1000 écus'),
-        ...[1, 7, 30].map((n) => h('button', { class: 'btn small', disabled: !g.player.location, onclick: () => { for (let i = 0; i < n; i++) g.waitDay(); render(); } }, `+${n} j`)),
-      ),
-      h('div', { class: 'filters' }, h('span', null, 'Téléporter : '), cities.map((c) => h('button', { class: 'chip', onclick: () => {
-        g.player.travel = null; g.player.journey = null; g.player.location = c.id;
-        if (!g.player.visited.includes(c.id)) g.player.visited.push(c.id);
-        g.refreshKnowledge(); closeModal(); app.render();
-      } }, t(`city.${c.id}`)))),
-      h('div', { class: 'filters' }, h('span', null, 'Événement : '), g.data.events.map((e) => h('button', { class: 'chip', disabled: !g.player.travel, onclick: () => {
-        g.player.travel!.event = { eventId: e.id }; closeModal(); openEventModal(app);
-      } }, e.id))),
-      h('p', { class: 'small muted' }, `Graine ${g.state.seed} · jour ${g.day} · fortune ${fmtInt(g.netWorth())}`),
-      h('table', null,
-        h('tr', null, h('th', null, 'Stock (prix)'), near.map((c) => h('th', null, t(`city.${c.id}`)))),
-        g.ctx.goods.map((gd) => h('tr', null, h('td', null, t(`good.${gd.id}`)), near.map((c) =>
-          h('td', null, `${fmtInt(g.world.cities[c.id].stock[gd.id])} (${fmtPrice(g.ctx.refPriceOf(g.world, c.id, gd.id))})`))))),
-      h('div', { class: 'modal-actions' }, h('button', { class: 'btn', onclick: () => closeModal() }, t('ui.close'))),
+      h('h2', null, '♛ ', t('admin.title')),
+      h('p', { class: 'small muted' }, t('admin.help')),
+      section(t('admin.money'),
+        row(...[100, 1000, 10000].map((n) => btn(`+${fmtInt(n)}`, () => { g.adminMoney(n); audio.coins(3); done(); })),
+          btn(t('admin.money_zero'), () => { g.adminMoney(-g.player.money); done(); }))),
+      section(t('admin.time'),
+        row(...[1, 7, 30, 90].map((n) => btn(t('admin.days', { n }), () => { g.adminSkipDays(n); done(); })),
+          btn(t('admin.arrive_now'), () => { g.adminArriveNow(); closeModal(); app.render(); }, !travelling))),
+      section(t('admin.teleport'),
+        row(dest, btn(t('admin.go'), () => { g.adminTeleport(dest.value); closeModal(); app.render(); app.map.focusOn([dest.value], 6); }))),
+      section(t('admin.cargo'),
+        row(goodSel, ...[10, 50].map((n) => btn(`+${n}`, () => {
+          const got = g.adminCargo(goodSel.value, n);
+          done(got ? t('admin.cargo_added', { what: goodQty(goodSel.value, got) }) : t('admin.cargo_full'));
+        }))),
+        h('p', { class: 'small muted' }, t('admin.cargo_help', { n: fmtInt(g.freeSpace()) }))),
+      section(t('admin.vehicle'),
+        row(vehSel, btn(t('admin.vehicle_take'), () => { done(g.adminVehicle(vehSel.value) ? undefined : t('admin.vehicle_full')); }))),
+      section(t('admin.world'),
+        row(btn(t('admin.reveal'), () => { g.adminRevealAll(); done(t('admin.revealed')); })),
+        h('label', { class: 'check field' }, noEv, t('admin.no_events')),
+        alive.length ? row(rivSel, btn(t('admin.ruin'), () => { if (g.adminRuinRival(rivSel.value)) done(t('admin.ruined')); })) : null),
+      section(t('admin.events'),
+        travelling ? row(...g.data.events.map((e) => h('button', { class: 'chip', onclick: () => {
+          g.player.travel!.event = { eventId: e.id }; closeModal(); openEventModal(app);
+        } }, t(`event.${e.id}.title`))))
+          : h('p', { class: 'small muted' }, t('admin.events_help'))),
+      h('details', null, h('summary', null, t('admin.stocks')),
+        h('p', { class: 'small muted' }, `${t('admin.seed')} ${g.state.seed} · ${t('admin.day')} ${g.day} · ${t('hud.networth')} ${fmtInt(g.netWorth())}`),
+        h('div', { class: 'table-scroll' }, h('table', null,
+          h('tr', null, h('th', null, t('admin.stock_price')), near.map((c) => h('th', null, t(`city.${c.id}`)))),
+          g.ctx.goods.map((gd) => h('tr', null, h('td', null, t(`good.${gd.id}`)), near.map((c) =>
+            h('td', null, `${fmtInt(g.world.cities[c.id].stock[gd.id])} (${fmtPrice(g.ctx.refPriceOf(g.world, c.id, gd.id))})`))))))),
+      h('div', { class: 'modal-actions' }, h('button', { class: 'btn primary', onclick: () => closeModal() }, t('ui.close'))),
     );
   };
   render();

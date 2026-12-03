@@ -7,7 +7,7 @@ import { Rng } from '../core/rng';
 import { daysUntilLent, isLent, type GameDate } from '../core/calendar';
 import type { EventChoice, EventEffects, GameData, RouteDef, TravelEventDef, VehicleDef } from '../core/data';
 import { createWorld, fairActive, SimContext, tickDay, type WorldState } from '../sim/world';
-import type { RivalActivity } from '../sim/rivals';
+import { logActivity, type RivalActivity } from '../sim/rivals';
 import { legCost, legDays, otherEnd, routeDanger, routeOpen, shortestPath, type Path } from '../sim/routing';
 import { buyUnitPrice, maxBuyable, quoteBuy, quoteSell, sellUnitPrice, type Quote } from '../sim/economy';
 import type {
@@ -582,7 +582,7 @@ export class Game {
     this.player.money = Math.max(0, this.player.money - this.vehicle.upkeepPerDay);
     this.spoilCargo(1);
     const route = this.route(tr.routeId)!;
-    if (tr.elapsed < tr.days && tr.eventsFired < this.data.balance.travel.maxEventsPerTrip) {
+    if (tr.elapsed < tr.days && tr.eventsFired < this.data.balance.travel.maxEventsPerTrip && !this.state.admin?.noEvents) {
       if (this.rng.chance(this.dailyIncidentChance(route))) {
         const ev = this.pickTravelEvent(route);
         if (ev) {
@@ -764,6 +764,113 @@ export class Game {
   private passDay(): void {
     tickDay(this.ctx, this.world);
     this.bus.emit('day', { day: this.day });
+  }
+
+  // ------------------------------------------------------------------ mode admin
+  // Pouvoirs de triche, utilisables sur téléphone via l'onglet Admin (Réglages → Mode admin).
+  // Chacun marque la partie (state.admin.used) : les jalons et statistiques restent honnêtes à lire.
+
+  private adminMark(): { used: boolean; noEvents: boolean } {
+    this.state.admin ??= { used: false, noEvents: false };
+    if (!this.state.admin.used) {
+      this.state.admin.used = true;
+      this.log('systeme', 'journal.admin', {});
+    }
+    return this.state.admin;
+  }
+
+  adminMoney(n: number): void {
+    this.adminMark();
+    this.player.money = Math.max(0, this.player.money + n);
+    this.bus.emit('change', {});
+  }
+
+  /** Avancer le temps de n jours (en ville) ; en voyage, le temps passe sur la route. */
+  adminSkipDays(n: number): void {
+    this.adminMark();
+    for (let i = 0; i < n; i++) {
+      if (this.player.location) this.waitDay();
+      else if (this.player.travel) { const tr = this.player.travel; if (tr.event) tr.event = null; this.advanceTravelDay(); }
+    }
+    this.bus.emit('change', {});
+  }
+
+  /** Aller dans une ville sur-le-champ (voyage en cours annulé, cargaison conservée). */
+  adminTeleport(city: string): boolean {
+    if (!this.ctx.cityById.has(city)) return false;
+    this.adminMark();
+    this.player.travel = null;
+    this.player.journey = null;
+    this.player.location = city;
+    if (!this.player.visited.includes(city)) this.player.visited.push(city);
+    this.refreshKnowledge();
+    this.hearGossip(city);
+    this.bus.emit('arrive', { city });
+    this.bus.emit('change', {});
+    return true;
+  }
+
+  /** Terminer le voyage en cours tout de suite. */
+  adminArriveNow(): boolean {
+    const tr = this.player.travel;
+    if (!tr) return false;
+    this.adminMark();
+    tr.event = null;
+    tr.elapsed = tr.days;
+    this.arrive();
+    return true;
+  }
+
+  /** Changer de véhicule sans payer (la cargaison doit tenir). */
+  adminVehicle(id: string): boolean {
+    const v = this.data.vehicles.find((x) => x.id === id);
+    if (!v || v.capacity < this.cargoWeight()) return false;
+    this.adminMark();
+    this.player.vehicle = id;
+    this.bus.emit('vehicle', { id });
+    this.bus.emit('change', {});
+    return true;
+  }
+
+  /** Ajouter des marchandises gratuites, dans la limite de la place libre. Renvoie la quantité ajoutée. */
+  adminCargo(good: string, qty: number): number {
+    const g = this.ctx.goodById.get(good);
+    if (!g) return 0;
+    const n = Math.min(qty, Math.floor(this.freeSpace() / g.weight));
+    if (n <= 0) return 0;
+    this.adminMark();
+    const lot = (this.player.cargo[good] ??= { qty: 0, cost: 0, rot: 0 });
+    lot.qty += n;
+    this.bus.emit('change', {});
+    return n;
+  }
+
+  /** Connaître les prix du jour de toutes les villes. */
+  adminRevealAll(): void {
+    this.adminMark();
+    for (const c of this.data.cities) this.player.knowledge[c.id] = snapshotFromHistory(this.ctx, this.world, c.id, 0);
+    this.bus.emit('change', {});
+  }
+
+  adminSetNoEvents(on: boolean): void {
+    this.adminMark().noEvents = on;
+    if (on && this.player.travel?.event && !this.player.travel.event.result) this.player.travel.event = null;
+    this.bus.emit('change', {});
+  }
+
+  /** Ruiner une maison rivale sur-le-champ (elle est remplacée après le délai habituel). */
+  adminRuinRival(id: string): boolean {
+    const r = this.world.rivals.find((x) => x.id === id && x.bankrupt === undefined);
+    if (!r) return false;
+    this.adminMark();
+    if (r.leg) { r.location = r.leg.to; r.leg = null; }
+    r.money = 0;
+    r.cargo = null;
+    r.dest = null;
+    r.bankrupt = this.world.day;
+    logActivity(this.ctx, this.world, { day: this.world.day, rival: r.id, house: r.house, city: r.location ?? r.home, good: '', qty: 0, kind: 'bankrupt' });
+    this.bus.emit('change', {});
+    return true;
   }
 
   // ------------------------------------------------------------------ véhicules
