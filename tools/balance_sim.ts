@@ -28,6 +28,9 @@ interface GameResult {
   traded: Record<string, number>;
   bankrupt: boolean;
   rivals?: { money: number; bankrupt: boolean; trades: number }[];
+  rivalBankruptcies?: number;
+  origin?: string;
+  seed?: string;
 }
 
 function playOne(seed: string, ctx: SimContext): GameResult {
@@ -41,7 +44,11 @@ function playOne(seed: string, ctx: SimContext): GameResult {
   let legs = 0;
   let idleDays = 0;
   let guard = 0;
+  const ruined = new Set<string>(); // faillites de rivaux (la maison reste 60 jours dans la liste avant d'être remplacée)
+  const trace = process.env.TRACE === seed;
   while (g.day < YEARS * 365 && guard++ < 200000) {
+    if (trace && guard % 10 === 0) console.error(g.day, Math.round(g.player.money), Math.round(g.netWorth()), g.player.location, g.player.vehicle, JSON.stringify(Object.fromEntries(Object.entries(g.player.cargo).map(([k, v]) => [k, v.qty]))), target);
+    for (const r of g.world.rivals) if (r.bankrupt !== undefined) ruined.add(`${r.id}@${r.bankrupt}`);
     for (const d of checkpoints) if (g.day >= d && res.worthAt[d] === undefined) res.worthAt[d] = g.netWorth();
     const here = g.player.location!;
     // 1. Arrivé à destination : tout vendre.
@@ -62,10 +69,16 @@ function playOne(seed: string, ctx: SimContext): GameResult {
       g.cancelJourney();
       // 2. Améliorer le véhicule si la bourse le permet largement.
       for (const v of g.data.vehicles) {
-        if (v.price > g.vehicle.price && g.player.money > v.price * 1.4 + 80 && g.canBuyVehicle(v.id).ok) {
+        if (v.price > g.vehicle.price && g.player.money > v.price * 1.4 + 150 && g.canBuyVehicle(v.id).ok) {
           g.buyVehicle(v.id);
           if (!res.firstVehicle[v.id]) res.firstVehicle[v.id] = { day: g.day, legs };
         }
+      }
+      // 2b. Sans le sou et sans marchandise : revendre l'attelage pour retrouver un fonds de roulement
+      //     (ce que ferait un joueur à l'écurie plutôt que de nourrir un cheval à vide).
+      if (g.player.money < 40 && Object.keys(g.player.cargo).length === 0 && g.vehicle.price > 0) {
+        const cheaper = g.data.vehicles.filter((v) => v.price < g.vehicle.price).sort((a, b) => a.price - b.price)[0];
+        if (cheaper && g.canBuyVehicle(cheaper.id).ok) g.buyVehicle(cheaper.id);
       }
       // 3. Choisir la meilleure affaire connue.
       const deal = g.advisor(1)[0];
@@ -114,6 +127,9 @@ function playOne(seed: string, ctx: SimContext): GameResult {
   }
   for (const d of checkpoints) if (res.worthAt[d] === undefined) res.worthAt[d] = g.netWorth();
   res.rivals = g.world.rivals.map((r) => ({ money: r.money, bankrupt: r.bankrupt !== undefined, trades: r.trades }));
+  res.rivalBankruptcies = ruined.size;
+  res.origin = g.state.player.origin ?? '';
+  res.seed = seed;
   return res;
 }
 
@@ -146,6 +162,11 @@ for (const d of Object.keys(results[0].worthAt).map(Number)) {
   out(`| ${d / 365} an(s) | ${pct(v, 0.1)} | ${pct(v, 0.5)} | ${pct(v, 0.9)} |`);
 }
 out();
+{
+  const last = Math.max(...Object.keys(results[0].worthAt).map(Number));
+  const poor = [...results].sort((a, b) => a.worthAt[last] - b.worthAt[last]).slice(0, Math.max(3, Math.round(results.length / 10)));
+  out(`Parties les plus pauvres (ville de départ : fortune finale) : ${poor.map((r) => `${r.origin} ${Math.round(r.worthAt[last])} (${r.seed})`).join(' · ')}`);
+}
 out(`Parties bloquées (plus de 90 jours sans pouvoir partir) : ${results.filter((r) => r.bankrupt).length}`);
 out();
 out('## Progression');
@@ -179,7 +200,7 @@ out(flagged.length ? flagged.map((f) => `- ⚠ Route trop rentable sans risque :
 const unused = ctx.goods.map((g) => g.id).filter((g) => results.every((r) => !r.traded[g]));
 out(unused.length ? `- ⚠ Marchandises jamais utilisées : ${unused.join(', ')}` : '- Toutes les marchandises sont utilisées.');
 const rv = results.flatMap((r) => r.rivals ?? []);
-out(`- Rivaux en fin de partie : fortune médiane ${Math.round(pct(rv.map((r) => r.money), 0.5))} écus (p10 ${Math.round(pct(rv.map((r) => r.money), 0.1))}, p90 ${Math.round(pct(rv.map((r) => r.money), 0.9))}), ${rv.filter((r) => r.bankrupt).length}/${rv.length} en faillite, ${Math.round(pct(rv.map((r) => r.trades), 0.5))} ventes médianes.`);
+out(`- Rivaux en fin de partie : fortune médiane ${Math.round(pct(rv.map((r) => r.money), 0.5))} écus (p10 ${Math.round(pct(rv.map((r) => r.money), 0.1))}, p90 ${Math.round(pct(rv.map((r) => r.money), 0.9))}), ${rv.filter((r) => r.bankrupt).length}/${rv.length} en faillite à la fin, ${(results.reduce((a, r) => a + (r.rivalBankruptcies ?? 0), 0) / results.length).toFixed(1)} faillites par partie, ${Math.round(pct(rv.map((r) => r.trades), 0.5))} ventes médianes.`);
 const usage = ctx.goods.map((g) => `${g.id} ${results.reduce((a, r) => a + (r.traded[g.id] ?? 0), 0)}`).join(' · ');
 out(`- Volumes échangés : ${usage}`);
 

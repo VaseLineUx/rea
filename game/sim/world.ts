@@ -212,7 +212,7 @@ function backgroundTrade(ctx: SimContext, world: WorldState, month: number): voi
       if (excess <= 0) continue;
       const [src, dst] = gap > 0 ? [A, B] : [B, A];
       // Les marchandises chères et légères voyagent plus volontiers (plus de marchands s'y intéressent).
-      const qty = Math.min(src.stock[g.id] * 0.25, (bt.rate / vf) * excess * Math.min(ia, ib));
+      const qty = Math.min(src.stock[g.id] * 0.25, (bt.rate / vf) * excess * Math.max(ia, ib));
       src.stock[g.id] -= qty;
       dst.stock[g.id] += qty;
     }

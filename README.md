@@ -137,13 +137,14 @@ puis `npm run validate`. Exemple complet dans `public/mods/README.md`.
 - 40 tests automatiques (16 nouveaux : données, fleuve, hiver, fret, escales, événements de mer, brouillard,
   courrier, rivaux, déterminisme, compression, taille, migration).
 - Performance : 40 villes × 27 marchandises × 365 jours avec rivaux en ~0,8 s (cible < 2 s).
-- Prix : ~2 % des prix au plafond, < 1 % au plancher sur un an (contre 21 % avant réglage, voir journal d'équilibrage).
+- Prix : 0 % au plafond et au plancher sur un an (contre 21 % au plafond avant réglage, voir journal d’équilibrage).
+- Équilibrage (60 parties × 5 ans) : fortune médiane 2 720 écus à 1 an, 16 607 à 5 ans ; marge médiane 19 % ; aucune route > 150 % sans risque.
 - Parties jouées dans Chromium (bureau et téléphone 390 px) : aucune erreur console.
 
 **Reste à faire**
 - Étape 3 : navires et équipages propres au joueur (aujourd'hui on paie le fret).
 - Danube au-delà de Vienne, routes caravanières vers l'Orient.
-- Ambre, safran, encens et pierres précieuses sont peu échangés par l'IA d'équilibrage : chers et lointains,
+- Safran et encens ne sont jamais achetés par l’IA d’équilibrage, ambre, sucre et verre presque jamais : chers et lointains,
   ils demanderont des capitaux et des comptoirs (étapes suivantes).
 
 **Bugs connus**
